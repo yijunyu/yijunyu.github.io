@@ -26,7 +26,8 @@
             "policy": "claude-opus-5.5",
             "round": 0
           },
-          "source": "prospective"
+          "source": "prospective",
+          "scope": "domain"
         }
       ]
     },
@@ -55,7 +56,8 @@
             "policy": "claude-opus-5.5",
             "round": 1
           },
-          "source": "prospective"
+          "source": "prospective",
+          "scope": "domain"
         }
       ]
     },
@@ -84,7 +86,38 @@
             "policy": "claude-opus-5.5",
             "round": 2
           },
-          "source": "prospective"
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
+    },
+    {
+      "root_cause": "new-format releases of an already covered model (here ggml-org's NVFP4 GGUF of Inkling-2-Mini) were not on the candidate list, so a faster row for a covered model could go unmeasured and a dominated pick could stand",
+      "attempts": [
+        {
+          "action": "measurement script: /data/catalog/nvfp4.sh on amd395 (b12633 Vulkan, 3 llama-bench processes x -r 3, pp512/tg128, load and MemAvailable logged per process, weights kept on /data); rowmap.json maps the new row to thinkingmachines/Inkling-2-Mini so pareto.py sees its published score",
+          "rationale": "user request 2026-11-26: llama serve -hf ggml-org/Inkling-2-Mini-GGUF:NVFP4; gb10 unreachable, m1u load ~200 and Metal has no NVFP4 mul_mat in 225a534, amd395 idle",
+          "predicted": {
+            "direction": "up",
+            "magnitude": "25 (15-40) tg128 on amd395 Vulkan; pp512 300 (150-600); tool call pass",
+            "metric": "decode_tok_s",
+            "note": "written to prediction-nvfp4-2026-11-26.json at 08:20Z before the run; C unchanged since Inkling-2-Mini is already covered"
+          },
+          "observed": {
+            "delta": "inside the predicted range",
+            "metric": "decode_tok_s",
+            "note": "tg128 28.50/28.02/28.16, pp512 563/559/549 (above the predicted centre, inside the range); 17x23 and streaming tool call pass; amd395 1M pick moves from DeepSeek-V4-Flash (14.7 tok/s, 100.9 GB, SWE-V 79.0) to Inkling-2-Mini NVFP4 (28.2, 52.2 GB, 79.2). C unchanged. Process 3 and the served probes overlapped a third-party DeepSeek-V4.1-Flash llama-server load",
+            "value": 28.2,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-11-22 (frozen); side request Inkling-2-Mini NVFP4",
+            "policy": "claude-opus-5.5",
+            "round": 3
+          },
+          "source": "prospective",
+          "scope": "domain"
         }
       ]
     }

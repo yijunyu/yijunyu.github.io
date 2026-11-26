@@ -42,5 +42,6 @@
  "SenseNova-Loop-9B": "sensenova/SenseNova-Loop-9B",
  "Inkling-2-Mini": "thinkingmachines/Inkling-2-Mini",
  "Inkling-2-Mini SQ-10 (Strata)": "thinkingmachines/Inkling-2-Mini",
- "Inkling-2-Mini release (mlx-dspark, plain)": "thinkingmachines/Inkling-2-Mini"
+ "Inkling-2-Mini release (mlx-dspark, plain)": "thinkingmachines/Inkling-2-Mini",
+ "Inkling-2-Mini NVFP4 (ggml-org GGUF)": "thinkingmachines/Inkling-2-Mini"
 }

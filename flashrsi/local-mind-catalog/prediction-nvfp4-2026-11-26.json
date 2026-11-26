@@ -1,0 +1,14 @@
+{
+ "written": "2026-11-26T08:20:04.828Z",
+ "policy": "claude-opus-5.5",
+ "task": "Inkling-2-Mini NVFP4 (ggml-org/Inkling-2-Mini-GGUF, 17,627,963,488 bytes) on amd395, llama.cpp Vulkan release b12633, llama-bench pp512/tg128, 3 invocations x -r 3, then llama-server 17x23 + streaming tool-call probe",
+ "edit": "measurement script: /data/catalog/nvfp4.sh keeps the weights on the box's /data disk (run.sh deleted them) and logs load and MemAvailable before each llama-bench invocation",
+ "predicted": {
+  "metric": "decode tok/s (tg128 median)",
+  "value": 25,
+  "range": "15-40",
+  "prefill_pp512": "300 (150-600)",
+  "tool_call": "pass",
+  "note": "C unchanged: Inkling-2-Mini is already covered; this adds format/engine coverage (NVFP4 GGUF, first Inkling llama.cpp row on amd395). gb10 (native NVFP4) not reachable from this host; m1u load ~200, deferred."
+ }
+}
