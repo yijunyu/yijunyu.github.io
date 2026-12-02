@@ -120,6 +120,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the fit rule proved four candidates fit no Local Mind machine but the coverage pass never published their explicit rows, so C counted known no-fit candidates as uncovered",
+      "attempts": [
+        {
+          "action": "coverage pass: the fit rule now requires an explicit does-not-fit row and a coverage_after_roundN update whenever a candidate smallest published export has the verdict fits-no-Local-Mind-machine; add rows for MiniMax-M3, MiniMax-M3.1-Flash, Laguna-M.1 and Ornith-1.5-397B-FP8, and put their published scores in extra-scores.json",
+          "rationale": "round 2 moved these four from fits-a-128GB-box by estimate to fits-no-Local-Mind-machine on real smallest-file sizes of 127.0-244.3 GB; without a row the catalogue had no evidence for the verdict and the KPI counted them uncovered. The row is the coverage evidence the frozen list already pointed to, and it keeps the fit verdict auditable.",
+          "predicted": {
+            "direction": "up",
+            "from": 0.72,
+            "magnitude": "+0.08 (to 0.800): four candidates covered by explicit no-fit rows",
+            "metric": "C",
+            "note": "written in prediction-round4.json at 15:56Z before the edit; no decode or prefill rate, nothing downloaded, no pick changes expected, weights on internal disk unchanged"
+          },
+          "observed": {
+            "delta": "+0.08",
+            "metric": "C",
+            "note": "C 36/50 -> 40/50 exactly as predicted. Four m1u rows added with modes [] and null decode/prefill; no downloads or rates; internal-disk weights unchanged at 148.8 GB. Scores recorded: MiniMax-M3.1-Flash TB 4.0 38.1; Laguna-M.1 SWE-V 74.6 / TB 2.0 45.8; Ornith-1.5-397B SWE-V 86 / TB 2.1 86.1; MiniMax-M3 none. No pick changed; 10 candidates remain uncovered.",
+            "value": 0.8,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-11-22 (frozen, 50 upstream LLMs: 25 latest + 25 popular; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 4
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

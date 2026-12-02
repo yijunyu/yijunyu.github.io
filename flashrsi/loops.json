@@ -24,6 +24,7 @@
    "benchmark": "candidates-2026-11-22 (frozen, 50 upstream LLMs: 25 latest + 25 popular; rules and sources inside the file)",
    "kpi": "C = covered / candidates over the newest frozen candidates file; covered = a measured row of the same upstream model on a box it fits, or an explicit does-not-fit row. Secondary: share of picks on the Pareto front (decode, memory, context, coding capability), GB of benchmark weights on the internal disk",
    "kpi_reader": "python3 flashrsi/local-mind-catalog/kpi.py",
+   "kpi_deterministic": true,
    "harness": [
     "flashrsi/local-mind-catalog/candidates-2026-11-22.json (discovery list, fit rule, coverage rule)",
     "flashrsi/local-mind-catalog/kpi.py",
@@ -31,11 +32,11 @@
    ],
    "sim": "flashrsi/local-mind-catalog/sim.json",
    "device": {
-    "host": "m1u",
+    "host": "ultrahub",
     "slots": 1,
-    "purpose": "one measurement at a time on the Studio, never beside a ds4-server or bench/v41_* job; mini and the M2 Max laptop are preferred where the model fits"
+    "purpose": "the M1 Ultra Studio (pool host ultrahub, the catalogue's m1u): one measurement at a time, never beside a ds4-server or bench/v41_* job; mini and the M2 Max laptop are preferred where the model fits"
    },
-   "standing": "C baseline 13/50 = 0.26 from rows existing at 9286bf4; 14/50 = 0.28 after round 0 (Inkling-2-Mini base measured)"
+   "standing": "C 40/50 = 0.800 after round 4 (36/50 after round 3). Round 4 added explicit does-not-fit rows for the four candidates round 2 proved fit no machine: MiniMax-M3, MiniMax-M3.1-Flash, Laguna-M.1 and Ornith-1.5-397B-FP8. 10 candidates remain uncovered: 3 fit a 128 GB box but were not run, 2 have no loadable engine, 1 has no local export, 4 are no-fit and not yet rowed."
   }
  ]
 }

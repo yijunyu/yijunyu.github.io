@@ -47,7 +47,7 @@
       "label": "SWE-V",
       "name": "SWE-bench Verified",
       "unit": "% resolved",
-      "rows": 54
+      "rows": 56
     },
     {
       "key": "swe_pro",
@@ -68,21 +68,21 @@
       "label": "TB 4.0",
       "name": "Terminal-Bench 4.0",
       "unit": "% tasks solved",
-      "rows": 29
+      "rows": 30
     },
     {
       "key": "tb2_1",
       "label": "TB 2.1",
       "name": "Terminal-Bench 2.1",
       "unit": "% tasks solved",
-      "rows": 59
+      "rows": 60
     },
     {
       "key": "tb2_0",
       "label": "TB 2.0",
       "name": "Terminal-Bench 2.0",
       "unit": "% tasks solved",
-      "rows": 15
+      "rows": 16
     },
     {
       "key": "tb_nv",
@@ -1320,6 +1320,110 @@
               "setting": "Terminal-Bench 4.0 pass@1; Amazon's own run in the launch table; always-on reasoning",
               "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
               "source_date": "2026-12-01 (HF card published)",
+              "reported_by": "vendor",
+              "source_class": "primary"
+            }
+          ]
+        },
+        {
+          "name": "MiniMax-M3.1-Flash",
+          "params": "220.5B (HF safetensors.total, which counts packed FP8/I8 scale tensors), MiniMaxM3SparseForConditionalGeneration sparse MoE; text; MiniMax; other license",
+          "size": "not downloaded; smallest published 129.4 GB (unsloth/MiniMax-M3.1-Flash-GGUF UD-IQ1_M, read 2026-11-23); Q4_K_M 133.7 GB by estimate",
+          "modes": [],
+          "decode": null,
+          "prefill": null,
+          "engine": "does not fit any machine on this page: 129.4 GB smallest published file + 4.03 GB f16 KV at 32K, times 1.1 headroom = ~147 GB, above the 128 GB boxes; only the Atlas A2 fits by the q4_0 estimate (124 GB) and no q4_0 GGUF is published; no local export was tried; catalogued 2026-12-02, not run",
+          "ctx": "1M",
+          "ctx_tokens": 1048576,
+          "ctx_src": "MiniMaxAI/MiniMax-M3.1-Flash/config.json max_position_embeddings (read from the HF config, not from a local file)",
+          "coding": [
+            {
+              "bench": "tb4_0",
+              "benchmark": "Terminal-Bench",
+              "value": 38.1,
+              "setting": "Terminal-Bench 4.0; Codex 0.149.1",
+              "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+              "source_date": "2026-11-05 (HF card last modified)",
+              "reported_by": "vendor",
+              "source_class": "primary"
+            }
+          ]
+        },
+        {
+          "name": "MiniMax-M3",
+          "params": "427B (HF safetensors.total, which counts packed FP8/I8 scale tensors), MiniMaxM3SparseForConditionalGeneration sparse MoE; text; MiniMax; other license",
+          "size": "not downloaded; smallest published 129.3 GB (unsloth/MiniMax-M3-GGUF UD-IQ1_M, read 2026-11-23); Q4_K_M 258.9 GB by estimate",
+          "modes": [],
+          "decode": null,
+          "prefill": null,
+          "engine": "does not fit any machine on this page: 129.3 GB smallest published file + 4.03 GB f16 KV at 32K, times 1.1 headroom = ~147 GB, above the 128 GB boxes; only the Atlas A2 fits by the q4_0 estimate (240.2 GB) and no q4_0 GGUF is published; no local export was tried; catalogued 2026-12-02, not run",
+          "ctx": "1M",
+          "ctx_tokens": 1048576,
+          "ctx_src": "MiniMaxAI/MiniMax-M3/config.json max_position_embeddings (read from the HF config, not from a local file)"
+        },
+        {
+          "name": "Laguna-M.1",
+          "params": "225.8B (HF safetensors.total), LagunaForCausalLM; interleaved thinking between tool calls; poolside; Apache-2.0",
+          "size": "not downloaded; smallest published 127.0 GB (mlx-community/Laguna-M.1-4bit, MLX 4-bit, no GGUF; read 2026-11-23); Q4_K_M 136.9 GB by estimate",
+          "modes": [],
+          "decode": null,
+          "prefill": null,
+          "engine": "does not fit any machine on this page: 127.0 GB smallest published MLX pack + 9.4 GB f16 KV at 32K, times 1.1 headroom = ~150 GB, above the 128 GB boxes; only the Atlas A2 fits by the q4_0 estimate (127.0 GB) and no q4_0 GGUF is published; no local export was tried; catalogued 2026-12-02, not run",
+          "ctx": "256k",
+          "ctx_tokens": 262144,
+          "ctx_src": "poolside/Laguna-M.1/config.json max_position_embeddings (read from the HF config, not from a local file)",
+          "coding": [
+            {
+              "bench": "swe_v",
+              "benchmark": "SWE-bench Verified",
+              "value": 74.6,
+              "setting": "pool agent harness, 500 steps, patched images",
+              "source_url": "https://huggingface.co/poolside/Laguna-M.1",
+              "source_date": "2026-07-14 (HF card last modified)",
+              "reported_by": "vendor",
+              "source_class": "primary"
+            },
+            {
+              "bench": "tb2_0",
+              "benchmark": "Terminal-Bench 2.0",
+              "value": 45.8,
+              "setting": "Terminal-Bench 2.0",
+              "source_url": "https://huggingface.co/poolside/Laguna-M.1",
+              "source_date": "2026-07-14 (HF card last modified)",
+              "reported_by": "vendor",
+              "source_class": "primary"
+            }
+          ]
+        },
+        {
+          "name": "Ornith-1.5-397B-FP8",
+          "params": "403.4B (HF safetensors.total, which counts packed FP8/I8 scale tensors), Qwen3_5MoeForConditionalGeneration MoE; text; tool-call parser on the card; ornith-ai; MIT",
+          "size": "not downloaded; smallest published 244.3 GB (ornith-ai/Ornith-1.5-397B-GGUF Q4_K_M, no smaller export; read 2026-11-23); FP8 source repo",
+          "modes": [],
+          "decode": null,
+          "prefill": null,
+          "engine": "does not fit any machine on this page: 244.3 GB smallest published file + 1.01 GB f16 KV at 32K, times 1.1 headroom = ~270 GB, above the 128 GB boxes; only the Atlas A2 fits by the q4_0 estimate (226.9 GB) and no q4_0 GGUF is published; no local export was tried; catalogued 2026-12-02, not run",
+          "ctx": "256k",
+          "ctx_tokens": 262144,
+          "ctx_src": "ornith-ai/Ornith-1.5-397B-FP8/config.json max_position_embeddings (read from the HF config, not from a local file)",
+          "coding": [
+            {
+              "bench": "swe_v",
+              "benchmark": "SWE-bench Verified",
+              "value": 86.0,
+              "setting": "OpenHands, anti-hack",
+              "source_url": "https://huggingface.co/ornith-ai/Ornith-1.5-397B-FP8",
+              "source_date": "2026-08-24 (HF card last modified)",
+              "reported_by": "vendor",
+              "source_class": "primary"
+            },
+            {
+              "bench": "tb2_1",
+              "benchmark": "Terminal-Bench 2.1",
+              "value": 86.1,
+              "setting": "Terminal-Bench 2.1 (Terminus-2)",
+              "source_url": "https://huggingface.co/ornith-ai/Ornith-1.5-397B-FP8",
+              "source_date": "2026-08-24 (HF card last modified)",
               "reported_by": "vendor",
               "source_class": "primary"
             }

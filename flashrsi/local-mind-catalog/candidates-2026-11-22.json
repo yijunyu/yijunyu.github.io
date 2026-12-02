@@ -106,7 +106,8 @@
    "linear-attention / SSM layers carry constant state and are ignored"
   ],
   "ctx_reader": "flashrsi/local-mind-catalog/ctx_reader.py: GGUF <arch>.context_length, then config.json max_position_embeddings, text_config.max_position_embeddings, text_config.model_max_length, model_max_length, then any nested *.max_position_embeddings, always reporting the key path it read",
-  "round2_edit": "From round 2 a candidate is placed by the SMALLEST PUBLISHED file of its weights (fit.smallest_published), not by params x nominal bpw; the A2 keeps a params x 4.5 bpw q4_0 estimate because no q4_0 file is published for these models."
+  "round2_edit": "From round 2 a candidate is placed by the SMALLEST PUBLISHED file of its weights (fit.smallest_published), not by params x nominal bpw; the A2 keeps a params x 4.5 bpw q4_0 estimate because no q4_0 file is published for these models.",
+  "round4_edit": "Round 4: a candidate whose smallest published export has the verdict fits-no-Local-Mind-machine gets an explicit does-not-fit row in machines.json and its coverage_after_roundN update in the same round. Round 2 moved four candidates to that verdict and left them without rows, so the KPI read 36/50 while four were already proven no-fit."
  },
  "kpi": {
   "C_baseline": {
@@ -1121,6 +1122,7 @@
   },
   {
    "id": "MiniMaxAI/MiniMax-M3.1-Flash",
+   "coverage_after_round4": "covered",
    "rule": "latest",
    "source": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
    "created": "2026-10-17",
@@ -3052,6 +3054,7 @@
   },
   {
    "id": "MiniMaxAI/MiniMax-M3",
+   "coverage_after_round4": "covered",
    "rule": "popular",
    "source": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
    "created": "2026-06-02",
@@ -4732,6 +4735,7 @@
   },
   {
    "id": "ornith-ai/Ornith-1.5-397B-FP8",
+   "coverage_after_round4": "covered",
    "rule": "popular",
    "source": "https://huggingface.co/ornith-ai/Ornith-1.5-397B-FP8",
    "created": "2026-08-18",
@@ -5800,6 +5804,7 @@
   },
   {
    "id": "poolside/Laguna-M.1",
+   "coverage_after_round4": "covered",
    "rule": "popular",
    "source": "https://huggingface.co/poolside/Laguna-M.1",
    "created": "2026-06-15",

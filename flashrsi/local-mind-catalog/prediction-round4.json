@@ -1,0 +1,13 @@
+{
+ "round": 4,
+ "written": "2026-12-02T15:56:40Z",
+ "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+ "edit": "coverage pass: a candidate whose smallest published export has the verdict fits-no-Local-Mind-machine now gets an explicit does-not-fit row and its coverage_after_roundN update in the same round; publish the four candidates round 2 moved to that verdict (MiniMax-M3, MiniMax-M3.1-Flash, Laguna-M.1, Ornith-1.5-397B)",
+ "predicted": {
+  "metric": "C",
+  "from": 0.720,
+  "direction": "up",
+  "magnitude": "+0.08 (to 0.800): four candidates covered by explicit no-fit rows",
+  "note": "No decode or prefill rate; nothing downloaded. Predicted also: no pick changes (a modes [] row cannot be a pick), weights on the internal disk unchanged, and C stops at 0.800 because the other 10 uncovered candidates either fit a 128 GB box (Hy4-flash, Nemotron-3-Super, gpt-oss-120b, and the two that no engine loads) or have no loadable local export (MiMo, plus the four not yet rowed)."
+ }
+}

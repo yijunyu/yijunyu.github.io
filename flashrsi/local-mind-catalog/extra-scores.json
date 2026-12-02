@@ -336,5 +336,56 @@
    "reported_by": "vendor",
    "source_class": "primary"
   }
+ ],
+ "MiniMax-M3.1-Flash": [
+  {
+   "benchmark": "Terminal-Bench",
+   "value": 38.1,
+   "setting": "Terminal-Bench 4.0; Codex 0.149.1",
+   "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+   "source_date": "2026-11-05 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  }
+ ],
+ "Laguna-M.1": [
+  {
+   "benchmark": "SWE-bench Verified",
+   "value": 74.6,
+   "setting": "pool agent harness, 500 steps, patched images",
+   "source_url": "https://huggingface.co/poolside/Laguna-M.1",
+   "source_date": "2026-07-14 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "Terminal-Bench 2.0",
+   "value": 45.8,
+   "setting": "Terminal-Bench 2.0",
+   "source_url": "https://huggingface.co/poolside/Laguna-M.1",
+   "source_date": "2026-07-14 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  }
+ ],
+ "Ornith-1.5-397B-FP8": [
+  {
+   "benchmark": "SWE-bench Verified",
+   "value": 86,
+   "setting": "OpenHands, anti-hack",
+   "source_url": "https://huggingface.co/ornith-ai/Ornith-1.5-397B-FP8",
+   "source_date": "2026-08-24 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "Terminal-Bench 2.1",
+   "value": 86.1,
+   "setting": "Terminal-Bench 2.1 (Terminus-2)",
+   "source_url": "https://huggingface.co/ornith-ai/Ornith-1.5-397B-FP8",
+   "source_date": "2026-08-24 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  }
  ]
 }
