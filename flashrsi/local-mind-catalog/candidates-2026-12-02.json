@@ -113,20 +113,20 @@
   "round11_edit": "Round 11: a no-local-export verdict expires when a new GGUF or MLX export appears; re-read the Hugging Face tree before leaving a candidate uncovered. MiMo-V2.6-Flash-RL moved from no export on 2026-11-23 to a 126.37 GB Q2_K GGUF on 2026-12-02, still above the 128 GB boxes.",
   "round12_edit": "Round 12: engine failure is not a no-fit verdict. A candidate that installs and fits but whose engine cannot start stays uncovered, with the failure recorded in engine_coverage; do not mark it covered with a modes [] row. Hy4-Flash installed 130.5 GB and fits at 59.4 GiB resident, but the Strata hy4 0.1.66 engine failed to compile its MoE pipeline."
  },
- "kpi": {
-  "C_baseline": {
-   "covered": 13,
-   "candidates": 50,
-   "value": 0.26,
-   "measured_from": "machines.json at 9286bf4 (rows existing before this round)"
+  "kpi": {
+    "C_at_freeze": {
+      "covered": 48,
+      "candidates": 50,
+      "value": 0.96,
+      "measured_from": "candidates-2026-11-22.json at round 14"
+    },
+    "C_after_round15": {
+      "covered": 51,
+      "candidates": 55,
+      "value": 0.927,
+      "change": "five new candidates; Ergo, GigaChat4-708B and LingSante-3.1-flash covered by no-fit rows; Kolibri-1.1 and Raon-1-mini remain uncovered (no GGUF/MLX export)"
+    }
   },
-  "C_after_round0": {
-   "covered": 14,
-   "candidates": 50,
-   "value": 0.28,
-   "change": "Inkling-2-Mini base measured on m4mini and m1u (llama.cpp), 2026-11-22, by user instruction"
-  }
- },
  "candidates": [
   {
    "id": "thinkingmachines/Inkling-2-Mini",
