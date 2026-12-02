@@ -80,4 +80,4 @@ used = {k for k in counts["per_bench"]}
 M["_coding_benchmarks"] = [dict(b, rows=counts["per_bench"][b["key"]]) for b in BENCHES if b["key"] in used]
 M = {k: M[k] for k in ["_comment", "_provenance", "_coding_benchmarks"] + [k for k in M if k not in ("_comment", "_provenance", "_coding_benchmarks")]}
 print(json.dumps(counts))
-if "--write" in sys.argv: open(f"{ROOT}/local-mind/machines.json", "w").write(json.dumps(M, indent=2, ensure_ascii=True))
+if "--write" in sys.argv: open(f"{ROOT}/local-mind/machines.json", "w").write(json.dumps(M, indent=2, ensure_ascii=False))

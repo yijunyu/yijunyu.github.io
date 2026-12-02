@@ -54,6 +54,11 @@
    "tool_call": "pass",
    "check_17x23": "pass",
    "date": "2026-11-22"
+  },
+  "Inkling-2-Mini NVFP4 (ggml-org GGUF)": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-11-26"
   }
  },
  "m1u": {

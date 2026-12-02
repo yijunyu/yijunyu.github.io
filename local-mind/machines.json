@@ -47,7 +47,7 @@
       "label": "SWE-V",
       "name": "SWE-bench Verified",
       "unit": "% resolved",
-      "rows": 53
+      "rows": 54
     },
     {
       "key": "swe_pro",
@@ -68,14 +68,14 @@
       "label": "TB 4.0",
       "name": "Terminal-Bench 4.0",
       "unit": "% tasks solved",
-      "rows": 27
+      "rows": 29
     },
     {
       "key": "tb2_1",
       "label": "TB 2.1",
       "name": "Terminal-Bench 2.1",
       "unit": "% tasks solved",
-      "rows": 58
+      "rows": 59
     },
     {
       "key": "tb2_0",
@@ -1302,6 +1302,30 @@
           "ctx_src": "Qwen/Qwen3.8-2.4T-A95B/config.json max_position_embeddings (read from the HF config, not from a local file)"
         },
         {
+          "name": "Amazon Ergo",
+          "params": "1105.6B total / 55B active MoE (model_type ergo: 64 layers, 1 dense ReLU² MLP and 63 MoE; 256 routed experts at top-8 plus 1 shared; GQA 64 query / 8 KV heads, head dim 128; 3:1 hybrid attention, 48 layers with a 512-token sliding window and 16 global NoPE layers; sandwich RMSNorm with an FP32 gated residual; 262,144-token vocabulary; text only, always reasons, 128K max output; Amazon Frontier Model Research; Amazon Ergo Open-Weights License, commercial use under its acceptable-use policy, a separate agreement for model-hosting businesses above $20M revenue)",
+          "size": "not downloaded; 625.99 GB MXFP4 (Amazon-FMR/Ergo, 65 shards, exact total from model.safetensors.index.json), 1.17 TB MXFP8 (Ergo-mxfp8), 2.22 TB BF16 (Ergo-bf16), plus a 6.48 GB DSpark draft (Ergo-dspark); no GGUF, MLX, Ollama or LM Studio build published (2026-12-02)",
+          "modes": [],
+          "decode": null,
+          "prefill": null,
+          "engine": "does not fit any machine on this page resident: the smallest official checkpoint is 626.0 GB of weights before any KV cache, larger than the 512 GB Atlas A2 and 4.9x the 128 GB boxes; no engine here loads model_type ergo — llama.cpp had no ergo architecture through build b12909 (2026-12-01), mlx-serve tracks it in open issue #1414 (2026-12-01), and no MLX conversion exists; the vendor serves it day-0 with SGLang and vLLM on NVIDIA datacenter GPUs (4x GB300, 8x H200/B300/B200/GB200, 2x DGX Station with part of the weights in host RAM at a 32K cap); catalogued 2026-12-02, not run on any machine here",
+          "ctx": "1M",
+          "ctx_tokens": 1048576,
+          "ctx_src": "Amazon-FMR/Ergo/config.json max_position_embeddings (1048576; rope_theta 1000000 on the 48 sliding-window layers, the 16 global layers have no positional encoding), read from the HF config, not from a local file; no GGUF exists to read a context_length from",
+          "coding": [
+            {
+              "bench": "tb4_0",
+              "benchmark": "Terminal-Bench",
+              "value": 46.2,
+              "setting": "Terminal-Bench 4.0 pass@1; Amazon's own run in the launch table; always-on reasoning",
+              "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
+              "source_date": "2026-12-01 (HF card published)",
+              "reported_by": "vendor",
+              "source_class": "primary"
+            }
+          ]
+        },
+        {
           "name": "Inkling-2-Mini 4-bit (mlx-serve)",
           "params": "26.4B looped MoE (24 blocks, a 12-block core run 3 times = 48 layer visits), 128 experts at top-8; upstream thinkingmachines weights",
           "size": "17.31 GB (mlx-community/Inkling-2-Mini-4bit)",
@@ -2188,20 +2212,20 @@
               "source_class": "primary"
             },
             {
-              "bench": "tb2_1",
-              "benchmark": "Terminal-Bench",
-              "value": 57.5,
-              "setting": "Terminal-Bench 2.1; terminus-2, mean of 3 runs",
+              "bench": "swe_ml",
+              "benchmark": "SWE-bench Multilingual",
+              "value": 66.0,
+              "setting": "SWE-agent, 210K context",
               "source_url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
               "source_date": "2026-11-19 (HF card last modified)",
               "reported_by": "vendor",
               "source_class": "primary"
             },
             {
-              "bench": "swe_ml",
-              "benchmark": "SWE-bench Multilingual",
-              "value": 66.0,
-              "setting": "SWE-agent, 210K context",
+              "bench": "tb2_1",
+              "benchmark": "Terminal-Bench",
+              "value": 57.5,
+              "setting": "Terminal-Bench 2.1; terminus-2, mean of 3 runs",
               "source_url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
               "source_date": "2026-11-19 (HF card last modified)",
               "reported_by": "vendor",

@@ -238,5 +238,103 @@
    "reported_by": "vendor",
    "source_class": "primary"
   }
+ ],
+ "Amazon Ergo": [
+  {
+   "benchmark": "Terminal-Bench",
+   "value": 46.2,
+   "setting": "Terminal-Bench 4.0 pass@1; Amazon's own run in the launch table; always-on reasoning",
+   "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
+   "source_date": "2026-12-01 (HF card published)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  }
+ ],
+ "Inkling-2-Mini release + DSpark (megakernel-zoo, track C)": [
+  {
+   "benchmark": "SWE-bench Verified",
+   "value": 79.2,
+   "setting": "bash only",
+   "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+   "source_date": "2026-11-21 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "Terminal-Bench",
+   "value": 5.6,
+   "setting": "Terminal-Bench 4.0; mini-swe-agent v2.4.6",
+   "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+   "source_date": "2026-11-21 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "Terminal-Bench",
+   "value": 71.6,
+   "setting": "Terminal-Bench 2.1; Inkling 2 Mini in pi v0.83.0",
+   "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+   "source_date": "2026-11-21 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  }
+ ],
+ "Inkling-2-Mini AD-IQ2_M + DSpark (Atomic Engine)": [
+  {
+   "benchmark": "SWE-bench Verified",
+   "value": 79.2,
+   "setting": "bash only",
+   "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+   "source_date": "2026-11-21 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "Terminal-Bench",
+   "value": 5.6,
+   "setting": "Terminal-Bench 4.0; mini-swe-agent v2.4.6",
+   "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+   "source_date": "2026-11-21 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "Terminal-Bench",
+   "value": 71.6,
+   "setting": "Terminal-Bench 2.1; Inkling 2 Mini in pi v0.83.0",
+   "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+   "source_date": "2026-11-21 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  }
+ ],
+ "Xing4.0-29B-A4B Q4_K_M": [
+  {
+   "benchmark": "SWE-bench Verified",
+   "value": 75.0,
+   "setting": "SWE-agent, 210K context, temperature 1.0",
+   "source_url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
+   "source_date": "2026-11-19 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "Terminal-Bench",
+   "value": 57.5,
+   "setting": "Terminal-Bench 2.1; terminus-2, mean of 3 runs",
+   "source_url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
+   "source_date": "2026-11-19 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "SWE-bench Multilingual",
+   "value": 66.0,
+   "setting": "SWE-agent, 210K context",
+   "source_url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
+   "source_date": "2026-11-19 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  }
  ]
 }
