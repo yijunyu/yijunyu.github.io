@@ -1,0 +1,13 @@
+{
+ "round": 13,
+ "written": "2026-12-02T21:19:10Z",
+ "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+ "edit": "measurement: build OVHai's llama.cpp fork (Metal) for the olala architecture, download the 6.3 GB q6_k GGUF, then run llama-bench and the 17x23 and tool-call probes on the M1 Ultra",
+ "predicted": {
+  "metric": "C",
+  "from": 0.940,
+  "direction": "up",
+  "magnitude": "+0.02",
+  "note": "the fork build should take 3-8 minutes and the 6.3 GB download about 2 minutes at 58 MB/s; decode 40-80 tok/s and prefill 300-900 t/s are expected on the M1 Ultra. Both probes should pass. If the fork fails to build or the model fails to load, C stays 0.940 and the round records no effect."
+ }
+}

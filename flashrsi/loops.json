@@ -36,7 +36,7 @@
     "slots": 1,
     "purpose": "the M1 Ultra Studio (pool host ultrahub, the catalogue's m1u): one measurement at a time, never beside a ds4-server or bench/v41_* job; mini and the M2 Max laptop are preferred where the model fits"
    },
-   "standing": "C 47/50 = 0.940 after round 12. Hy4-Flash SQ-64 installed (130.5 GB on disk, 59.4 GiB resident) but the Strata hy4 0.1.66 engine fails to compile moe_mm_gu2_64_32_4 (XPC_ERROR_CONNECTION_INTERRUPTED), also with the keep-alive off; no rate. Three remain uncovered: Hy4-Flash (engine blocker), SenseNova (no engine), Olala (needs OVH's fork)."
+   "standing": "C 48/50 = 0.960 after round 13. Olala-v1.0-mini-7A1B measured through OVHai's llama.cpp fork 7c8d1e7: 110.74 tok/s decode, 1315.77 t/s prefill (q6_k, -fa 1; 17x23 and tool call pass). Two remain uncovered: Hy4-Flash (Strata hy4 engine compile blocker), SenseNova (no engine)."
   }
  ]
 }

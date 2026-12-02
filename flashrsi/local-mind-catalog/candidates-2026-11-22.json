@@ -819,6 +819,7 @@
   },
   {
    "id": "OVHaiLLM/Olala-v1.0-mini-7A1B",
+   "coverage_after_round13": "covered",
    "rule": "latest",
    "source": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B",
    "created": "2026-10-30",
@@ -914,7 +915,7 @@
     }
    },
    "engine_coverage": {
-    "llama.cpp": "tried on amd395: llama.cpp b12633 has no 'olala' architecture",
+    "llama.cpp": "measured on m1u 2026-12-02 through OVHai's fork (commit 7c8d1e7): 110.74 tok/s decode, 1315.77 t/s prefill, q6_k, -fa 1; 17x23 and tool call pass. Upstream llama.cpp b12633 has no olala architecture.",
     "Strata": "not tried",
     "mlx-serve": "not tried",
     "ggml-rs": "not tried: not installed on any reachable host (install not authorised in round 0)",

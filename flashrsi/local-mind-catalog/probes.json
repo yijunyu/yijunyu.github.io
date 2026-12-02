@@ -100,6 +100,11 @@
    "tool_call": "pass",
    "check_17x23": "pass",
    "date": "2026-12-02"
+  },
+  "Olala-v1.0-mini-7A1B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-02"
   }
  },
  "m2max": {

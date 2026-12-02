@@ -1710,6 +1710,25 @@
           }
         },
         {
+          "name": "Olala-v1.0-mini-7A1B",
+          "params": "6.78B in llama-bench (6.8B HF safetensors.total), OlalaForCausalLM hybrid: 36 layers in a MMMMV pattern, 256-expert MoE at top-6; text; tool calling; OVHai; Apache-2.0",
+          "size": "6.29 GB (Olala-v1.0-mini-7A1B-q6_k.gguf, 5.87 GiB in llama-bench; kept at /Volumes/Data/models/olala/)",
+          "modes": [
+            "gpu"
+          ],
+          "decode": "110.74 tok/s",
+          "prefill": "1315.77 t/s",
+          "engine": "OVHai llama.cpp fork (commit 7c8d1e7, build 1), Metal; llama-bench -p 512 -n 128 -r 3 -ngl 99 -fa 1: pp512 1315.77 ± 0.81 t/s, tg128 110.74 ± 1.39 tok/s, fully offloaded. Measured 2026-12-02 on the M1 Ultra; served cross-check on the same binary: 108.92 tok/s decode, 1731.6 t/s prefill; 17x23 returned 391 and the streaming tool call passed",
+          "ctx": "100k",
+          "ctx_tokens": 100000,
+          "ctx_src": "OVHaiLLM/Olala-v1.0-mini-7A1B/config.json max_position_embeddings (100000), read from the HF config, not from the local GGUF",
+          "probes": {
+            "tool_call": "pass",
+            "check_17x23": "pass",
+            "date": "2026-12-02"
+          }
+        },
+        {
           "name": "Inkling-2-Mini 4-bit (mlx-serve)",
           "params": "26.4B looped MoE (24 blocks, a 12-block core run 3 times = 48 layer visits), 128 experts at top-8; upstream thinkingmachines weights",
           "size": "17.31 GB (mlx-community/Inkling-2-Mini-4bit)",

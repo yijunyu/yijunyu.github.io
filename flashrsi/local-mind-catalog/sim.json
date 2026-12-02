@@ -399,6 +399,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "Olala-v1.0-mini-7A1B fits every box and has a GGUF, but upstream llama.cpp has no olala architecture; the candidate had only a 2026-11-23 no-engine note from amd395 b12633",
+      "attempts": [
+        {
+          "action": "built OVHai llama.cpp fork 7c8d1e7 with Metal, downloaded the 6.29 GB q6_k file, ran llama-bench -p 512 -n 128 -r 3 -ngl 99 -fa 1, then served and ran the 17x23 and streaming tool-call probes",
+          "rationale": "the fork is the only engine that declares olala; the model is 6.29 GB and fits every Apple box. The blocker was the build and download, not the fit.",
+          "predicted": {
+            "direction": "up",
+            "from": 0.94,
+            "magnitude": "+0.02",
+            "metric": "C",
+            "note": "build 3-8 min, download 6.3 GB at 58 MB/s; decode 40-80 tok/s and prefill 300-900 t/s expected; both probes pass"
+          },
+          "observed": {
+            "delta": "+0.02",
+            "metric": "C",
+            "note": "C 47/50 -> 48/50 exactly as predicted. llama-bench on the M1 Ultra: pp512 1315.77 +/- 0.81 t/s, tg128 110.74 +/- 1.39 tok/s, q6_k, -fa 1, fully offloaded; served cross-check 108.92 tok/s decode and 1731.6 t/s prefill. 17x23 returned 391 and the streaming tool call passed. No pick changes; internal-disk weights unchanged at 148.8 GB; two candidates remain uncovered.",
+            "value": 0.96,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-11-22 (frozen, 50 upstream LLMs: 25 latest + 25 popular; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 13
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
