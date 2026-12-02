@@ -95,6 +95,11 @@
    "tool_call": "pass",
    "check_17x23": "pass",
    "date": "2026-12-02"
+  },
+  "NVIDIA-Nemotron-3-Super-120B-A12B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-02"
   }
  },
  "m2max": {

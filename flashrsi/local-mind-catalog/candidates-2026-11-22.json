@@ -3286,6 +3286,7 @@
   },
   {
    "id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+   "coverage_after_round10": "covered",
    "rule": "popular",
    "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
    "created": "2026-03-10",

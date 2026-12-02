@@ -494,5 +494,43 @@
    "reported_by": "third-party (Qwen3.5-9B card)",
    "source_class": "primary"
   }
+ ],
+ "NVIDIA-Nemotron-3-Super-120B-A12B": [
+  {
+   "benchmark": "SWE-bench Verified",
+   "value": 63.08,
+   "setting": "\"Nemotron 3 Super\" column",
+   "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+   "source_date": "2026-08-24 (HF card last modified)",
+   "reported_by": "vendor (NVIDIA, on Nemotron 3.5 Lightning card)",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "Terminal-Bench 2.1",
+   "value": 39.61,
+   "setting": "Terminal-Bench 2.1; \"Nemotron 3 Super\" column",
+   "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+   "source_date": "2026-08-24 (HF card last modified)",
+   "reported_by": "vendor (NVIDIA, on Nemotron 3.5 Lightning card)",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "Terminal-Bench 2.0",
+   "value": 31,
+   "setting": "Terminal Bench Core 2.0 (Harbor)",
+   "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+   "source_date": "2026-08-25 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "LiveCodeBench v5 (2024-07 to 2024-12)",
+   "value": 81.19,
+   "setting": "LiveCodeBench v5 (2024-07 to 2024-12)",
+   "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+   "source_date": "2026-08-25 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  }
  ]
 }

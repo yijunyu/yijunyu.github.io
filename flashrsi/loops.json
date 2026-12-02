@@ -36,7 +36,7 @@
     "slots": 1,
     "purpose": "the M1 Ultra Studio (pool host ultrahub, the catalogue's m1u): one measurement at a time, never beside a ds4-server or bench/v41_* job; mini and the M2 Max laptop are preferred where the model fits"
    },
-   "standing": "C 45/50 = 0.900 after round 9. Round 9 retested SenseNova-Loop-9B at llama.cpp build 12774; it still fails with 96 undefined tensors (523 vs 427), so no rate. Five remain uncovered: Hy4-flash and Nemotron-3-Super fit a 128 GB box but were not run; SenseNova-Loop-9B and Olala have no loading engine; MiMo-V2.6-Flash-RL has no local export."
+   "standing": "C 46/50 = 0.920 after round 10 (45/50 after round 9). Round 10 measured NVIDIA-Nemotron-3-Super-120B-A12B on the M1 Ultra after the round-7 swap stall: 30.11 tok/s decode, 194.06 t/s prefill (llama.cpp 12774; 17x23 and tool call pass). Four remain uncovered: Hy4-flash fits a 128 GB box but was not run; SenseNova and Olala have no loading engine; MiMo has no local export."
   }
  ]
 }

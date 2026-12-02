@@ -1,0 +1,13 @@
+{
+ "round": 10,
+ "written": "2026-12-02T19:47:25Z",
+ "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+ "edit": "retry NVIDIA-Nemotron-3-Super-120B-A12B UD-Q4_K_M on the M1 Ultra after the round-7 swap stall, now under the round-8 load-time gate: the model disk measures 242 MB/s, 67.7 GB is free and 10.4 GB inactive, with 11.3 GB active and 11.1 of 12.3 GB of swap already allocated",
+ "predicted": {
+  "metric": "C",
+  "from": 0.900,
+  "direction": "up",
+  "magnitude": "+0.02",
+  "note": "expected load 6-10 minutes at the measured 242 MB/s rather than the 63 MB/s seen under the round-7 pressure; decode 20-45 tok/s, prefill 150-500 t/s, both probes pass. If the 83.7 GB file still thrashes swap or a probe fails, C stays 0.900 and the round records no effect."
+ }
+}

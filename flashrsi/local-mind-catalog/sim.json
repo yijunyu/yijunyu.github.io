@@ -306,6 +306,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "NVIDIA-Nemotron-3-Super-120B-A12B fits a 128 GB box and its 82.5 GB file was on disk, but the round-7 load thrashed swap and produced no rate",
+      "attempts": [
+        {
+          "action": "retried under the round-8 gate after memory recovered: llama-bench build 12774 on the three UD-Q4_K_M shards, pp512/tg128, 3 repetitions, f16 KV, -ngl 99; then pairbench and streaming tool-call probes on the same build",
+          "rationale": "the disk now measured 242 MB/s and 67.7 GB was free with 10.4 GB inactive; the 76.87 GiB model loaded in 757 s including the tests, so the earlier stall was host memory pressure, not the file size alone",
+          "predicted": {
+            "direction": "up",
+            "from": 0.9,
+            "magnitude": "+0.02",
+            "metric": "C",
+            "note": "decode 20-45 tok/s, prefill 150-500 t/s, both probes pass; if the 83.7 GB file still thrashes swap or a probe fails, C stays 0.900"
+          },
+          "observed": {
+            "delta": "+0.02",
+            "metric": "C",
+            "note": "C 45/50 -> 46/50 exactly as predicted. llama-bench: pp512 194.06 +/- 43.98 t/s, tg128 30.11 +/- 0.18 tok/s, 3 reps, f16 KV, fully offloaded; served cross-check 295.2 t/s prefill and 31.96 tok/s decode. 17x23 returned 391 and the streaming tool call passed. No pick changes; internal-disk weights unchanged at 148.8 GB; four candidates remain uncovered.",
+            "value": 0.92,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-11-22 (frozen, 50 upstream LLMs: 25 latest + 25 popular; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 10
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
