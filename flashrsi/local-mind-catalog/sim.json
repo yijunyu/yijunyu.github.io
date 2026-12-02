@@ -368,6 +368,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "Hy4-Flash fits a 128 GB box through Strata SQ-64 and is installed, but the Strata hy4 0.1.66 engine cannot compile its MoE pipeline on the M1 Ultra",
+      "attempts": [
+        {
+          "action": "installed 130.5 GB (SQ-64 + Engram-Q8 + vision), mapped 62.03 GB; engine 0.1.66 fails at pipeline moe_mm_gu2_64_32_4 with XPC_ERROR_CONNECTION_INTERRUPTED after multiple retries. Retried with STRATA_METAL_KEEPALIVE_MS=0; same failure in 10.8 s. No rate and no row.",
+          "rationale": "the 0.1.70 fix that unblocked Inkling is shape-specific; hy4 newest installed engine is 0.1.66. The model fits and is installed, so this is an engine blocker, not a fit verdict; it stays uncovered.",
+          "predicted": {
+            "direction": "up",
+            "from": 0.94,
+            "magnitude": "+0.02",
+            "metric": "C",
+            "note": "about 38 minutes to download 130.5 GB at 58 MB/s, then 59.4 GiB resident; decode 20-50 tok/s, prefill 200-600 t/s, probes pass"
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C",
+            "note": "C unchanged at 47/50. The 130.5 GB install completed and the engine mapped 62.03 GB, but hy4 0.1.66 fails to compile moe_mm_gu2_64_32_4 with XPC_ERROR_CONNECTION_INTERRUPTED; a retry with STRATA_METAL_KEEPALIVE_MS=0 failed in 10.8 s. No rate, no row; internal-disk weights unchanged at 148.8 GB. Three remain uncovered.",
+            "value": 0.94,
+            "verdict": "no-effect"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-11-22 (frozen, 50 upstream LLMs: 25 latest + 25 popular; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 12
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

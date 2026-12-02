@@ -1,0 +1,13 @@
+{
+ "round": 12,
+ "written": "2026-12-02T20:34:16Z",
+ "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+ "edit": "measurement: install Tencent Hy4-Flash SQ-64 through Strata 0.2.20 on the M1 Ultra. The Strata plan requires 130.5 GB on disk (SQ-64 pack plus the shared Engram-Q8 lookup) but the publisher reports 59.4 GiB resident, so it fits 128 GB; serve at 32K and run the 17x23 and tool-call probes",
+ "predicted": {
+  "metric": "C",
+  "from": 0.940,
+  "direction": "up",
+  "magnitude": "+0.02",
+  "note": "about 38 minutes to download 130.5 GB at the measured 58 MB/s, then 59.4 GiB resident. Decode 20-50 tok/s and prefill 200-600 t/s are expected on the M1 Ultra through Strata; both probes should pass. If the download, setup or serve fails, C stays 0.940 and the round records no effect."
+ }
+}
