@@ -47,7 +47,7 @@
       "label": "SWE-V",
       "name": "SWE-bench Verified",
       "unit": "% resolved",
-      "rows": 56
+      "rows": 57
     },
     {
       "key": "swe_pro",
@@ -68,14 +68,14 @@
       "label": "TB 4.0",
       "name": "Terminal-Bench 4.0",
       "unit": "% tasks solved",
-      "rows": 30
+      "rows": 32
     },
     {
       "key": "tb2_1",
       "label": "TB 2.1",
       "name": "Terminal-Bench 2.1",
       "unit": "% tasks solved",
-      "rows": 60
+      "rows": 62
     },
     {
       "key": "tb2_0",
@@ -96,7 +96,7 @@
       "label": "LCB v6",
       "name": "LiveCodeBench v6",
       "unit": "% pass@1",
-      "rows": 32
+      "rows": 33
     },
     {
       "key": "lcb_v5",
@@ -1423,6 +1423,120 @@
               "value": 86.1,
               "setting": "Terminal-Bench 2.1 (Terminus-2)",
               "source_url": "https://huggingface.co/ornith-ai/Ornith-1.5-397B-FP8",
+              "source_date": "2026-08-24 (HF card last modified)",
+              "reported_by": "vendor",
+              "source_class": "primary"
+            }
+          ]
+        },
+        {
+          "name": "Inkling-2-Small",
+          "params": "594.1B (HF safetensors.total, which counts packed FP8/I8 scale tensors), inkling2 MoE: 48 layers, 384 routed experts at top-8, 1,024-token sliding window, vision_config present; Thinking Machines; Apache-2.0",
+          "size": "not downloaded; smallest published 171.7 GB (unsloth/Inkling-2-Small-GGUF UD-IQ1_S, read 2026-11-23); Q4_K_M 360.1 GB by estimate",
+          "modes": [],
+          "decode": null,
+          "prefill": null,
+          "engine": "does not fit any machine on this page: 171.7 GB smallest published file + 6.44 GB f16 KV at 32K, times 1.1 headroom = ~196 GB, above the 128 GB boxes; only the Atlas A2 fits by the q4_0 estimate (334.2 GB) and no q4_0 GGUF is published; catalogued 2026-12-02, not run",
+          "ctx": "1M",
+          "ctx_tokens": 1048576,
+          "ctx_src": "thinkingmachines/Inkling-2-Small/config.json text_config.model_max_length (1048576); mtp_config.max_position_embeddings agrees"
+        },
+        {
+          "name": "Hy4",
+          "params": "774.4B (HF safetensors.total, which counts packed FP8/I8 scale tensors), HYV4VLForConditionalGeneration; text; tool-call parser hy_v4; Tencent; other license",
+          "size": "not downloaded; smallest published 230.5 GB (AngelSlim/Hy4-GGUF STQ1_0, read 2026-11-23); Q4_K_M 469.5 GB by estimate",
+          "modes": [],
+          "decode": null,
+          "prefill": null,
+          "engine": "does not fit any machine on this page: 230.5 GB smallest published file + 2.94 GB f16 KV at 32K, times 1.1 headroom = ~257 GB, above the 128 GB boxes; only the Atlas A2 fits by the q4_0 estimate (435.6 GB) and no q4_0 GGUF is published; catalogued 2026-12-02, not run",
+          "ctx": "1M",
+          "ctx_tokens": 1048576,
+          "ctx_src": "tencent/Hy4/config.json max_position_embeddings (read from the HF config, not from a local file)",
+          "coding": [
+            {
+              "bench": "tb4_0",
+              "benchmark": "Terminal-Bench",
+              "value": 44.4,
+              "setting": "Terminal-Bench 4.0; Claude Code harness (benchmark-appendix.jpg on card)",
+              "source_url": "https://huggingface.co/tencent/Hy4/resolve/main/assets/benchmark-appendix.jpg",
+              "source_date": "2026-11-20 (HF card last modified)",
+              "reported_by": "vendor",
+              "source_class": "primary"
+            }
+          ]
+        },
+        {
+          "name": "GLM-5.3",
+          "params": "753.3B (HF safetensors.total, which counts packed FP8/I8 scale tensors), GlmMoeDsaForCausalLM MoE; text; Z.ai; other license",
+          "size": "not downloaded; smallest published 216.7 GB (unsloth/GLM-5.3-GGUF UD-IQ1_S, read 2026-11-23); Q4_K_M 456.7 GB by estimate",
+          "modes": [],
+          "decode": null,
+          "prefill": null,
+          "engine": "does not fit any machine on this page: 216.7 GB smallest published file + 2.94 GB f16 KV at 32K, times 1.1 headroom = ~242 GB, above the 128 GB boxes; only the Atlas A2 fits by the q4_0 estimate (423.7 GB) and no q4_0 GGUF is published; catalogued 2026-12-02, not run",
+          "ctx": "1M",
+          "ctx_tokens": 1048576,
+          "ctx_src": "zai-org/GLM-5.3/config.json max_position_embeddings (read from the HF config, not from a local file)",
+          "coding": [
+            {
+              "bench": "tb4_0",
+              "benchmark": "Terminal-Bench 4.0",
+              "value": 42.9,
+              "setting": "Terminal-Bench 4.0; Tencent own test; other third-party runs 37.9-41.8",
+              "source_url": "https://huggingface.co/tencent/Hy4/resolve/main/assets/benchmark-appendix.jpg",
+              "source_date": "2026-11-20 (HF card last modified)",
+              "reported_by": "third-party (Tencent Hy4 card)",
+              "source_class": "primary"
+            },
+            {
+              "bench": "tb2_1",
+              "benchmark": "Terminal-Bench 2.1",
+              "value": 88.2,
+              "setting": "Terminal-Bench 2.1; Claude Code 2.1.207",
+              "source_url": "https://huggingface.co/zai-org/GLM-5.3",
+              "source_date": "2026-10-14 (HF card last modified)",
+              "reported_by": "vendor",
+              "source_class": "primary"
+            }
+          ]
+        },
+        {
+          "name": "NVIDIA-Nemotron-3-Ultra-550B-A55B",
+          "params": "560.5B (HF safetensors.total, which counts packed FP8/I8 scale tensors), NemotronHForCausalLM hybrid; text; tool-call parser; NVIDIA; other license",
+          "size": "not downloaded; smallest published 188.0 GB (unsloth/NVIDIA-Nemotron-3-Ultra-550B-A55B-GGUF UD-IQ1_M, read 2026-11-23); Q4_K_M 339.8 GB by estimate",
+          "modes": [],
+          "decode": null,
+          "prefill": null,
+          "engine": "does not fit any machine on this page: 188.0 GB smallest published file + 4.29 GB f16 KV at 32K, times 1.1 headroom = ~212 GB, above the 128 GB boxes; only the Atlas A2 fits by the q4_0 estimate (315.3 GB) and no q4_0 GGUF is published; catalogued 2026-12-02, not run",
+          "ctx": "256k",
+          "ctx_tokens": 262144,
+          "ctx_src": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16/config.json max_position_embeddings (read from the HF config, not from a local file)",
+          "coding": [
+            {
+              "bench": "swe_v",
+              "benchmark": "SWE-bench Verified",
+              "value": 70.7,
+              "setting": "as on card",
+              "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+              "source_date": "2026-08-24 (HF card last modified)",
+              "reported_by": "vendor",
+              "source_class": "primary"
+            },
+            {
+              "bench": "tb2_1",
+              "benchmark": "Terminal-Bench 2.1",
+              "value": 56.4,
+              "setting": "Terminal-Bench 2.1",
+              "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+              "source_date": "2026-08-24 (HF card last modified)",
+              "reported_by": "vendor",
+              "source_class": "primary"
+            },
+            {
+              "bench": "lcb_v6",
+              "benchmark": "LiveCodeBench v6",
+              "value": 89.0,
+              "setting": "LiveCodeBench v6",
+              "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
               "source_date": "2026-08-24 (HF card last modified)",
               "reported_by": "vendor",
               "source_class": "primary"

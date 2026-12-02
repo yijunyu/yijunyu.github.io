@@ -387,5 +387,65 @@
    "reported_by": "vendor",
    "source_class": "primary"
   }
+ ],
+ "Hy4": [
+  {
+   "benchmark": "Terminal-Bench",
+   "value": 44.4,
+   "setting": "Terminal-Bench 4.0; Claude Code harness (benchmark-appendix.jpg on card)",
+   "source_url": "https://huggingface.co/tencent/Hy4/resolve/main/assets/benchmark-appendix.jpg",
+   "source_date": "2026-11-20 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  }
+ ],
+ "GLM-5.3": [
+  {
+   "benchmark": "Terminal-Bench 2.1",
+   "value": 88.2,
+   "setting": "Terminal-Bench 2.1; Claude Code 2.1.207",
+   "source_url": "https://huggingface.co/zai-org/GLM-5.3",
+   "source_date": "2026-10-14 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "Terminal-Bench 4.0",
+   "value": 42.9,
+   "setting": "Terminal-Bench 4.0; Tencent own test; other third-party runs 37.9-41.8",
+   "source_url": "https://huggingface.co/tencent/Hy4/resolve/main/assets/benchmark-appendix.jpg",
+   "source_date": "2026-11-20 (HF card last modified)",
+   "reported_by": "third-party (Tencent Hy4 card)",
+   "source_class": "primary"
+  }
+ ],
+ "NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+  {
+   "benchmark": "SWE-bench Verified",
+   "value": 70.7,
+   "setting": "as on card",
+   "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+   "source_date": "2026-08-24 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "Terminal-Bench 2.1",
+   "value": 56.4,
+   "setting": "Terminal-Bench 2.1",
+   "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+   "source_date": "2026-08-24 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "LiveCodeBench v6",
+   "value": 89,
+   "setting": "LiveCodeBench v6",
+   "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+   "source_date": "2026-08-24 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  }
  ]
 }

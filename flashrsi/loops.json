@@ -36,7 +36,7 @@
     "slots": 1,
     "purpose": "the M1 Ultra Studio (pool host ultrahub, the catalogue's m1u): one measurement at a time, never beside a ds4-server or bench/v41_* job; mini and the M2 Max laptop are preferred where the model fits"
    },
-   "standing": "C 40/50 = 0.800 after round 4 (36/50 after round 3). Round 4 added explicit does-not-fit rows for the four candidates round 2 proved fit no machine: MiniMax-M3, MiniMax-M3.1-Flash, Laguna-M.1 and Ornith-1.5-397B-FP8. 10 candidates remain uncovered: 3 fit a 128 GB box but were not run, 2 have no loadable engine, 1 has no local export, 4 are no-fit and not yet rowed."
+   "standing": "C 44/50 = 0.880 after round 5 (40/50 after round 4). Round 5 applied the no-fit coverage rule retroactively: Inkling-2-Small, Hy4, GLM-5.3 and NVIDIA-Nemotron-3-Ultra-550B-A55B rowed. Six remain uncovered: Hy4-flash, Nemotron-3-Super and gpt-oss-120b fit a 128 GB box but were not run; SenseNova-Loop-9B and Olala have no loading engine; MiMo-V2.6-Flash-RL has no local export."
   }
  ]
 }

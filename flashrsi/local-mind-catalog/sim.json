@@ -151,6 +151,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the round-4 coverage rule was not applied retroactively, so four candidates whose no-fit verdict predates it stayed uncovered even though the fit rule already proved they fit no machine",
+      "attempts": [
+        {
+          "action": "coverage rule: make the round-4 rule retroactive and publish explicit does-not-fit rows for Inkling-2-Small, Hy4, GLM-5.3 and NVIDIA-Nemotron-3-Ultra-550B-A55B, with their published scores in extra-scores.json",
+          "rationale": "the rule only fires when the verdict is produced, so candidates moved to fits-no-machine in rounds 0-2 were never rowed; the catalogue had no evidence for their absence and C counted them uncovered. A retroactive pass closes the migration gap without changing the fit data.",
+          "predicted": {
+            "direction": "up",
+            "from": 0.8,
+            "magnitude": "+0.08 (to 0.880): four older no-fit candidates covered by explicit rows",
+            "metric": "C",
+            "note": "written in prediction-round5.json at 16:30Z before the edit; no decode or prefill rate, nothing downloaded, no pick changes expected, weights on internal disk unchanged"
+          },
+          "observed": {
+            "delta": "+0.08",
+            "metric": "C",
+            "note": "C 40/50 -> 44/50 exactly as predicted. Four m1u rows added with modes [] and null decode/prefill; no downloads or rates; internal-disk weights unchanged at 148.8 GB. Scores recorded: Hy4 TB 4.0 44.4; GLM-5.3 TB 2.1 88.2 / TB 4.0 42.9 (third-party); Nemotron-3-Ultra SWE-V 70.7 / TB 2.1 56.4 / LCB v6 89; Inkling-2-Small has no target-benchmark score. No pick changed; six candidates remain uncovered.",
+            "value": 0.88,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-11-22 (frozen, 50 upstream LLMs: 25 latest + 25 popular; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 5
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

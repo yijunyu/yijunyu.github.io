@@ -1,0 +1,13 @@
+{
+ "round": 5,
+ "written": "2026-12-02T16:30:54Z",
+ "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+ "edit": "coverage rule: the round-4 rule applies retroactively. A candidate whose fits-no-Local-Mind-machine verdict predates the rule gets its explicit does-not-fit row in the next coverage pass; no candidate stays uncovered only because the rule proving it no-fit arrived later. Publish Inkling-2-Small, Hy4, GLM-5.3 and Nemotron-3-Ultra.",
+ "predicted": {
+  "metric": "C",
+  "from": 0.800,
+  "direction": "up",
+  "magnitude": "+0.08 (to 0.880): four older no-fit candidates covered by explicit rows",
+  "note": "No decode or prefill rate; nothing downloaded. Predicted also: no pick changes (modes [] rows cannot be picks), weights on internal disk unchanged, and six candidates remain uncovered: Hy4-flash, Nemotron-3-Super and gpt-oss-120b fit a 128 GB box but were not run; SenseNova-Loop-9B and Olala have no engine that loads them; MiMo-V2.6-Flash-RL has no local export."
+ }
+}

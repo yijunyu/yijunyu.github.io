@@ -107,7 +107,8 @@
   ],
   "ctx_reader": "flashrsi/local-mind-catalog/ctx_reader.py: GGUF <arch>.context_length, then config.json max_position_embeddings, text_config.max_position_embeddings, text_config.model_max_length, model_max_length, then any nested *.max_position_embeddings, always reporting the key path it read",
   "round2_edit": "From round 2 a candidate is placed by the SMALLEST PUBLISHED file of its weights (fit.smallest_published), not by params x nominal bpw; the A2 keeps a params x 4.5 bpw q4_0 estimate because no q4_0 file is published for these models.",
-  "round4_edit": "Round 4: a candidate whose smallest published export has the verdict fits-no-Local-Mind-machine gets an explicit does-not-fit row in machines.json and its coverage_after_roundN update in the same round. Round 2 moved four candidates to that verdict and left them without rows, so the KPI read 36/50 while four were already proven no-fit."
+  "round4_edit": "Round 4: a candidate whose smallest published export has the verdict fits-no-Local-Mind-machine gets an explicit does-not-fit row in machines.json and its coverage_after_roundN update in the same round. Round 2 moved four candidates to that verdict and left them without rows, so the KPI read 36/50 while four were already proven no-fit.",
+  "round5_edit": "Round 5: the rule is retroactive. A candidate whose no-fit verdict predates round 4 gets its explicit row in the next coverage pass; no candidate may stay uncovered only because the rule that proves it no-fit arrived later. Inkling-2-Small, Hy4, GLM-5.3 and Nemotron-3-Ultra are rowed under it."
  },
  "kpi": {
   "C_baseline": {
@@ -242,6 +243,7 @@
   },
   {
    "id": "thinkingmachines/Inkling-2-Small",
+   "coverage_after_round5": "covered",
    "rule": "latest",
    "source": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
    "created": "2026-11-04",
@@ -424,6 +426,7 @@
   },
   {
    "id": "tencent/Hy4",
+   "coverage_after_round5": "covered",
    "rule": "latest",
    "source": "https://huggingface.co/tencent/Hy4",
    "created": "2026-10-29",
@@ -2036,6 +2039,7 @@
   },
   {
    "id": "zai-org/GLM-5.3",
+   "coverage_after_round5": "covered",
    "rule": "latest",
    "source": "https://huggingface.co/zai-org/GLM-5.3",
    "created": "2026-08-25",
@@ -3429,6 +3433,7 @@
   },
   {
    "id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+   "coverage_after_round5": "covered",
    "rule": "popular",
    "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
    "created": "2026-06-03",
