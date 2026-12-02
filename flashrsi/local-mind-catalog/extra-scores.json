@@ -532,5 +532,25 @@
    "reported_by": "vendor",
    "source_class": "primary"
   }
+ ],
+ "MiMo-V2.6-Flash-RL": [
+  {
+   "benchmark": "Terminal-Bench 2.1",
+   "value": 87.6,
+   "setting": "Terminal-Bench 2.1 (column \"MiMo-V2.6 Flash\")",
+   "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
+   "source_date": "2026-10-28 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "Terminal-Bench 4.0",
+   "value": 28.8,
+   "setting": "Terminal-Bench 4.0 (column \"MiMo-V2.6 Flash\")",
+   "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
+   "source_date": "2026-10-28 (HF card last modified)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  }
  ]
 }

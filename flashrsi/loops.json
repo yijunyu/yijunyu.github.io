@@ -36,7 +36,7 @@
     "slots": 1,
     "purpose": "the M1 Ultra Studio (pool host ultrahub, the catalogue's m1u): one measurement at a time, never beside a ds4-server or bench/v41_* job; mini and the M2 Max laptop are preferred where the model fits"
    },
-   "standing": "C 46/50 = 0.920 after round 10 (45/50 after round 9). Round 10 measured NVIDIA-Nemotron-3-Super-120B-A12B on the M1 Ultra after the round-7 swap stall: 30.11 tok/s decode, 194.06 t/s prefill (llama.cpp 12774; 17x23 and tool call pass). Four remain uncovered: Hy4-flash fits a 128 GB box but was not run; SenseNova and Olala have no loading engine; MiMo has no local export."
+   "standing": "C 47/50 = 0.940 after round 11 (46/50 after round 10). Round 11 found ggml-org's new MiMo-V2.6-Flash-RL Q2_K GGUF (126.37 GB) and rowed it as does-not-fit; no rate. Three remain uncovered: Hy4-flash fits a 128 GB box but was not run; SenseNova and Olala have no loading engine."
   }
  ]
 }

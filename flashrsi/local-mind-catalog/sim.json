@@ -337,6 +337,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the discovery rule had no export-expiry check, so MiMo-V2.6-Flash-RL kept a 2026-11-23 no-local-export verdict after ggml-org published a Q2_K GGUF on 2026-12-02",
+      "attempts": [
+        {
+          "action": "re-read the Hugging Face tree: smallest published is now a 126.37 GB Q2_K (two shards; MXFP4 167.4 GB); add the explicit does-not-fit row and coverage_after_round11, and record the export-expiry rule",
+          "rationale": "126.37 GB plus 4.83 GB f16 KV at 32K, times 1.1, is about 144 GB, above the 128 GB boxes; the Atlas A2 would need a q4_0 or w8a8 export that is not published. No download and no rate: the row is the coverage evidence.",
+          "predicted": {
+            "direction": "up",
+            "from": 0.92,
+            "magnitude": "+0.02",
+            "metric": "C",
+            "note": "MiMo-V2.6-Flash-RL covered by an explicit no-fit row; no download or rate; C 46/50 -> 47/50"
+          },
+          "observed": {
+            "delta": "+0.02",
+            "metric": "C",
+            "note": "C 46/50 -> 47/50 exactly as predicted. The MiMo-V2.6-Flash-RL Q2_K GGUF is 126.37 GB; with KV and headroom it needs about 144 GB, above every 128 GB box. Row has modes [] and null rates; no download, internal-disk weights unchanged at 148.8 GB. No pick changes; three candidates remain uncovered.",
+            "value": 0.94,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-11-22 (frozen, 50 upstream LLMs: 25 latest + 25 popular; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 11
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

@@ -68,14 +68,14 @@
       "label": "TB 4.0",
       "name": "Terminal-Bench 4.0",
       "unit": "% tasks solved",
-      "rows": 32
+      "rows": 33
     },
     {
       "key": "tb2_1",
       "label": "TB 2.1",
       "name": "Terminal-Bench 2.1",
       "unit": "% tasks solved",
-      "rows": 63
+      "rows": 64
     },
     {
       "key": "tb2_0",
@@ -1223,6 +1223,40 @@
               "value": 89.9,
               "setting": "Terminal-Bench 2.1 (column \"MiMo-V2.6 Pro\")",
               "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+              "source_date": "2026-10-28 (HF card last modified)",
+              "reported_by": "vendor",
+              "source_class": "primary"
+            }
+          ]
+        },
+        {
+          "name": "MiMo-V2.6-Flash-RL",
+          "params": "310.8B (HF safetensors.total), MiMoV2ForCausalLM; text; tool-call parser mimo; Xiaomi; MIT",
+          "size": "not downloaded; smallest published 126.37 GB (ggml-org/MiMo-V2.6-Flash-RL-GGUF Q2_K, two shards, 117.7 GiB; MXFP4 167.4 GB); no q4_0 or IQ1_S export",
+          "modes": [],
+          "decode": null,
+          "prefill": null,
+          "engine": "does not fit any machine on this page: 126.37 GB smallest published file + 4.83 GB f16 KV at 32K, times 1.1 headroom = ~144 GB, above the 128 GB boxes; only the Atlas A2 fits by the q4_0 estimate (174.8 GB) and no q4_0 GGUF is published; catalogued 2026-12-02, not run",
+          "ctx": "1M",
+          "ctx_tokens": 1048576,
+          "ctx_src": "XiaomiMiMo/MiMo-V2.6-Flash-RL/config.json max_position_embeddings (read from the HF config, not from a local file)",
+          "coding": [
+            {
+              "bench": "tb4_0",
+              "benchmark": "Terminal-Bench 4.0",
+              "value": 28.8,
+              "setting": "Terminal-Bench 4.0 (column \"MiMo-V2.6 Flash\")",
+              "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
+              "source_date": "2026-10-28 (HF card last modified)",
+              "reported_by": "vendor",
+              "source_class": "primary"
+            },
+            {
+              "bench": "tb2_1",
+              "benchmark": "Terminal-Bench 2.1",
+              "value": 87.6,
+              "setting": "Terminal-Bench 2.1 (column \"MiMo-V2.6 Flash\")",
+              "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
               "source_date": "2026-10-28 (HF card last modified)",
               "reported_by": "vendor",
               "source_class": "primary"

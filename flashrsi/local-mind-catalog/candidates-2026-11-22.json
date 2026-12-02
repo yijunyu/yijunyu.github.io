@@ -109,7 +109,8 @@
   "round2_edit": "From round 2 a candidate is placed by the SMALLEST PUBLISHED file of its weights (fit.smallest_published), not by params x nominal bpw; the A2 keeps a params x 4.5 bpw q4_0 estimate because no q4_0 file is published for these models.",
   "round4_edit": "Round 4: a candidate whose smallest published export has the verdict fits-no-Local-Mind-machine gets an explicit does-not-fit row in machines.json and its coverage_after_roundN update in the same round. Round 2 moved four candidates to that verdict and left them without rows, so the KPI read 36/50 while four were already proven no-fit.",
   "round5_edit": "Round 5: the rule is retroactive. A candidate whose no-fit verdict predates round 4 gets its explicit row in the next coverage pass; no candidate may stay uncovered only because the rule that proves it no-fit arrived later. Inkling-2-Small, Hy4, GLM-5.3 and Nemotron-3-Ultra are rowed under it.",
-  "round8_edit": "Round 8, from the round-7 Nemotron-Super failure: box-memory headroom is necessary but not sufficient. Before loading a model whose weights exceed 64 GB or half the box memory, require the host's active plus wired memory to leave room for weights + KV + 20% headroom; if it does not, wait or use another host. The 10% box-memory rule alone let an 82.5 GB file reach 38.4 GB RSS and fill 11.1 of 12.3 GB of swap without running a test."
+  "round8_edit": "Round 8, from the round-7 Nemotron-Super failure: box-memory headroom is necessary but not sufficient. Before loading a model whose weights exceed 64 GB or half the box memory, require the host's active plus wired memory to leave room for weights + KV + 20% headroom; if it does not, wait or use another host. The 10% box-memory rule alone let an 82.5 GB file reach 38.4 GB RSS and fill 11.1 of 12.3 GB of swap without running a test.",
+  "round11_edit": "Round 11: a no-local-export verdict expires when a new GGUF or MLX export appears; re-read the Hugging Face tree before leaving a candidate uncovered. MiMo-V2.6-Flash-RL moved from no export on 2026-11-23 to a 126.37 GB Q2_K GGUF on 2026-12-02, still above the 128 GB boxes."
  },
  "kpi": {
   "C_baseline": {
@@ -1669,6 +1670,7 @@
   },
   {
    "id": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
+   "coverage_after_round11": "covered",
    "rule": "latest",
    "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
    "created": "2026-09-21",
@@ -1751,13 +1753,13 @@
      }
     },
     "smallest_published": {
-     "gb": null,
-     "file": "no GGUF, MLX or Strata export found on 2026-11-23 (unsloth, bartowski, mlx-community searched)",
-     "read": "2026-11-23 from the Hugging Face tree",
+     "gb": 126.37,
+     "file": "ggml-org/MiMo-V2.6-Flash-RL-GGUF Q2_K (two shards, 126.37 GB; MXFP4 167.4 GB; no q4_0 or IQ1_S export)",
+     "read": "2026-12-02 from the Hugging Face tree",
      "fits_resident_at_32k": [],
      "a2_q4_0_estimate_gb": 174.8,
      "fits_a2_q4_0": true,
-     "verdict": "no local export exists"
+     "verdict": "fits no Local Mind machine; only the Atlas A2 by the q4_0 estimate"
     }
    },
    "engine_coverage": {

@@ -1,0 +1,13 @@
+{
+ "round": 11,
+ "written": "2026-12-02T20:30:06Z",
+ "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+ "edit": "discovery: re-read the Hugging Face tree for MiMo-V2.6-Flash-RL, whose no-local-export verdict was from 2026-11-23; ggml-org now publishes a 126.37 GB Q2_K GGUF and a 167.4 GB MXFP4, so update smallest_published and publish the explicit does-not-fit row",
+ "predicted": {
+  "metric": "C",
+  "from": 0.920,
+  "direction": "up",
+  "magnitude": "+0.02",
+  "note": "126.37 GB Q2_K plus 4.83 GB f16 KV at 32K, times 1.1, is about 144 GB, above the 128 GB boxes; only the Atlas A2 fits by the q4_0 estimate and no q4_0 export is published. No download, no rate; C 46/50 -> 47/50."
+ }
+}
