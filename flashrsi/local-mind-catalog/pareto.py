@@ -9,11 +9,11 @@ member (decode >= 5 tok/s) with the best score, ties within 1 point decided on d
 stays beside it; an incumbent with a lower score loses its pick. Writes pick/class and a dated head to each box note
 between <!--picks--> markers.  usage: pareto.py DATE [--write]
 """
-import json, re, sys
+import glob, json, re, sys
 ROOT = "/Users/yijun/yijunyu.github.io"
 DATE = sys.argv[1]; WRITE = "--write" in sys.argv
 M = json.load(open(f"{ROOT}/local-mind/machines.json"))
-CD = json.load(open(f"{ROOT}/flashrsi/local-mind-catalog/candidates-2026-11-22.json"))
+CD = json.load(open(sorted(glob.glob(f"{ROOT}/flashrsi/local-mind-catalog/candidates-*.json"))[-1]))
 cand = {c["id"]: c for c in CD["candidates"]}
 CAP = {"m1u": 115.4, "m2max": 55.6, "m4mini": 12.7, "gb10": 128, "amd395": 130, "a2": 512}
 TIERS = [("1M", 1048576), ("512K", 524288), ("256K", 262144), ("128K", 131072), ("32K", 32768)]

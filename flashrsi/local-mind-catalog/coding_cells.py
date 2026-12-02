@@ -10,10 +10,10 @@ reported_by and source_class ('primary' | 'verified-from-session' | 'unverified-
 entry is shown in italics with a marker and never feeds the Pareto rule. probes: from probes.json.
 usage: coding_cells.py [--write]   prints per-class counts
 """
-import json, os, re, sys
+import glob, json, os, re, sys
 ROOT = "/Users/yijun/yijunyu.github.io"; FD = f"{ROOT}/flashrsi/local-mind-catalog"
 M = json.load(open(f"{ROOT}/local-mind/machines.json"))
-CD = json.load(open(f"{FD}/candidates-2026-11-22.json"))
+CD = json.load(open(sorted(glob.glob(f"{FD}/candidates-*.json"))[-1]))
 cand = {c["id"]: c for c in CD["candidates"]}
 rowmap = json.load(open(f"{FD}/rowmap.json"))
 extra = json.load(open(f"{FD}/extra-scores.json")) if os.path.exists(f"{FD}/extra-scores.json") else {}

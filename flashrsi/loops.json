@@ -21,7 +21,7 @@
    "conflict": null,
    "policy": "claude-opus-5.5",
    "policy_source": "the catalog-maintainer subagent session that declared this campaign, 2026-11-22, launched from -Users-yijun-ds4-rs-metal; model id claude-opus-5-5. Round 0 only; later rounds record their own policy.",
-   "benchmark": "candidates-2026-11-22 (frozen, 50 upstream LLMs: 25 latest + 25 popular; rules and sources inside the file)",
+   "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
    "kpi": "C = covered / candidates over the newest frozen candidates file; covered = a measured row of the same upstream model on a box it fits, or an explicit does-not-fit row. Secondary: share of picks on the Pareto front (decode, memory, context, coding capability), GB of benchmark weights on the internal disk",
    "kpi_reader": "python3 flashrsi/local-mind-catalog/kpi.py",
    "kpi_deterministic": true,
@@ -36,7 +36,7 @@
     "slots": 1,
     "purpose": "the M1 Ultra Studio (pool host ultrahub, the catalogue's m1u): one measurement at a time, never beside a ds4-server or bench/v41_* job; mini and the M2 Max laptop are preferred where the model fits"
    },
-   "standing": "C 48/50 = 0.960 after round 14. SenseNova's annelo conversion also fails (sensenova_loop unknown in build 12774 and OVH fork 7c8d1e7). Hy4's hy4 engine 0.1.66 is the newest in the signed Strata feed and still fails the MoE pipeline compile. Two remain uncovered, both engine-blocked; no further round on the frozen 50 can move C without a newer hy4 engine or a sensenova_loop engine/fork."
+   "standing": "C 51/55 = 0.927 after the 2026-12-02 freeze (48/50 before it). New: Amazon Ergo, GigaChat4-708B and LingSante-3.1-flash covered by no-fit rows; Kolibri-1.1 and Raon-1-mini fit at 4 bits but have no GGUF/MLX export. Old blockers Hy4 (Strata hy4 0.1.66) and SenseNova (no engine) remain. Four uncovered."
   }
  ]
 }

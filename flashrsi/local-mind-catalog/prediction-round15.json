@@ -1,0 +1,13 @@
+{
+ "round": 15,
+ "written": "2026-12-02T21:55:00Z",
+ "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+ "edit": "discovery freeze: candidates-2026-12-02.json carries the 50 from 2026-11-22 plus five upstream releases that meet the rules: Amazon-FMR/Ergo (2026-11-23), ai-sage/GigaChat4-708B-A41B, inclusionAI/LingSante-3.1-flash, Aleph-Alpha/Kolibri-1.1 and KRAFTON/Raon-1-mini. Ergo, GigaChat4 and LingSante get explicit no-fit rows; Kolibri and Raon fit at 4 bits but have no GGUF or MLX export yet",
+ "predicted": {
+  "metric": "C",
+  "from": 0.960,
+  "direction": "down",
+  "magnitude": "-0.033",
+  "note": "the frozen list grows from 50 to 55 and coverage from 48 to 51, so C reads 51/55 = 0.927. The drop is the denominator, not a lost measurement. The two fit-but-no-export candidates stay uncovered until a conversion appears."
+ }
+}

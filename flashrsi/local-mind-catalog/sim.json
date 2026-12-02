@@ -461,6 +461,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the 2026-11-22 frozen list is ten days old and its latest window closed before five qualifying upstream releases; the remaining two old candidates are both engine-blocked",
+      "attempts": [
+        {
+          "action": "freeze candidates-2026-12-02.json: the old 50 plus Amazon Ergo, GigaChat4-708B-A41B, LingSante-3.1-flash, Kolibri-1.1 and Raon-1-mini; add no-fit rows for the three huge releases; make coding_cells.py and pareto.py read the newest freeze",
+          "rationale": "Ergo, GigaChat4 and LingSante are 572-1106B with no q4_0 export, so no Local Mind box holds them; Kolibri and Raon fit at 4 bits but publish only FP8/MXFP8 safetensors, no GGUF or MLX, so they stay uncovered. The denominator grows 50 to 55 and coverage 48 to 51.",
+          "predicted": {
+            "direction": "down",
+            "from": 0.96,
+            "magnitude": "-0.033",
+            "metric": "C",
+            "note": "the frozen list grows from 50 to 55 and coverage from 48 to 51, so C reads 51/55 = 0.927; the drop is the denominator, not a lost measurement"
+          },
+          "observed": {
+            "delta": "-0.033",
+            "metric": "C",
+            "note": "C 51/55 = 0.927 exactly as predicted. Three new no-fit rows (Ergo, GigaChat4-708B, LingSante-3.1-flash); Kolibri-1.1 and Raon-1-mini remain uncovered because only FP8 safetensors are published. No pick changes; internal-disk weights unchanged at 148.8 GB. Four uncovered in total: those two plus the old Hy4 and SenseNova blockers.",
+            "value": 0.927,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 15
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
