@@ -447,5 +447,52 @@
    "reported_by": "vendor",
    "source_class": "primary"
   }
+ ],
+ "gpt-oss-120b": [
+  {
+   "benchmark": "SWE-bench Verified",
+   "value": 62.4,
+   "setting": "reasoning high (Figure 2, gpt-oss model card paper)",
+   "source_url": "https://arxiv.org/html/2508.10925",
+   "source_date": "2025-08 (arXiv 2508.10925v1)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "Aider polyglot",
+   "value": 41.8,
+   "setting": "gpt-oss-120b (high), diff format; percent well-formed 79.1",
+   "source_url": "https://raw.githubusercontent.com/Aider-AI/aider/main/aider/website/_data/polyglot_leaderboard.yml",
+   "source_date": "2025-08-06 (entry date)",
+   "reported_by": "third-party leaderboard (Aider polyglot)",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "Terminal-Bench 2.0",
+   "value": 18.7,
+   "setting": "Terminal-Bench 2.0 (official leaderboard, per Laguna-XS card)",
+   "source_url": "https://huggingface.co/poolside/Laguna-XS-2.1",
+   "source_date": "2026-08-19 (HF card last modified)",
+   "reported_by": "third-party (poolside Laguna-XS-2.1 card citing TB leaderboard)",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "LiveCodeBench v5 (2024-07 to 2024-12)",
+   "value": 88,
+   "setting": "LiveCodeBench v5 (2024-07 to 2024-12)",
+   "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+   "source_date": "2026-08-25 (HF card last modified)",
+   "reported_by": "third-party (NVIDIA Nemotron-3-Super card)",
+   "source_class": "primary"
+  },
+  {
+   "benchmark": "LiveCodeBench v6",
+   "value": 82.7,
+   "setting": "LiveCodeBench v6",
+   "source_url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+   "source_date": "2026-03-02 (HF card last modified)",
+   "reported_by": "third-party (Qwen3.5-9B card)",
+   "source_class": "primary"
+  }
  ]
 }

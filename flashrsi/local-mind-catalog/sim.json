@@ -182,6 +182,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "gpt-oss-120b fit a 128 GB box and its file was already on disk, but round 3 left it unmeasured for host contention, so it stayed a catalogued-only row and the KPI could not count it",
+      "attempts": [
+        {
+          "action": "measure gpt-oss-120b on the M1 Ultra with llama.cpp build 12774: llama-bench pp512/tg128, 3 repetitions, f16 KV, -ngl 99; served pairbench and streaming tool-call probes on the same build; publish the row with the busy-host caveat; fix Terminal-Bench version parsing for \"Terminal Bench Core 2.0\"",
+          "rationale": "the 65.37 GB file fits 128 GB with 10% headroom and the installed llama.cpp supports gpt-oss, so a no-fit row would be false. Round 3 held it for host contention, not for a fit or engine reason.",
+          "predicted": {
+            "direction": "up",
+            "from": 0.88,
+            "magnitude": "+0.02 (to 0.900): gpt-oss-120b covered by a measured row",
+            "metric": "C",
+            "note": "decode 20-35 tok/s, prefill 80-200 t/s; both probes pass; host busy with unrelated cargo test/build jobs, so the rates are floors. If the architecture failed to load or a probe failed, C would stay 0.880 and the round would record no effect."
+          },
+          "observed": {
+            "delta": "+0.02",
+            "metric": "C",
+            "note": "C 44/50 -> 45/50 exactly as predicted. llama-bench on the M1 Ultra: pp512 807.58 +/- 14.38 t/s, tg128 68.17 +/- 0.31 tok/s, above the predicted range, fully offloaded, 3 reps, f16 KV, default context; served cross-check 65.71 tok/s decode and 856.9 t/s prefill. 17x23 returned 391 and the streaming tool call returned get_weather(Paris). Host busy (load 6.5 on 20 cores, unrelated cargo test/build), so both rates are floors. No pick changes; internal-disk weights unchanged at 148.8 GB; five candidates remain uncovered.",
+            "value": 0.9,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-11-22 (frozen, 50 upstream LLMs: 25 latest + 25 popular; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 6
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

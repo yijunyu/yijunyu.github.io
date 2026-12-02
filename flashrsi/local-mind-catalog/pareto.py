@@ -113,4 +113,4 @@ for b in M["boxes"]:
         b["note"] = head + note
         heads[b["id"]] = head
 print("\n".join(changes) or "no pick changes")
-if WRITE: open(f"{ROOT}/local-mind/machines.json", "w").write(json.dumps(M, indent=2, ensure_ascii=True))
+if WRITE: open(f"{ROOT}/local-mind/machines.json", "w").write(json.dumps(M, indent=2, ensure_ascii=False))

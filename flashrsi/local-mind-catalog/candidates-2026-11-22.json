@@ -4992,6 +4992,7 @@
   },
   {
    "id": "openai/gpt-oss-120b",
+   "coverage_after_round6": "covered",
    "rule": "popular",
    "source": "https://huggingface.co/openai/gpt-oss-120b",
    "created": "2025-08-04",

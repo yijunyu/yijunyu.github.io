@@ -36,7 +36,7 @@
     "slots": 1,
     "purpose": "the M1 Ultra Studio (pool host ultrahub, the catalogue's m1u): one measurement at a time, never beside a ds4-server or bench/v41_* job; mini and the M2 Max laptop are preferred where the model fits"
    },
-   "standing": "C 44/50 = 0.880 after round 5 (40/50 after round 4). Round 5 applied the no-fit coverage rule retroactively: Inkling-2-Small, Hy4, GLM-5.3 and NVIDIA-Nemotron-3-Ultra-550B-A55B rowed. Six remain uncovered: Hy4-flash, Nemotron-3-Super and gpt-oss-120b fit a 128 GB box but were not run; SenseNova-Loop-9B and Olala have no loading engine; MiMo-V2.6-Flash-RL has no local export."
+   "standing": "C 45/50 = 0.900 after round 6 (44/50 after round 5). Round 6 measured gpt-oss-120b on the M1 Ultra: 68.17 tok/s decode, 807.58 t/s prefill (llama.cpp build 12774, busy host so floors; 17x23 and tool call pass). Five remain uncovered: Hy4-flash and Nemotron-3-Super fit a 128 GB box but were not run; SenseNova-Loop-9B and Olala have no loading engine; MiMo-V2.6-Flash-RL has no local export."
   }
  ]
 }

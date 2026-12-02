@@ -1,0 +1,13 @@
+{
+ "round": 6,
+ "written": "2026-12-02T18:28:19Z",
+ "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+ "edit": "measurement: gpt-oss-120b (gpt-oss-120b-F16.gguf, 65.37 GB, already on /Volumes/Data) on the M1 Ultra with llama.cpp build 12774; llama-bench pp512/tg128, 3 repetitions, f16 KV, -ngl 99; then the 17x23 and streaming tool-call probes on a server of the same build",
+ "predicted": {
+  "metric": "C",
+  "from": 0.880,
+  "direction": "up",
+  "magnitude": "+0.02 (to 0.900): gpt-oss-120b covered by a measured row",
+  "note": "decode 20-35 tok/s, prefill 80-200 t/s; both probes pass; the host is busy with unrelated cargo test/build jobs, so the rates are floors, not quiet-box numbers. If the architecture fails to load or a probe fails, C stays 0.880 and the round records no effect."
+ }
+}

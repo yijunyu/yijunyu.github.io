@@ -37,7 +37,7 @@ def bench_key(s):
     if re.search(r"SWE-?bench Multilingual", b, re.I): return "swe_ml"
     if re.search(r"SWE-?bench Verified", b, re.I): return "swe_v"
     if "Terminal" in b:
-        m = re.search(r"Terminal-?Bench\s*(\d+)\.(\d+)", st, re.I)
+        m = re.search(r"Terminal[ -]?Bench\b[^0-9]{0,32}(\d+)\.(\d+)", st, re.I)
         k = f"tb{m.group(1)}_{m.group(2)}" if m else "tb_nv"
         return k if any(x["key"] == k for x in BENCHES) else None
     if "LiveCodeBench" in b:

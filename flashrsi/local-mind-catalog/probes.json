@@ -90,6 +90,11 @@
   "Inkling-2-Mini UD-IQ2_XXS": {
    "check_17x23": "pass",
    "date": "2026-11-22"
+  },
+  "gpt-oss-120b": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-02"
   }
  },
  "m2max": {
