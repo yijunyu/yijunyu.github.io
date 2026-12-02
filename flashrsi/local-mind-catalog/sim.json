@@ -213,6 +213,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the fit rule counts weights plus KV and 10% headroom against the box total, not the host current active working set, so an 82.5 GB model on a 128 GB host that already holds about 20 GB active thrashes swap during load",
+      "attempts": [
+        {
+          "action": "attempted NVIDIA-Nemotron-3-Super-120B-A12B UD-Q4_K_M on the M1 Ultra with llama-bench build 12774; killed at 10 min with 38.4 GB RSS and 11.1 of 12.3 GB swap used, before any test ran; no rate published and no row added",
+          "rationale": "the file fits the arithmetic (82.5 GB weights + 0.27 GB f16 KV, times 1.1, is about 91 GB against 128 GB) but the host had about 20 GB active and 72 GB of inactive file cache; the load displaced the cache and filled swap, so any rate would have been a thrash floor rather than a hardware rate",
+          "predicted": {
+            "direction": "up",
+            "from": 0.9,
+            "magnitude": "+0.02 (to 0.920): Nemotron-3-Super covered by a measured row",
+            "metric": "C",
+            "note": "decode 20-45 tok/s, prefill 150-500 t/s; both probes pass; host load 3.0 on 20 cores with no model-resident process, so the rates are floors if background work continues"
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C",
+            "note": "benchmark cancelled during load at 09:42 elapsed: 38.4 GB RSS, 11.14 of 12.29 GB swap used, free pages 5,522 of 16 KB; no test ran and no rate was produced. C unchanged at 45/50. The fit rule overstates what a 128 GB host can load while about 20 GB is active; a retry needs a quieter host or a smaller export.",
+            "value": 0.9,
+            "verdict": "no-effect"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-11-22 (frozen, 50 upstream LLMs: 25 latest + 25 popular; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 7
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

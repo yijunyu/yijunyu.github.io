@@ -1,0 +1,13 @@
+{
+ "round": 7,
+ "written": "2026-12-02T19:02:35Z",
+ "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+ "edit": "measurement: NVIDIA-Nemotron-3-Super-120B-A12B UD-Q4_K_M (three shards, 82.5 GB, already on /Volumes/Data) on the M1 Ultra with llama.cpp build 12774; llama-bench pp512/tg128, 3 repetitions, f16 KV, -ngl 99; then the 17x23 and streaming tool-call probes on a server of the same build",
+ "predicted": {
+  "metric": "C",
+  "from": 0.900,
+  "direction": "up",
+  "magnitude": "+0.02 (to 0.920): NVIDIA-Nemotron-3-Super-120B-A12B covered by a measured row",
+  "note": "decode 20-45 tok/s, prefill 150-500 t/s; both probes pass; host load 3.0 on 20 cores with no model-resident process, so the rates are floors if background work continues. If nemotron_h fails to load or a probe fails, C stays 0.900 and the round records no effect."
+ }
+}
