@@ -4,9 +4,9 @@
   "target_campaign": "local-mind-catalog-claude-opus-5-5",
   "target_policy": "claude-opus-5.5",
   "created": "2026-11-22T18:10:16Z",
-  "benchmark": "candidates-2026-11-22 (frozen, 50 upstream LLMs: 25 latest + 25 popular; rules and sources inside the file)",
+  "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
   "harness": [
-    "flashrsi/local-mind-catalog/candidates-2026-11-22.json (discovery list, fit rule, coverage rule)",
+    "flashrsi/local-mind-catalog/candidates-2026-12-02.json (discovery list, fit rule, coverage rule)",
     "flashrsi/local-mind-catalog/kpi.py",
     "~/.claude/agents/catalog-maintainer.md (role: measurement method, retirement and Pareto rules)"
   ],
