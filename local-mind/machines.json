@@ -864,7 +864,7 @@
           "size": "5.23 GiB (Q4_K_M GGUF)",
           "modes": [],
           "decode": null,
-          "engine": "no loadable GGUF at llama.cpp builds 10964 and 12774: the 5.3 GB Q4_K_M fails with done_getting_tensors: wrong number of tensors; expected 523, got 427 (96 undefined mhc_* tensors); the other public conversion declares sensenova_loop, which llama.cpp does not have",
+          "engine": "no loadable GGUF at llama.cpp builds 10964 and 12774 or the OVHai fork: the 5.3 GB Q4_K_M fails with done_getting_tensors: wrong number of tensors; expected 523, got 427 (96 undefined mhc_* tensors); the other public conversion declares sensenova_loop, which none of those engines has",
           "ctx": "256k",
           "ctx_tokens": 262144,
           "ctx_src": "SenseNova-Loop-9B-Preview-Q4_K_M.gguf qwen35.context_length (262144); the two public Q4_K_M conversions each fail for a DIFFERENT reason, both read off the loader: AtomicChat declares qwen35 but carries 523 tensors where that arch expects 427 (96 mhc_* hyper-connection tensors it does not define), and annelo declares sensenova_loop, which no upstream llama.cpp architecture list contains",

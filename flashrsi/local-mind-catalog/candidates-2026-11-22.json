@@ -632,7 +632,7 @@
     }
    },
    "engine_coverage": {
-    "llama.cpp": "tried on amd395 with the publisher's own GGUF: llama.cpp b12633 has no 'sensenova_loop' architecture",
+    "llama.cpp": "tried on amd395 b12633 and m1u build 12774 plus OVHai fork 7c8d1e7: no sensenova_loop. The AtomicChat Q4_K_M fails the tensor count (523 vs 427); annelo declares sensenova_loop, which none of those engines has.",
     "Strata": "not tried",
     "mlx-serve": "not tried",
     "ggml-rs": "not tried: not installed on any reachable host (install not authorised in round 0)",

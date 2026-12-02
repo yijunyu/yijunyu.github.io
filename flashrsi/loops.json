@@ -36,7 +36,7 @@
     "slots": 1,
     "purpose": "the M1 Ultra Studio (pool host ultrahub, the catalogue's m1u): one measurement at a time, never beside a ds4-server or bench/v41_* job; mini and the M2 Max laptop are preferred where the model fits"
    },
-   "standing": "C 48/50 = 0.960 after round 13. Olala-v1.0-mini-7A1B measured through OVHai's llama.cpp fork 7c8d1e7: 110.74 tok/s decode, 1315.77 t/s prefill (q6_k, -fa 1; 17x23 and tool call pass). Two remain uncovered: Hy4-Flash (Strata hy4 engine compile blocker), SenseNova (no engine)."
+   "standing": "C 48/50 = 0.960 after round 14. SenseNova's annelo conversion also fails (sensenova_loop unknown in build 12774 and OVH fork 7c8d1e7). Hy4's hy4 engine 0.1.66 is the newest in the signed Strata feed and still fails the MoE pipeline compile. Two remain uncovered, both engine-blocked; no further round on the frozen 50 can move C without a newer hy4 engine or a sensenova_loop engine/fork."
   }
  ]
 }

@@ -430,6 +430,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "SenseNova other public conversion declares sensenova_loop; the engine coverage had tested only the AtomicChat file on b12633, not the annelo file on the newer build/fork",
+      "attempts": [
+        {
+          "action": "tested annelo-Q4_K_M.gguf with the OVHai fork 7c8d1e7: unknown model architecture sensenova_loop; no test ran; the row now cites both conversions and the newer engine",
+          "rationale": "the fork adds olala, not sensenova_loop; both public conversions are unloadable for different reasons, and the candidate stays uncovered",
+          "predicted": {
+            "direction": "flat",
+            "from": 0.96,
+            "magnitude": "+0",
+            "metric": "C",
+            "note": "the fork is olala-specific; sensenova_loop may still be absent, so C likely stays 48/50. Upside +0.02 if it loads and both probes pass."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C",
+            "note": "C unchanged at 48/50, as predicted. OVHai fork 7c8d1e7 reports unknown model architecture sensenova_loop for annelo-Q4_K_M.gguf; no rate, no row change beyond the refreshed engine note. Two candidates remain.",
+            "value": 0.96,
+            "verdict": "no-effect"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-11-22 (frozen, 50 upstream LLMs: 25 latest + 25 popular; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 14
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+ "round": 14,
+ "written": "2026-12-02T21:23:09Z",
+ "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+ "edit": "retest SenseNova-Loop-9B's second public conversion (annelo-Q4_K_M.gguf, 8.3 GB, declares sensenova_loop) with the OVHai llama.cpp fork built for Olala, which is based on a newer master than the installed Homebrew 12774",
+ "predicted": {
+  "metric": "C",
+  "from": 0.960,
+  "direction": "flat",
+  "magnitude": "+0",
+  "note": "the fork is olala-specific but tracks a newer llama.cpp; sensenova_loop may still be absent, so C likely stays 48/50. Upside +0.02 if it loads and both probes pass; then decode 30-70 tok/s and prefill 300-800 t/s are expected."
+ }
+}
