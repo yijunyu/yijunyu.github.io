@@ -1,0 +1,13 @@
+{
+ "round": 8,
+ "written": "2026-12-02T19:14:11Z",
+ "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+ "edit": "fit rule: add a load-time working-set gate. Box-memory headroom is necessary but not sufficient; before loading a model whose weights exceed 64 GB or half the box memory, require the host's active plus wired memory to leave weights + KV + 20% headroom, else wait or use another host.",
+ "predicted": {
+  "metric": "C",
+  "from": 0.900,
+  "direction": "flat",
+  "magnitude": "0 (C stays 45/50); no row or coverage change",
+  "note": "the gate prevents a repeat of the round-7 load that reached 38.4 GB RSS and 11.1 of 12.3 GB of swap without running a test. It does not make Nemotron-Super measurable; that still needs a quieter host or a smaller export."
+ }
+}

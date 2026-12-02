@@ -244,6 +244,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the fit rule tests weights plus KV plus 10% against box memory but has no load-time working-set gate, so a load that fits on paper can thrash swap before any test",
+      "attempts": [
+        {
+          "action": "fit rule: for a model over 64 GB or half the box memory, require the host active plus wired memory to leave weights + KV + 20% headroom before loading; otherwise wait or use another host",
+          "rationale": "round 7 reached 38.4 GB RSS and 11.1 of 12.3 GB of swap on an 82.5 GB Nemotron-Super load without running a test. The box had 128 GB, but about 20 GB was active and 72 GB was inactive file cache; the arithmetic fit, the load did not.",
+          "predicted": {
+            "direction": "flat",
+            "from": 0.9,
+            "magnitude": "0 (C stays 45/50); no row or coverage change",
+            "metric": "C",
+            "note": "written in prediction-round8.json at 19:14Z before the edit; the gate prevents a repeat of the round-7 load but does not make Nemotron-Super measurable"
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C",
+            "note": "C 45/50 unchanged, as predicted. The fit rule now has a load-time working-set gate; no row, coverage or pick change. Five candidates remain uncovered. Swap still held 11.1 GB after the stalled process exited, so the next load must wait for active memory to fall.",
+            "value": 0.9,
+            "verdict": "no-effect"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-11-22 (frozen, 50 upstream LLMs: 25 latest + 25 popular; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 8
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
