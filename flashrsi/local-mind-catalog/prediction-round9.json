@@ -1,0 +1,13 @@
+{
+ "round": 9,
+ "written": "2026-12-02T19:45:03Z",
+ "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+ "edit": "retest SenseNova-Loop-9B on the M1 Ultra: load the local 5.3 GB Q4_K_M with llama.cpp build 12774 and run llama-bench pp512/tg128; if it loads, run the 17x23 and tool-call probes and publish the measured row",
+ "predicted": {
+  "metric": "C",
+  "from": 0.900,
+  "direction": "flat",
+  "magnitude": "+0",
+  "note": "the catalogue says no engine loads this GGUF at build 10964; the installed build is 12774 but the architecture may still be missing, so C likely stays 45/50. Upside +0.02 if it loads and both probes pass; then decode 40-90 tok/s and prefill 300-900 t/s are expected."
+ }
+}

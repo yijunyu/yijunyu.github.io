@@ -275,6 +275,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the catalogue no-engine verdict for SenseNova-Loop-9B was taken at llama.cpp build 10964; the installed build is 12774, so the verdict was stale",
+      "attempts": [
+        {
+          "action": "retested the 5.3 GB Q4_K_M with llama-bench build 12774: the loader rejects it with done_getting_tensors: wrong number of tensors; expected 523, got 427, so 96 tensors are undefined; no test ran; the row now cites build 12774",
+          "rationale": "the model fits every box and the file is small, so only a load test can distinguish a stale engine gap from a runnable row. The retest confirms the architecture mapping is still incomplete at the current build.",
+          "predicted": {
+            "direction": "flat",
+            "from": 0.9,
+            "magnitude": "+0",
+            "metric": "C",
+            "note": "the catalogue says no engine loads this GGUF at build 10964; the installed build is 12774 but the architecture may still be missing, so C likely stays 45/50. Upside +0.02 if it loads and both probes pass."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C",
+            "note": "C 45/50 unchanged, as predicted. llama.cpp build 12774 still rejects the 5.3 GB Q4_K_M: done_getting_tensors expected 523, got 427 (96 undefined mhc_* tensors); no rate, no row change beyond the refreshed engine note, no coverage or pick change. Five candidates remain uncovered.",
+            "value": 0.9,
+            "verdict": "no-effect"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-11-22 (frozen, 50 upstream LLMs: 25 latest + 25 popular; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 9
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

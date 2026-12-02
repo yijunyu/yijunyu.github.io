@@ -36,7 +36,7 @@
     "slots": 1,
     "purpose": "the M1 Ultra Studio (pool host ultrahub, the catalogue's m1u): one measurement at a time, never beside a ds4-server or bench/v41_* job; mini and the M2 Max laptop are preferred where the model fits"
    },
-   "standing": "C 45/50 = 0.900 after round 8. Round 7's Nemotron-Super load thrashed swap (38.4 GB RSS, 11.1 of 12.3 GB) and produced no rate; round 8 added a load-time working-set gate to the fit rule. Five remain uncovered: Hy4-flash and Nemotron-3-Super fit a 128 GB box but were not run; SenseNova-Loop-9B and Olala have no loading engine; MiMo-V2.6-Flash-RL has no local export."
+   "standing": "C 45/50 = 0.900 after round 9. Round 9 retested SenseNova-Loop-9B at llama.cpp build 12774; it still fails with 96 undefined tensors (523 vs 427), so no rate. Five remain uncovered: Hy4-flash and Nemotron-3-Super fit a 128 GB box but were not run; SenseNova-Loop-9B and Olala have no loading engine; MiMo-V2.6-Flash-RL has no local export."
   }
  ]
 }
