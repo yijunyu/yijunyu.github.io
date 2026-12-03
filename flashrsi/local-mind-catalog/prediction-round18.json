@@ -1,0 +1,11 @@
+{
+  "round": 18,
+  "written": "2026-12-03T01:00:00Z",
+  "check": "Could the newly catalogued Magnitude engine cover any of the four uncovered candidates (Hy4, SenseNova, Kolibri, Raon)?",
+  "answer": "No for Hy4: magnitude.dev/models lists Qwen 3.5-3.8, Gemma 4, LFM 2.5/3, Nemotron 3/3.5, Muse Glimmer, Inkling 2, DeepSeek V4.1 and GLM-5.3 Flash; Tencent Hy4 is not a supported family. SenseNova has no engine; Kolibri and Raon still publish only FP8/MXFP8 safetensors.",
+  "predicted": {
+    "c": "51/55 = 0.927 unchanged; no candidate moves",
+    "hy4": "still engine-blocked: the DwarfStar/Strata hy4 0.1.67 has no changes; Magnitude does not support the family"
+  },
+  "why": "Magnitude writes per-family kernels and lists no Hy4 family, so it cannot load the Hy4-Flash GGUF that the catalogue's Hy4 row would need. The uncovered set is unchanged."
+}
