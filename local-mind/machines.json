@@ -3167,7 +3167,7 @@
       "id": "gb10",
       "label": "DGX Spark · GB10 · 128 GB",
       "price": "$4,699 · NVIDIA list, Feb 2026",
-      "note": "<!--picks--><strong>Our picks (2026-12-02), recomputed per context tier on the Pareto front.</strong> Axes: decode; memory as weights plus the f16 cache at the tier's context (each row sits in the largest tier it fits on this machine with 10% headroom); context; and coding capability as the model's highest vendor-reported SWE-bench Verified score, or Terminal-Bench 2.1 where no row in the tier has one. Vendors use different harnesses, so a gap of a point or less is a tie, decided on decode, and a row with no published score cannot be shown dominated on capability. Script: flashrsi/local-mind-catalog/pareto.py. <b>1M:</b> DeepSeek-V4-Flash (21.0&nbsp;tok/s, 100.9&nbsp;GB with the cache at 1M, SWE-bench Verified 79.0) has the highest vendor-reported SWE-bench Verified score on the front.<!--/picks--> <strong>Superseded picks (2026-11-07).</strong> One model measured on this box, so one row: DeepSeek-V4-Flash at 21.0 tok/s. The same DeepSeek-V4-Flash file on an NVIDIA GB10 Grace&nbsp;Blackwell desktop through the reference CUDA engine, so the model and the quantisation are comparable to the Mac rows even though the engine is not. Measured August 2026 as an A/B/B/A sequence, three repetitions per arm, GPU clock sampled throughout (2405–2535&nbsp;MHz); the repetitions spanned 0.06&nbsp;tok/s. The weights sit in unified memory rather than streaming, which is why an 87&nbsp;GB model reports a resident rate on a 128&nbsp;GB box.",
+      "note": "<!--picks--><strong>Our picks (2026-12-02), recomputed per context tier on the Pareto front.</strong> Axes: decode; memory as weights plus the f16 cache at the tier's context (each row sits in the largest tier it fits on this machine with 10% headroom); context; and coding capability as the model's highest vendor-reported SWE-bench Verified score, or Terminal-Bench 2.1 where no row in the tier has one. Vendors use different harnesses, so a gap of a point or less is a tie, decided on decode, and a row with no published score cannot be shown dominated on capability. Script: flashrsi/local-mind-catalog/pareto.py. <b>1M:</b> DeepSeek-V4-Flash (21.0&nbsp;tok/s, 100.9&nbsp;GB with the cache at 1M, SWE-bench Verified 79.0) has the highest vendor-reported SWE-bench Verified score on the front. <b>32K:</b> no pick &mdash; Qwen3.8-Flash-Next (Magnitude), GLM-5.3-Flash (Magnitude), Inkling-2-Mini (Magnitude) have no published coding-agent score, so nothing in this tier is recommended on capability.<!--/picks--> <strong>Superseded picks (2026-11-07).</strong> One model measured on this box, so one row: DeepSeek-V4-Flash at 21.0 tok/s. The same DeepSeek-V4-Flash file on an NVIDIA GB10 Grace&nbsp;Blackwell desktop through the reference CUDA engine, so the model and the quantisation are comparable to the Mac rows even though the engine is not. Measured August 2026 as an A/B/B/A sequence, three repetitions per arm, GPU clock sampled throughout (2405–2535&nbsp;MHz); the repetitions spanned 0.06&nbsp;tok/s. The weights sit in unified memory rather than streaming, which is why an 87&nbsp;GB model reports a resident rate on a 128&nbsp;GB box.",
       "rows": [
         {
           "name": "Looped Qwen3.8-Flash-Next (vLLM)",
@@ -3216,6 +3216,101 @@
           "note": "2026-12-02: catalogued from the UBTree card; the gb10 128 GB holds the target and draft, but the upstream TPS is TP8 and no single-gb10 run exists here.",
           "source_url": "https://huggingface.co/inclusionAI/Qwen3.8-27B-UBTree",
           "source_date": "2026-12-02",
+          "reported_by": "third party",
+          "source_class": "primary"
+        },
+        {
+          "name": "DeepSeek-V4.1-Flash (Magnitude)",
+          "params": "552B MoE (16B active, 384 experts top-6); IQ2_XXS GSQ-RCO; DSpark drafter",
+          "size": "249 GB on disk",
+          "modes": [
+            "gpu"
+          ],
+          "decode": "40 tok/s",
+          "prefill": "392 t/s",
+          "engine": "Magnitude v0.3.7, default settings (upstream DGX Spark benchmark); 64k context",
+          "ctx": "64k",
+          "ctx_tokens": 65536,
+          "ctx_src": "Magnitude benchmark methodology: 64k context, speculative decoding on",
+          "note": "Upstream number, not measured here; the DGX Spark is the gb10. The catalogue's DeepSeek-V4-Flash row below is the older model on ds4.",
+          "source_url": "https://magnitude.dev/benchmarks",
+          "source_date": "2026-12-01 (benchmarks v0.3.12)",
+          "reported_by": "third party",
+          "source_class": "primary"
+        },
+        {
+          "name": "Qwen3.8-Flash-Next (Magnitude)",
+          "params": "180B MoE (6B active, 512 experts top-10); Q2_0 GSQ-RCO; MTP head shared Q8_0",
+          "size": "66 GB on disk",
+          "modes": [
+            "gpu"
+          ],
+          "decode": "92 tok/s",
+          "prefill": "1,298 t/s",
+          "engine": "Magnitude v0.3.7, default settings (upstream DGX Spark benchmark); 64k context",
+          "ctx": "64k",
+          "ctx_tokens": 65536,
+          "ctx_src": "Magnitude benchmark methodology: 64k context, speculative decoding on",
+          "note": "Upstream number, not measured here; the DGX Spark is the gb10.",
+          "source_url": "https://magnitude.dev/benchmarks",
+          "source_date": "2026-12-01 (benchmarks v0.3.12)",
+          "reported_by": "third party",
+          "source_class": "primary"
+        },
+        {
+          "name": "GLM-5.3-Flash (Magnitude)",
+          "params": "321B MoE (18B active, 288 experts top-8); UD-IQ2_XXS; built-in MTP layer",
+          "size": "102 GB on disk",
+          "modes": [
+            "gpu"
+          ],
+          "decode": "36 tok/s",
+          "prefill": "889 t/s",
+          "engine": "Magnitude v0.3.7, default settings (upstream DGX Spark benchmark); 64k context",
+          "ctx": "64k",
+          "ctx_tokens": 65536,
+          "ctx_src": "Magnitude benchmark methodology: 64k context, speculative decoding on",
+          "note": "Upstream number, not measured here; the DGX Spark is the gb10.",
+          "source_url": "https://magnitude.dev/benchmarks",
+          "source_date": "2026-12-01 (benchmarks v0.3.12)",
+          "reported_by": "third party",
+          "source_class": "primary"
+        },
+        {
+          "name": "Inkling-2-Mini (Magnitude)",
+          "params": "26.4B MoE (5.4B active, 128 experts top-8, looped 3x); NVFP4 QAT; DFlash 2 drafter",
+          "size": "19 GB on disk",
+          "modes": [
+            "gpu"
+          ],
+          "decode": "88 tok/s",
+          "prefill": "3,386 t/s",
+          "engine": "Magnitude v0.3.12, default settings (upstream DGX Spark benchmark); 64k context",
+          "ctx": "64k",
+          "ctx_tokens": 65536,
+          "ctx_src": "Magnitude benchmark methodology: 64k context, speculative decoding on",
+          "note": "Upstream number, not measured here; the DGX Spark is the gb10.",
+          "source_url": "https://magnitude.dev/benchmarks",
+          "source_date": "2026-12-01 (benchmarks v0.3.12)",
+          "reported_by": "third party",
+          "source_class": "primary"
+        },
+        {
+          "name": "Inkling-2-Small (Magnitude)",
+          "params": "594B MoE (17B active, 384 experts top-8); UD-IQ2_XXS; DSpark drafter",
+          "size": "191 GB on disk",
+          "modes": [
+            "gpu"
+          ],
+          "decode": "18 tok/s",
+          "prefill": "129 t/s",
+          "engine": "Magnitude v0.3.12, default settings (upstream DGX Spark benchmark); 64k context",
+          "ctx": "64k",
+          "ctx_tokens": 65536,
+          "ctx_src": "Magnitude benchmark methodology: 64k context, speculative decoding on",
+          "note": "Upstream number, not measured here; the DGX Spark is the gb10.",
+          "source_url": "https://magnitude.dev/benchmarks",
+          "source_date": "2026-12-01 (benchmarks v0.3.12)",
           "reported_by": "third party",
           "source_class": "primary"
         },

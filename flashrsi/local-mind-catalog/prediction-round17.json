@@ -1,0 +1,11 @@
+{
+  "round": 17,
+  "written": "2026-12-03T00:40:00Z",
+  "engine": "Magnitude v0.3.14 (benchmarks v0.3.12)",
+  "catalogue_edits": "The engine section, the picker row, and the five gb10 upstream DGX Spark rows.",
+  "predicted": {
+    "c": "51/55 = 0.927 unchanged; an engine is not a candidate",
+    "gb10": "the publisher's DGX Spark 128 GB numbers are copied to the gb10; no local run"
+  },
+  "why": "Magnitude is an Apache-2.0 Rust engine that tiers models across GPU, RAM and SSD. Its benchmark table measures the same DGX Spark 128 GB hardware as the catalogue's gb10 for five models; those numbers are upstream, not this site's. The m1u Metal is supported but has no published M1 Ultra row."
+}

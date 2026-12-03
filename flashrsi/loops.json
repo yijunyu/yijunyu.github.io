@@ -36,7 +36,7 @@
     "slots": 1,
     "purpose": "the M1 Ultra Studio (pool host ultrahub, the catalogue's m1u): one measurement at a time, never beside a ds4-server or bench/v41_* job; mini and the M2 Max laptop are preferred where the model fits"
    },
-   "standing": "C 51/55 = 0.927 after the 2026-12-02 freeze. Ergo is runnable via DwarfStar's ergo branch (342.83 GiB, SSD streaming; upstream 128 GB 1.66/1.60/1.02 decode). The catalogue now carries the Looped Qwen3.8-27B/Flash-Next (upstream LCB 85.0/85.7; not measured here), UBTree for Qwen3.8-27B (TP8 upstream 845 tok/s; not measured), Strata 0.2.24/0.1.72 (the M1 Ultra/M2 Max/M4 mini rows are older builds) and oMLX 0.8.4 plus its 2 December KV fix. Kolibri/Raon still have no export; Hy4/SenseNova engine-blocked. Four uncovered."
+   "standing": "C 51/55 = 0.927 after the 2026-12-02 freeze. Ergo is runnable via DwarfStar's ergo branch (342.83 GiB, SSD streaming; upstream 128 GB 1.66/1.60/1.02 decode). The catalogue now carries the Looped Qwen3.8-27B/Flash-Next (upstream LCB 85.0/85.7; not measured here), UBTree for Qwen3.8-27B (TP8 upstream 845 tok/s; not measured), Strata 0.2.24/0.1.72 (the M1 Ultra/M2 Max/M4 mini rows are older builds) oMLX 0.8.4 plus its 2 December KV fix, and Magnitude 0.3.14 with the publisher's DGX Spark numbers on the gb10 (DeepSeek V4.1 Flash 40/392, Qwen3.8-Flash-Next 92/1,298, GLM 5.3 Flash 36/889, Inkling 2 Mini 88/3,386, Inkling 2 Small 18/129; not measured here). Kolibri/Raon still have no export; Hy4/SenseNova engine-blocked. Four uncovered."
   }
  ]
 }
