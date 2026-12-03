@@ -678,6 +678,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the official Raon MLX NVFP4 export exists and the earlier rounds only tried the GGUF/llama.cpp path",
+      "attempts": [
+        {
+          "action": "installed mlx-lm 0.32.2 in a venv, downloaded KRAFTON/Raon-1-mini-mlx (18 GB), ran mlx_lm.generate with --trust-remote-code",
+          "rationale": "the model requires its custom raon_mlx_model.py; the MLX path loads it and runs on the m1u, unlike the official GGUF which fails in llama.cpp b12935",
+          "predicted": {
+            "direction": "up",
+            "from": 0.927,
+            "magnitude": "+1 candidate (52/55 = 0.945)",
+            "metric": "C",
+            "note": "Raon covered by a measured m1u MLX row"
+          },
+          "observed": {
+            "delta": "+0.018",
+            "metric": "C",
+            "note": "Raon is covered. mlx-lm 0.32.2 with trust_remote_code: 57.408 tok/s decode, 25 generated tokens, 17.896 GB peak. C 52/55 = 0.945. Three uncovered remain: Hy4, SenseNova, Kolibri.",
+            "value": 0.945,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 22
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+ "round": 22,
+ "written": "2026-12-03T02:20:00Z",
+ "model": "KRAFTON/Raon-1-mini (NVFP4 MLX)",
+ "what_was_tried": "Installed mlx-lm 0.32.2 in a venv and downloaded the official KRAFTON/Raon-1-mini-mlx NVFP4 pack (18 GB). mlx_lm.generate refused the custom architecture until --trust-remote-code, then loaded and ran it on the m1u: 25 generated tokens at 57.408 tok/s decode, 17.896 GB peak. The 14-token prompt rate (1.798 tok/s) is model load and compile, not a prefill benchmark.",
+ "predicted": {
+  "metric": "C",
+  "from": 0.927,
+  "to": 0.945,
+  "note": "Raon covered by a measured m1u MLX row; the remaining three are Hy4, SenseNova, Kolibri."
+ },
+ "observed": {
+  "metric": "C",
+  "value": 0.945,
+  "delta": "+0.018",
+  "verdict": "improved",
+  "note": "52/55 = 0.945. The MLX path works where the GGUF does not; the model is a derivative-free candidate and its decode is 57.4 tok/s on the m1u."
+ },
+ "standing": "C 52/55 = 0.945. Raon covered through the official NVFP4 MLX and the model's raon_mlx_model.py. The official GGUF still fails in llama.cpp b12935 (736 vs 731). Three uncovered remain: Hy4, SenseNova, Kolibri."
+}
