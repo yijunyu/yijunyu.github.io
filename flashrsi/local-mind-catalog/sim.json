@@ -771,6 +771,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "Bonsai 2.5 27B shipped; the catalogue carried Bonsai 2 at 5.95 GB and no 2.5 row",
+      "attempts": [
+        {
+          "action": "downloaded the stock Ternary-Bonsai-2.5-27B-Q2_0 (7.7 GB) and benched it on the m1u with llama.cpp b12935; read the file sizes of the PTQ1_0 (6.0 GB = 5.9 GiB), PQ2_0 and Q2_0",
+          "rationale": "the 5.9 GB headline is the PTQ1_0 packing; the Q2_0 is the one that runs on stock llama.cpp, so both are recorded",
+          "predicted": {
+            "direction": "flat",
+            "from": 0.964,
+            "magnitude": "0",
+            "metric": "C",
+            "note": "catalogue row, not a covered candidate"
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C",
+            "note": "Bonsai 2.5 27B row added: 5.9 GB PTQ1_0 / 7.3 PQ2_0 / 7.7 Q2_0; stock Q2_0 measures 284.52 pp512 and 27.15 tg128 on the m1u. C unchanged 53/55.",
+            "value": 0.964,
+            "verdict": "no-effect"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 25
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

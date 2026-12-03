@@ -270,6 +270,25 @@
      ]
     },
     {
+     "name": "Ternary Bonsai 2.5 27B",
+     "params": "27B (26.9B), ternary, 1.76 bpw PTQ1_0 packing, vision, tools, 262K context; Apache-2.0",
+     "size": "5.9 GB (PTQ1_0; Q2_0 7.7 GB, PQ2_0 7.3 GB)",
+     "modes": [
+      "gpu"
+     ],
+     "decode": "not measured on tile-rs; stock llama.cpp Q2_0: 27.2 tok/s",
+     "prefill": "stock llama.cpp Q2_0: 284.5 t/s",
+     "engine": "tile-rs (Metal); stock llama.cpp b12935 loads the Q2_0 (qwen35 arch)",
+     "ctx": "256k",
+     "ctx_tokens": 262144,
+     "ctx_src": "Bonsai 2.5 27B model card (262K-token context)",
+     "note": "The PrismML Bonsai 2.5 27B is out at 5.9 GB in the PTQ1_0 packing (the CUDA-class fastest band); other backends download the PQ2_0 (7.3 GB) and the stock Q2_0 is 7.7 GB and runs on llama.cpp b11556+. Measured here 2026-12-03: the stock Q2_0 on the m1u through llama.cpp b12935 gives pp512 284.52 and tg128 27.15 tok/s; the 5.9 GB PTQ1_0 needs the PrismML fork and was not run.",
+     "source_url": "https://github.com/PrismML-Eng/Bonsai-demo",
+     "source_date": "2026-12-03",
+     "reported_by": "this site",
+     "source_class": "primary"
+    },
+    {
      "name": "Qwen3.6-35B-A3B",
      "params": "35B MoE",
      "size": "22.3 GB",

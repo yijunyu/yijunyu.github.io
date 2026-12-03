@@ -1,0 +1,9 @@
+{
+ "round": 25,
+ "written": "2026-12-03T02:05:00Z",
+ "model": "PrismML Ternary Bonsai 2.5 27B",
+ "what_was_tried": "Read the Bonsai-demo repo and the GGUF file list: PTQ1_0 6.0 GB (5.9 GiB, the headline), PQ2_0 7.3 GB, Q2_0 7.7 GB, plus vision projectors and MTP draft variants. Downloaded the stock Q2_0 and benched it on the m1u with llama.cpp b12935: pp512 284.52, tg128 27.15 tok/s (qwen35 arch, 26.9B).",
+ "predicted": {"metric":"C","from":0.964,"to":0.964,"note":"catalogue row; the model is not on the frozen candidate list."},
+ "observed": {"metric":"C","value":0.964,"delta":"0","verdict":"no-effect","note":"Bonsai 2.5 row added at 5.9 GB PTQ1_0 with the Q2_0/PQ2_0 sizes; the PTQ1_0 needs the PrismML fork and was not run."},
+ "standing": "C 53/55 = 0.964. Bonsai 2.5 27B catalogued on the m1u: 5.9 GB PTQ1_0, 7.3 PQ2_0, 7.7 Q2_0; stock Q2_0 284.5 pp512 / 27.2 tg128."
+}
