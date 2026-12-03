@@ -1,0 +1,9 @@
+{
+ "round": 23,
+ "written": "2026-12-03T01:40:00Z",
+ "model": "Aleph-Alpha/Kolibri-1.1",
+ "what_was_tried": "Downloaded the official Kolibri-1.1-Q4_K_M.gguf (45.5 GB) and ran llama-bench from the llama.cpp PR #32891 build (b12935, 37cd00f7c) on the m1u: -p 512 -n 128 -r 1 -ngl 99. The arch loaded (kolibri1 78B.A3.5B) and benched at 1117.77 pp512 and 72.00 tg128.",
+ "predicted": {"metric":"C","from":0.945,"to":0.964,"note":"Kolibri covered; two uncovered remain."},
+ "observed": {"metric":"C","value":0.964,"delta":"+0.019","verdict":"improved","note":"53/55 = 0.964. The '171 GB smallest practical' figure was wrong: Q4_K_M is 45.5 GB and fits the m1u."},
+ "standing": "C 53/55 = 0.964. Kolibri covered on the m1u via llama.cpp PR #32891 (1117.8 pp512 / 72.0 tg128). Hy4 and SenseNova remain."
+}

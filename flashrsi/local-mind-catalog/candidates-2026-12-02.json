@@ -6255,12 +6255,23 @@
     }
    },
    "engine_coverage": {
-    "llama.cpp": "not tried; no GGUF export",
+    "llama.cpp": "measured on m1u 2026-12-03: 1117.8 pp512 / 72.0 tg128 Q4_K_M via PR #32891",
     "Strata": "not tried",
     "mlx-serve": "not tried; no MLX export",
     "ggml-rs": "not installed on any reachable host",
     "other": [],
     "mlx-dspark": "not tried (Apple hosts / MLX weights only)"
+   },
+   "coverage_after_round23": "covered",
+   "smallest_published": {
+    "gb": 16.6,
+    "file": "Kolibri-1.1-IQ1_M-GSQ-RCO-1.75bpw.gguf",
+    "read": "2026-12-03 from the HF file metadata",
+    "fits_resident_at_32k": [
+     "m1u",
+     "gb10"
+    ],
+    "verdict": "Q4_K_M 45.5 GB fits the m1u and is measured"
    }
   },
   {

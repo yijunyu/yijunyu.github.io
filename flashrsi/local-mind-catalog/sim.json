@@ -709,6 +709,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the official Kolibri GGUF exists and llama.cpp PR #32891 implements its arch; the earlier 171 GB fit estimate was a worse-case precision",
+      "attempts": [
+        {
+          "action": "downloaded Kolibri-1.1-Q4_K_M (45.5 GB) and benched it on the m1u with the PR #32891 build: -p 512 -n 128 -r 1 -ngl 99",
+          "rationale": "the Q4_K_M fits the 128 GB m1u, so the engine-blocked label was wrong; the PR build loads the kolibri1 arch",
+          "predicted": {
+            "direction": "up",
+            "from": 0.945,
+            "magnitude": "+1 candidate (53/55 = 0.964)",
+            "metric": "C",
+            "note": "Kolibri covered by a measured m1u row"
+          },
+          "observed": {
+            "delta": "+0.019",
+            "metric": "C",
+            "note": "Kolibri is covered. llama.cpp PR #32891 on the m1u: pp512 1117.77 t/s, tg128 72.00 t/s, 42.38 GiB Q4_K_M. C 53/55 = 0.964. Two uncovered remain: Hy4, SenseNova.",
+            "value": 0.964,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 23
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
