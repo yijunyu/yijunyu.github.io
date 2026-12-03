@@ -1,0 +1,11 @@
+{
+  "round": 19,
+  "written": "2026-12-03T01:10:00Z",
+  "check": "Can the new oMLX 0.8.4 Hy4 path run the installed Hy4 Flash SQ-64 on the m1u and cover the Hy4 candidate?",
+  "what_was_tried": "Installed oMLX 0.8.4 (374 MB DMG). The Hy4 weights are /Volumes/Data/models/hy4-flash/models/hy4-flash/Hy4-Flash-SQ-64.strata (58 GB) + Hy4-Flash-Engram-Q8.strata (63 GB). omlx-cli serve --model-dir ... discovered 0 models: the multi-model server expects config.json + *.safetensors, not .strata files.",
+  "predicted": {
+    "c": "51/55 = 0.927 unchanged; Hy4 stays uncovered",
+    "hy4": "oMLX serve cannot load the .strata Hy4 pack; the app's Hy4 engine is not exposed through the model-dir server"
+  },
+  "why": "The Hy4 candidate's installed weights are Strata .strata files. oMLX 0.8.4's serve path discovers config.json/safetensors model folders; it found 0. The Hy4 row stays engine-blocked."
+}

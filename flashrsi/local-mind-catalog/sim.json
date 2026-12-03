@@ -585,6 +585,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "oMLX 0.8.4 ships a Hy4 path, so the engine-blocked Hy4 candidate might finally run on the m1u",
+      "attempts": [
+        {
+          "action": "installed oMLX 0.8.4; pointed omlx-cli serve at /Volumes/Data/models/hy4-flash/models; it discovered 0 models because the installed Hy4 weights are .strata files, not config.json + safetensors",
+          "rationale": "the Hy4 SQ-64 and Engram packs are 58 GB + 63 GB .strata files; oMLX serve only discovers config.json/safetensors model directories, so the multi-model server cannot load them; the app Hy4 engine is not exposed there",
+          "predicted": {
+            "direction": "flat",
+            "from": 0.927,
+            "magnitude": "0",
+            "metric": "C",
+            "note": "Hy4 stays uncovered; no candidate moves"
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C",
+            "note": "C 51/55 unchanged. oMLX 0.8.4 installed; omlx-cli serve on the Hy4 model directory returned an empty /v1/models list with 0 discovered models. The Hy4 candidate remains engine-blocked. Four uncovered.",
+            "value": 0.927,
+            "verdict": "no-effect"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 19
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
