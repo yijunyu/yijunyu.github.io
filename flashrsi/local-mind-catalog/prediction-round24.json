@@ -1,0 +1,9 @@
+{
+ "round": 24,
+ "written": "2026-12-03T01:52:00Z",
+ "model": "Inkling-2-Mini (EXL3) on TensorFold 1.3.8",
+ "what_was_tried": "Installed tensorfold-native 1.3.8 on the m1u. Tried three Inkling-2-Mini checkpoints: TensorFold/Inkling-2-Mini-TFQ-Pro is refused (NoSafetensors), turboderp/Inkling-2-Mini-exl3 has no config.json, and grant-ai/Inkling-2-Mini-EXL3 (9.4 GB) loads. tensorfold benchmark (community-v2, 5 repeats): T=1 code 19.01, chat 19.21; T=0 code 19.41, chat 19.63 tok/s stream delivery; first text 0.23-0.42 s; 19 of 230 drafted tokens accepted.",
+ "predicted": {"metric":"C","from":0.964,"to":0.964,"note":"engine coverage; the Inkling-2-Mini candidate was already covered."},
+ "observed": {"metric":"C","value":0.964,"delta":"0","verdict":"no-effect","note":"The m1u now has a TensorFold row at 19.0-19.6 tok/s against llama.cpp 24.5-25.5, mlx-serve 59.8 and Strata 42.0 on different packs. The figure is stream delivery, not an engine token clock."},
+ "standing": "C 53/55 = 0.964. TensorFold 1.3.8 retested on the m1u with the Inkling-2-Mini EXL3; the m1u's engine page now carries all four Inkling rows."
+}

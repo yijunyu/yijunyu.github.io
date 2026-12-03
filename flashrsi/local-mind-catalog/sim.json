@@ -740,6 +740,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "TensorFold 1.3.8 (2 December 2026) ships the Inkling 2 Mini EXL3 engine on Metal; the m1u Inkling rows were on llama.cpp/MLX/Strata packs and the new engine was not in the catalogue",
+      "attempts": [
+        {
+          "action": "installed tensorfold-native 1.3.8; pulled TensorFold/Inkling-2-Mini-TFQ-Pro (NoSafetensors), turboderp/Inkling-2-Mini-exl3 (no config.json) and grant-ai/Inkling-2-Mini-EXL3 (9.4 GB); ran tensorfold benchmark on the grant-ai pack",
+          "rationale": "the native engine only serves the EXL3 safetensors form; the first two repos are not loadable checkpoints, the third is",
+          "predicted": {
+            "direction": "flat",
+            "from": 0.964,
+            "magnitude": "0 candidates (53/55)",
+            "metric": "C",
+            "note": "engine coverage, not candidate coverage"
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C",
+            "note": "C unchanged at 53/55 = 0.964. The m1u TensorFold row: 19.0-19.6 tok/s stream delivery (T=0 code 19.41, chat 19.63; T=1 code 19.01, chat 19.21), first text 0.23-0.42 s, 19/230 drafts accepted. The other m1u engines remain llama.cpp 24.5-25.5, mlx-serve 59.8, Strata 42.0 on their own packs.",
+            "value": 0.964,
+            "verdict": "no-effect"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 24
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
