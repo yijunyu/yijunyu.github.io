@@ -647,6 +647,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the official Raon-1-mini GGUF and MLX exports exist, so the Raon candidate might finally be coverable",
+      "attempts": [
+        {
+          "action": "downloaded the official raon-1-mini-Q4_K_M.gguf (19 GB); llama-bench build 12633 failed to load it; build 12935 recognised the arch but failed with expected 736 vs 731 tensors. The official NVFP4 MLX needs mlx-serve/mlx-lm, not installed on the m1u.",
+          "rationale": "the official GGUF has five tensors the current llama.cpp Raon path does not expect; no working Apple MLX path is installed; the gb10 vLLM path was not tried",
+          "predicted": {
+            "direction": "flat",
+            "from": 0.927,
+            "magnitude": "0",
+            "metric": "C",
+            "note": "Raon stays uncovered; no candidate moves"
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C",
+            "note": "C 51/55 unchanged. The 19 GB Q4_K_M GGUF downloaded; build 12633 would not load it and build 12935 failed on 736 vs 731 tensors. MLX not installed. Raon remains uncovered.",
+            "value": 0.927,
+            "verdict": "no-effect"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 21
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "round": 21,
+  "written": "2026-12-03T01:40:00Z",
+  "model": "KRAFTON/Raon-1-mini",
+  "what_was_tried": "Downloaded the official raon-1-mini-Q4_K_M.gguf (19 GB) and ran llama-bench with two builds: /Volumes/Data/llama.cpp (build 12633) failed to load it; /Volumes/Data/llama.cpp-pr32891 (build 12935) recognised the arch but failed with 'done_getting_tensors: wrong number of tensors; expected 736, got 731'. The official MLX repo (KRAFTON/Raon-1-mini-mlx, NVFP4) needs mlx-serve/mlx-lm, neither installed on the m1u.",
+  "predicted": {
+    "c": "51/55 = 0.927 unchanged; Raon stays uncovered",
+    "raon": "the official GGUF does not load in the current llama.cpp builds; the MLX path is not installed"
+  },
+  "why": "The GGUF has five tensors the current llama.cpp Raon path does not expect, and no working Apple path is installed. The next attempt needs the project's own llama.cpp fork or mlx-serve with the raon1_mini arch."
+}
