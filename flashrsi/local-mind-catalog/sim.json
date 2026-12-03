@@ -616,6 +616,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the Hugging Models tweet surfaces Kimi-Linear-48B-A3B-Think in a 29.7 GB i1-Q4_K_M GGUF that fits the m1u",
+      "attempts": [
+        {
+          "action": "add the m1u row: 49.1B MoE (3B active), 1M context, i1-Q4_K_M 29.7 GB, llama.cpp kimi-linear, not measured",
+          "rationale": "the model is ossiaCadenza/Kimi-Linear-48B-A3B-Think, a derivative fine-tune of moonshotai/Kimi-Linear-48B-A3B-Instruct distilled from Kimi K3.1 Pro; the candidate rules exclude derivative fine-tunes, so it cannot change C",
+          "predicted": {
+            "direction": "flat",
+            "from": 0.927,
+            "magnitude": "0",
+            "metric": "C",
+            "note": "a derivative row outside the KPI; C stays 51/55"
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C",
+            "note": "C 51/55 unchanged. The m1u row is catalogued at 29.7 GB Q4_K_M and fits the 128 GB; no throughput measured. The model is a derivative fine-tune, not a candidate.",
+            "value": 0.927,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 20
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

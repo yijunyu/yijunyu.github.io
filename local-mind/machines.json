@@ -785,6 +785,25 @@
           ]
         },
         {
+          "name": "Kimi-Linear-48B-A3B-Think (i1 Q4_K_M)",
+          "params": "49.1B MoE (3B active), Kimi Linear, reasoning/thinking, tool use; distilled from Kimi K3.1 Pro; MIT",
+          "size": "29.7 GB (i1-Q4_K_M GGUF)",
+          "modes": [
+            "gpu"
+          ],
+          "decode": null,
+          "prefill": null,
+          "engine": "not measured here; llama.cpp (kimi-linear arch); the m1u 128 GB",
+          "ctx": "1M",
+          "ctx_tokens": 1048576,
+          "ctx_src": "ossiaCadenza/Kimi-Linear-48B-A3B-Think config.json max_position_embeddings (1048576); the GGUF inherits",
+          "note": "2026-12-03: a derivative fine-tune by ossiaCadenza of moonshotai/Kimi-Linear-48B-A3B-Instruct, distilled from Kimi K3.1 Pro; outside the 55-candidate KPI. The Hugging Models tweet describes it; the m1u has not run it.",
+          "source_url": "https://huggingface.co/mradermacher/Kimi-Linear-48B-A3B-Think-i1-GGUF",
+          "source_date": "2026-12-01",
+          "reported_by": "third party",
+          "source_class": "primary"
+        },
+        {
           "name": "Nemotron 3.5 Lightning",
           "params": "30B-A3B hybrid mamba MoE",
           "size": "18.5 GB",

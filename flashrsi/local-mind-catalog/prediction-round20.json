@@ -1,0 +1,11 @@
+{
+  "round": 20,
+  "written": "2026-12-03T01:25:00Z",
+  "model": "Kimi-Linear-48B-A3B-Think (mradermacher i1-Q4_K_M GGUF)",
+  "catalogue_edits": "Added the model row to the m1u: 29.7 GB i1-Q4_K_M, llama.cpp kimi-linear, 1M context, not measured.",
+  "predicted": {
+    "c": "51/55 = 0.927 unchanged; this is a derivative fine-tune, not a frozen candidate",
+    "m1u": "fits the 128 GB (29.7 GB Q4_K_M); no throughput taken"
+  },
+  "why": "The Hugging Models tweet points at the Kimi-Linear-48B-A3B-Think i1 GGUF. The underlying model is ossiaCadenza/Kimi-Linear-48B-A3B-Think, a fine-tune of moonshotai/Kimi-Linear-48B-A3B-Instruct distilled from Kimi K3.1 Pro. The candidate rules exclude derivative fine-tunes, so it is a published derivative row outside the KPI."
+}
