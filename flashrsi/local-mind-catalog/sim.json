@@ -833,6 +833,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the loop was asked to run 100 more rounds with the lease held",
+      "attempts": [
+        {
+          "action": "acquired the lease and ran crsi go 100 times; every iteration reported READY and no candidate could be taken",
+          "rationale": "the two remaining candidates need hardware that is unavailable: SenseNova needs the Ascend NPU and Hy4 needs the Atlas A2",
+          "predicted": {
+            "direction": "flat",
+            "from": 0.964,
+            "magnitude": "0",
+            "metric": "C",
+            "note": "no candidate can be loaded"
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C",
+            "note": "100 READY, 0 measurements; C stays 53/55 = 0.964. The harness recorded idle_ready.",
+            "value": 0.964,
+            "verdict": "no-effect"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 27
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
