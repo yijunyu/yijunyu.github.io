@@ -96,7 +96,7 @@
       "label": "LCB v6",
       "name": "LiveCodeBench v6",
       "unit": "% pass@1",
-      "rows": 34
+      "rows": 36
     },
     {
       "key": "lcb_v5",
@@ -459,7 +459,7 @@
             "gpu"
           ],
           "decode": "51.0 tok/s",
-          "engine": "Strata 0.2.9 (Metal)",
+          "engine": "Strata 0.2.9 (Metal); 0.2.24 ships 0.1.72, not measured here",
           "prefill": "530 t/s",
           "ctx": "256k",
           "ctx_tokens": 262144,
@@ -510,6 +510,19 @@
           ]
         },
         {
+          "source_class": "primary",
+          "coding": [
+            {
+              "bench": "lcb_v6",
+              "benchmark": "LiveCodeBench",
+              "value": 85.7,
+              "setting": "Full 64k LiveCodeBench v6; the 125B Flash-Next loop (superalesha's MIT weights + jasontitus Direct SFT); the base scored 77.7 in the same harness; thinking tokens -33.5%",
+              "source_url": "https://x.com/superalesha/status/2127826341831553100",
+              "source_date": "2026-12-01",
+              "reported_by": "third party",
+              "source_class": "primary"
+            }
+          ]
           "name": "Qwen3.8-Flash-Next MTP",
           "params": "125B MoE",
           "size": "147 GB",
@@ -1099,7 +1112,7 @@
           ],
           "decode": "42.0 tok/s",
           "prefill": "769 t/s",
-          "engine": "Strata 0.2.23 (strata-inkling 0.1.70, Metal)",
+          "engine": "Strata 0.2.23 (strata-inkling 0.1.70, Metal); 0.2.24 ships 0.1.72, not measured here",
           "note": "2026-11-29: first working Strata run on M1 Ultra; engine 0.1.70 fixes the XPC_ERROR_CONNECTION_INTERRUPTED kernel-compile failure that blocked 0.1.65 and 0.1.66. Decode: in-engine served, OpenAI-compatible streaming API, short prompt (~28 tokens), 127 generated tokens, temperature 0, 5 reps, median 42.0, spread 0.41 tok/s; host partially busy (ds4-server on :8811, load/core ~0.7). Prefill: same engine, non-streaming pp~1250+tg1 with unique random prompts per run to defeat prompt caching, prefill time = total minus 1/decode_rate, 5 reps, median 769, spread 16.7 tok/s. dflash2=0, dspark=0 (no drafter loaded with SQ-10 on this engine). Weights on /Volumes/Data/models/inkling-2/Inkling-2-Mini-SQ-10/.",
           "ctx": "1M",
           "ctx_tokens": 1048576,
@@ -1506,7 +1519,7 @@
           "modes": [],
           "decode": null,
           "prefill": null,
-          "engine": "does not fit any machine on this page: 230.5 GB smallest published file + 2.94 GB f16 KV at 32K, times 1.1 headroom = ~257 GB, above the 128 GB boxes; only the Atlas A2 fits by the q4_0 estimate (435.6 GB) and no q4_0 GGUF is published; catalogued 2026-12-02, not run",
+          "engine": "does not fit any machine on this page: 230.5 GB smallest published file + 2.94 GB f16 KV at 32K, times 1.1 headroom = ~257 GB, above the 128 GB boxes; only the Atlas A2 fits by the q4_0 estimate (435.6 GB) and no q4_0 GGUF is published; catalogued 2026-12-02, not run. Strata 0.2.24 ships the Hy4 .strata engine 0.1.67 with no changes; the m1u 0.1.66 pipeline failure stands. The 165 GB Hy4-Flash GGUF is NVIDIA-only, not in the Spark aarch64/AMD/Intel/Mac packages; no RTX in this catalogue.",
           "ctx": "1M",
           "ctx_tokens": 1048576,
           "ctx_src": "tencent/Hy4/config.json max_position_embeddings (read from the HF config, not from a local file)",
@@ -2436,7 +2449,7 @@
           ],
           "decode": null,
           "prefill": null,
-          "engine": "Strata 0.2.20 (strata-inkling 0.1.66, Metal): does not start on M2 Max (kernel compile fails, as on 0.2.19)",
+          "engine": "Strata 0.2.20 (strata-inkling 0.1.66, Metal): does not start on M2 Max (kernel compile fails, as on 0.2.19); 0.2.24 ships 0.1.72, not retried",
           "ctx": null,
           "ctx_tokens": null,
           "ctx_src": null,
@@ -3027,7 +3040,7 @@
           ],
           "decode": null,
           "prefill": null,
-          "engine": "Strata 0.2.19 (strata-inkling 0.1.65, Metal): loads, but every reply is token id 0; 0.2.20 not retried here (production box)",
+          "engine": "Strata 0.2.19 (strata-inkling 0.1.65, Metal): loads, but every reply is token id 0; 0.2.20 not retried here (production box); 0.2.24 ships 0.1.72, not retried",
           "ctx": null,
           "ctx_tokens": null,
           "ctx_src": null,
@@ -3139,6 +3152,19 @@
       "note": "<!--picks--><strong>Our picks (2026-12-02), recomputed per context tier on the Pareto front.</strong> Axes: decode; memory as weights plus the f16 cache at the tier's context (each row sits in the largest tier it fits on this machine with 10% headroom); context; and coding capability as the model's highest vendor-reported SWE-bench Verified score, or Terminal-Bench 2.1 where no row in the tier has one. Vendors use different harnesses, so a gap of a point or less is a tie, decided on decode, and a row with no published score cannot be shown dominated on capability. Script: flashrsi/local-mind-catalog/pareto.py. <b>1M:</b> DeepSeek-V4-Flash (21.0&nbsp;tok/s, 100.9&nbsp;GB with the cache at 1M, SWE-bench Verified 79.0) has the highest vendor-reported SWE-bench Verified score on the front.<!--/picks--> <strong>Superseded picks (2026-11-07).</strong> One model measured on this box, so one row: DeepSeek-V4-Flash at 21.0 tok/s. The same DeepSeek-V4-Flash file on an NVIDIA GB10 Grace&nbsp;Blackwell desktop through the reference CUDA engine, so the model and the quantisation are comparable to the Mac rows even though the engine is not. Measured August 2026 as an A/B/B/A sequence, three repetitions per arm, GPU clock sampled throughout (2405–2535&nbsp;MHz); the repetitions spanned 0.06&nbsp;tok/s. The weights sit in unified memory rather than streaming, which is why an 87&nbsp;GB model reports a resident rate on a 128&nbsp;GB box.",
       "rows": [
         {
+          "source_class": "primary",
+          "coding": [
+            {
+              "bench": "lcb_v6",
+              "benchmark": "LiveCodeBench",
+              "value": 85.7,
+              "setting": "Full 64k LiveCodeBench v6; the 125B Flash-Next loop (superalesha's MIT weights + jasontitus Direct SFT); the base scored 77.7 in the same harness; thinking tokens -33.5%",
+              "source_url": "https://x.com/superalesha/status/2127826341831553100",
+              "source_date": "2026-12-01",
+              "reported_by": "third party",
+              "source_class": "primary"
+            }
+          ]
           "name": "DeepSeek-V4-Flash",
           "params": "267B MoE",
           "size": "87 GB",

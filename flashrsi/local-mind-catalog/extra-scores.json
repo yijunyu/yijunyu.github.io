@@ -552,5 +552,27 @@
    "reported_by": "vendor",
    "source_class": "primary"
   }
+ ],
+ "Looped Qwen3.8-Flash-Next (mlx-serve)": [
+  {
+   "benchmark": "LiveCodeBench",
+   "value": 85.7,
+   "setting": "Full 64k LiveCodeBench v6; the 125B Flash-Next loop (superalesha's MIT weights + jasontitus Direct SFT); the base scored 77.7 in the same harness; thinking tokens -33.5%",
+   "source_url": "https://x.com/superalesha/status/2127826341831553100",
+   "source_date": "2026-12-01",
+   "reported_by": "third party",
+   "source_class": "primary"
+  }
+ ],
+ "Looped Qwen3.8-Flash-Next (vLLM)": [
+  {
+   "benchmark": "LiveCodeBench",
+   "value": 85.7,
+   "setting": "Full 64k LiveCodeBench v6; the 125B Flash-Next loop (superalesha's MIT weights + jasontitus Direct SFT); the base scored 77.7 in the same harness; thinking tokens -33.5%",
+   "source_url": "https://x.com/superalesha/status/2127826341831553100",
+   "source_date": "2026-12-01",
+   "reported_by": "third party",
+   "source_class": "primary"
+  }
  ]
 }

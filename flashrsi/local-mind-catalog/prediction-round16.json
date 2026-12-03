@@ -1,0 +1,15 @@
+{
+  "round": 16,
+  "written": "2026-12-03T00:15:00Z",
+  "models": [
+    "Looped Qwen3.8-27B / Looped Qwen3.8-Flash-Next (jasontitus/loopedqwen)",
+    "Qwen3.8-27B-UBTree (inclusionAI)"
+  ],
+  "catalogue_edits": "The looped Qwen3.8 engine section and the m1u/gb10 rows; the UBTree engine section and the gb10 Qwen3.8-27B + UBTree row.",
+  "predicted": {
+    "c": "51/55 = 0.927 unchanged; both are derivatives/engines, not new upstream candidates",
+    "m1u": "the 4-bit looped 27B/Flash-Next is not measured here",
+    "gb10": "the Qwen3.8-27B BF16 + UBTree draft is not measured here; the upstream TPS is TP8"
+  },
+  "why": "The base Qwen3.8-27B and Qwen3.8-Flash-Next are already candidates. The looped adapter and the UBTree draft do not add a candidate; the catalogue records them as engine options and as unmeasured rows. C cannot move."
+}

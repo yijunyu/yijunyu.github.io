@@ -492,6 +492,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "four catalogue updates landed: the Looped Qwen3.8 adapter, inclusionAI UBTree, Strata 0.2.24 and oMLX 0.8.4 plus its 2 December KV fix",
+      "attempts": [
+        {
+          "action": "add the engine sections and rows: the looped Qwen3.8-Flash-Next on m1u/gb10 with the upstream LCB 85.7, the gb10 Qwen3.8-27B + UBTree row, the Strata 0.2.24/0.1.72 notes on the M1 Ultra/M2 Max/M4 mini rows, and the oMLX upstream section",
+          "rationale": "all four are derivatives or engines, not new upstream candidates; the C denominator stays 55; none has a m1u/gb10 measurement here, and the UBTree TPS is TP8",
+          "predicted": {
+            "direction": "flat",
+            "from": 0.927,
+            "magnitude": "0",
+            "metric": "C",
+            "note": "derivatives and engines do not change the candidate denominator; C stays 51/55"
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C",
+            "note": "C 51/55 unchanged. The looped Qwen3.8-27B/Flash-Next rows carry the upstream LCB 85.0/85.7; the UBTree gb10 row is catalogued with the TP8 upstream 845 tok/s average; the Strata 0.2.24/0.1.72 and oMLX 0.8.4/2-Dec updates are documented against older measured rows. No m1u/gb10 run.",
+            "value": 0.927,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 16
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

@@ -36,7 +36,7 @@
     "slots": 1,
     "purpose": "the M1 Ultra Studio (pool host ultrahub, the catalogue's m1u): one measurement at a time, never beside a ds4-server or bench/v41_* job; mini and the M2 Max laptop are preferred where the model fits"
    },
-   "standing": "C 51/55 = 0.927 after the 2026-12-02 freeze (48/50 before it). New: Amazon Ergo, GigaChat4-708B and LingSante-3.1-flash covered by no-fit rows; Kolibri-1.1 and Raon-1-mini fit at 4 bits but have no GGUF/MLX export. Old blockers Hy4 (Strata hy4 0.1.66) and SenseNova (no engine) remain. Four uncovered."
+   "standing": "C 51/55 = 0.927 after the 2026-12-02 freeze. Ergo is runnable via DwarfStar's ergo branch (342.83 GiB, SSD streaming; upstream 128 GB 1.66/1.60/1.02 decode). The catalogue now carries the Looped Qwen3.8-27B/Flash-Next (upstream LCB 85.0/85.7; not measured here), UBTree for Qwen3.8-27B (TP8 upstream 845 tok/s; not measured), Strata 0.2.24/0.1.72 (the M1 Ultra/M2 Max/M4 mini rows are older builds) and oMLX 0.8.4 plus its 2 December KV fix. Kolibri/Raon still have no export; Hy4/SenseNova engine-blocked. Four uncovered."
   }
  ]
 }
