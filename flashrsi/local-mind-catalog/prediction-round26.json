@@ -1,0 +1,9 @@
+{
+ "round": 26,
+ "written": "2026-12-03T07:15:00Z",
+ "model": "Ternary Bonsai 2.5 27B PTQ1_0",
+ "what_was_tried": "Built PrismML-Eng/llama.cpp (0.7.0-dev, commit 9470eb9) with Metal on the m1u, downloaded Ternary-Bonsai-2.5-27B-PTQ1_0.gguf (5.99 GB on disk / 5.57 GiB) and ran llama-bench -p 512 -n 128 -r 1 -ngl 99.",
+ "predicted": {"metric":"decode","from":27.15,"to":29.0,"note":"PTQ1_0 is the headline packing; Metal behaviour unknown."},
+ "observed": {"metric":"decode","value":29.46,"delta":"+2.31","verdict":"improved","note":"pp512 240.13, tg128 29.46. The PTQ1_0 trades 15.6% prefill for 8.5% decode against the stock Q2_0."},
+ "standing": "C 53/55 = 0.964. Bonsai 2.5 27B measured both ways on the m1u: PTQ1_0 5.9 GB via the PrismML fork 29.46 tg128 / 240.13 pp512; Q2_0 7.7 GB via stock llama.cpp 27.15 / 284.52."
+}

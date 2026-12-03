@@ -276,13 +276,13 @@
      "modes": [
       "gpu"
      ],
-     "decode": "not measured on tile-rs; stock llama.cpp Q2_0: 27.2 tok/s",
-     "prefill": "stock llama.cpp Q2_0: 284.5 t/s",
-     "engine": "tile-rs (Metal); stock llama.cpp b12935 loads the Q2_0 (qwen35 arch)",
+     "decode": "29.5 tok/s (PTQ1_0, PrismML fork); stock Q2_0 27.2",
+     "prefill": "240.1 t/s (PTQ1_0); stock Q2_0 284.5",
+     "engine": "PrismML llama.cpp fork 0.7.0-dev (9470eb9), Metal; PTQ1_0 1.75 bpw",
      "ctx": "256k",
      "ctx_tokens": 262144,
      "ctx_src": "Bonsai 2.5 27B model card (262K-token context)",
-     "note": "The PrismML Bonsai 2.5 27B is out at 5.9 GB in the PTQ1_0 packing (the CUDA-class fastest band); other backends download the PQ2_0 (7.3 GB) and the stock Q2_0 is 7.7 GB and runs on llama.cpp b11556+. Measured here 2026-12-03: the stock Q2_0 on the m1u through llama.cpp b12935 gives pp512 284.52 and tg128 27.15 tok/s; the 5.9 GB PTQ1_0 needs the PrismML fork and was not run.",
+     "note": "The PrismML Bonsai 2.5 27B at 5.9 GB in the PTQ1_0 packing. Measured here 2026-12-03 on the m1u: the PrismML fork 0.7.0-dev (9470eb9) runs the PTQ1_0 at pp512 240.13 and tg128 29.46 tok/s (5.57 GiB); stock llama.cpp b12935 runs the Q2_0 at 284.52 and 27.15. The PTQ1_0 trades 15.6% of prefill for 8.5% more decode on this Mac.",
      "source_url": "https://github.com/PrismML-Eng/Bonsai-demo",
      "source_date": "2026-12-03",
      "reported_by": "this site",

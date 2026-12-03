@@ -802,6 +802,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the 5.9 GB PTQ1_0 is the headline packing but needs the PrismML fork; it had not been run on the m1u",
+      "attempts": [
+        {
+          "action": "built PrismML-Eng/llama.cpp (0.7.0-dev, 9470eb9) with Metal and ran llama-bench on Ternary-Bonsai-2.5-27B-PTQ1_0.gguf (5.99 GB on disk, 5.57 GiB in memory)",
+          "rationale": "the fork implements the PTQ1_0 ternary packing; the stock build only loads the Q2_0",
+          "predicted": {
+            "direction": "up",
+            "from": 27.15,
+            "magnitude": "+2 tok/s",
+            "metric": "decode",
+            "note": "PTQ1_0 is the fastest band for CUDA-class GPUs; Metal was unknown"
+          },
+          "observed": {
+            "delta": "+2.31",
+            "metric": "decode",
+            "note": "PTQ1_0 on the fork: pp512 240.13 (vs 284.52 stock Q2_0), tg128 29.46 (vs 27.15). Decode +8.5%, prefill -15.6% on the m1u.",
+            "value": 29.46,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 26
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
