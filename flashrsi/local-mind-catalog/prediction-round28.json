@@ -1,0 +1,9 @@
+{
+ "round": 28,
+ "written": "2026-12-04T15:30:00Z",
+ "model": "Qwen4-35B-A3B (unsloth UD-Q4_K_M)",
+ "what_was_tried": "Resolved https://t.co/QqtnGTs8TX to unsloth/Qwen4-35B-A3B-GGUF, downloaded the UD-Q4_K_M shards (35.18 GB) and benched on the m1u with fresh mainline llama.cpp 7a7142b: pp512 43.45, tg128 17.27 tok/s (32.76 GiB, qwen4exp 35B.A3B, 56.38 B params). mac-3 SSH timed out and the LAN sweep did not show it (.132 down, ARP incomplete). mini has 16 GB RAM and 2.9 GB free disk; even the TFQ-Micro is 49 GB. amd has no cmake and 3.8 GB free on a 99%-full disk.",
+ "predicted": {"metric":"decode","from":0,"to":15,"note":"35B-A3B MoE on the m1u."},
+ "observed": {"metric":"decode","value":17.27,"delta":"+17.27","verdict":"improved","note":"One host measured; the other three are blocked by reachability or capacity."},
+ "standing": "C 53/55 = 0.964. Qwen4-35B-A3B catalogued on the m1u at 17.27 tg128 / 43.45 pp512 with llama.cpp 7a7142b."
+}

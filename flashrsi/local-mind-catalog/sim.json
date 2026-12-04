@@ -864,6 +864,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "Qwen4-35B-A3B released; the catalogue had no Qwen4 row and the user asked for a multi-host test",
+      "attempts": [
+        {
+          "action": "downloaded the unsloth UD-Q4_K_M shards (35.18 GB) and benched on the m1u with fresh mainline llama.cpp 7a7142b; checked mac-3 (unreachable), mini (16 GB RAM / 2.9 GB disk) and amd (no cmake, 3.8 GB free)",
+          "rationale": "Qwen4 needs a modern mainline build; the old b12633 refused it, the fresh 7a7142b loads qwen4exp",
+          "predicted": {
+            "direction": "up",
+            "from": 0,
+            "magnitude": "+15 tok/s",
+            "metric": "decode",
+            "note": "35B-A3B MoE on the m1u"
+          },
+          "observed": {
+            "delta": "+17.27",
+            "metric": "decode",
+            "note": "m1u: pp512 43.45, tg128 17.27 (32.76 GiB, 56.38 B params). mac-3 unreachable, mini cannot fit 21.3 GB smallest pack, amd missing cmake and disk.",
+            "value": 17.27,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+            "round": 28
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
