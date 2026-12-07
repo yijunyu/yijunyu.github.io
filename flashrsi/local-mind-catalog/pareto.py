@@ -18,6 +18,7 @@ cand = {c["id"]: c for c in CD["candidates"]}
 CAP = {"m1u": 115.4, "m2max": 55.6, "m4mini": 12.7, "gb10": 128, "amd395": 130, "a2": 512}
 TIERS = [("1M", 1048576), ("512K", 524288), ("256K", 262144), ("128K", 131072), ("32K", 32768)]
 TK = {"1M": "t1m", "512K": "t512k", "256K": "t256k", "128K": "t128k", "32K": "t32k"}
+TK_INV = {v: k for k, v in TK.items()}
 ROWMAP = json.load(open(f"{ROOT}/flashrsi/local-mind-catalog/rowmap.json"))
 import os
 EXTRA = json.load(open(f"{ROOT}/flashrsi/local-mind-catalog/extra-scores.json")) if os.path.exists(f"{ROOT}/flashrsi/local-mind-catalog/extra-scores.json") else {}
@@ -96,6 +97,9 @@ for b in M["boxes"]:
         dropped = [x for x in xs if x["r"].get("pick") and x not in picks]
         if dropped: s += ". Pick removed: " + ", ".join(label(x) + (f" (dominated by {', '.join(map(label, x['dom']))})" if x["dom"] else " (a lower score than the pick)") for x in dropped)
         lines.append(s + ".")
+    # A retired row never enters a tier; name any pick it still held, so the removal is visible in the note.
+    rp = [r for r in b["rows"] if r.get("retired") and r.get("pick")]
+    if rp: lines.append("<b>Retired, pick removed:</b> " + "; ".join(f"{r['name']} (was {TK_INV.get(r.get('class'), r.get('class'))}; retired by {r.get('retired_by')})" for r in rp) + ".")
     for i, r in enumerate(b["rows"]):
         t = keep.get(i)
         if t:
@@ -113,4 +117,4 @@ for b in M["boxes"]:
         b["note"] = head + note
         heads[b["id"]] = head
 print("\n".join(changes) or "no pick changes")
-if WRITE: open(f"{ROOT}/local-mind/machines.json", "w").write(json.dumps(M, indent=2, ensure_ascii=False))
+if WRITE: open(f"{ROOT}/local-mind/machines.json", "w").write(json.dumps(M, indent=1, ensure_ascii=False))  # the committed file is indent=1

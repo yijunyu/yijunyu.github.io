@@ -1,0 +1,12 @@
+{
+ "round": 29,
+ "written": "2026-12-07T10:45:54Z",
+ "model": "DeepSeek-V4.1-Flash family (all exports) -- retirement by user decision; Inkling-2-Small coding cell",
+ "what_will_be_tried": "Mark every DeepSeek-V4.1-Flash row retired (m1u Coder, amd395 Coder, m2max does-not-fit row, gb10 Magnitude upstream row; the two September rows already retired get the decision appended), move their measured numbers into _provenance, add the Inkling-2-Small card's only SWE-bench-family score (SWE-bench Pro v2 Hard 86.3) as a coding cell, and re-run pareto.py with a harness edit that names retired picks in the box note. No GPU work: m1u leased to v41-prefill until 14:20Z.",
+ "predicted": {
+  "metric": "pick changes",
+  "from": 0,
+  "to": 2,
+  "note": "Exactly two picks move: m1u t1m and amd395 t1m each lose DeepSeek-V4.1-Flash Coder; no pick is added, because both boxes already carry a scored Inkling-2-Mini t1m pick. KPI C stays 53/55 (retired rows keep their measurements). Inkling-2-Small fits no 128 GB box, so its new score enters no tier."
+ }
+}

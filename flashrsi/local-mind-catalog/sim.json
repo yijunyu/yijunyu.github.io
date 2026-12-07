@@ -895,6 +895,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "User retired the DeepSeek-V4.1-Flash family (2026-12-07); the catalogue held two 1M picks on it, and pareto.py dropped a retired pick without naming it in the box note",
+      "attempts": [
+        {
+          "action": "Marked every V4.1-Flash row retired (retired_by 'user decision 2026-12-07'), moved their measured numbers into _provenance and dated box notes, added Inkling-2-Small's sourced SWEBench Pro v2 (Hard) 86.3 cell via extra-scores.json; harness edit: pareto.py names retired picks it removes, and pareto.py/coding_cells.py write indent=1 to match the committed file; restored the hand-added Looped-Qwen4 LCB cell into extra-scores.json so coding_cells.py no longer drops it",
+          "rationale": "Retired rows are excluded from tiers, so their picks fall away; the remaining scored Inkling-2-Mini rows were already 1M picks on both boxes",
+          "predicted": {
+            "direction": "up",
+            "from": 0,
+            "magnitude": "2 pick changes",
+            "metric": "pick changes",
+            "note": "m1u t1m and amd395 t1m each lose DeepSeek-V4.1-Flash Coder; no pick added; C stays 53/55"
+          },
+          "observed": {
+            "delta": "+2",
+            "metric": "pick changes",
+            "note": "prediction held exactly. pareto.py 2026-12-07: m1u - DeepSeek-V4.1-Flash Coder (t1m), amd395 - DeepSeek-V4.1-Flash Coder (t1m); Inkling-2-Mini 4-bit (mlx-serve) and Inkling-2-Mini NVFP4 remain the 1M picks; other notes differ only by the head date; idempotent rerun shows no changes. C 53/55 = 0.964 unchanged; weights on / 148.8 GB unchanged. No GPU run (m1u leased to v41-prefill).",
+            "value": 2,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "claude-opus-5.5",
+            "round": 29
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

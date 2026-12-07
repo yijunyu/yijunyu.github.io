@@ -311,7 +311,7 @@
  "Xing4.0-29B-A4B Q4_K_M": [
   {
    "benchmark": "SWE-bench Verified",
-   "value": 75.0,
+   "value": 75,
    "setting": "SWE-agent, 210K context, temperature 1.0",
    "source_url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
    "source_date": "2026-11-19 (HF card last modified)",
@@ -329,7 +329,7 @@
   },
   {
    "benchmark": "SWE-bench Multilingual",
-   "value": 66.0,
+   "value": 66,
    "setting": "SWE-agent, 210K context",
    "source_url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
    "source_date": "2026-11-19 (HF card last modified)",
@@ -572,6 +572,39 @@
    "source_url": "https://x.com/superalesha/status/2127826341831553100",
    "source_date": "2026-12-01",
    "reported_by": "third party",
+   "source_class": "primary"
+  }
+ ],
+ "Inkling-2-Small": [
+  {
+   "benchmark": "SWE-bench Pro",
+   "value": 86.3,
+   "setting": "SWEBench Pro v2 (Hard) subset; mini-swe-agent v2.4.6 (not the full SWE-bench Pro set)",
+   "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+   "source_date": "2026-11-20 (HF card last modified; read 2026-12-07)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  }
+ ],
+ "Inkling-2-Small (Magnitude)": [
+  {
+   "benchmark": "SWE-bench Pro",
+   "value": 86.3,
+   "setting": "SWEBench Pro v2 (Hard) subset; mini-swe-agent v2.4.6 (not the full SWE-bench Pro set)",
+   "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+   "source_date": "2026-11-20 (HF card last modified; read 2026-12-07)",
+   "reported_by": "vendor",
+   "source_class": "primary"
+  }
+ ],
+ "Looped-Qwen4-35B-A3B (Sushi STQ-4bpw + loop T=3)": [
+  {
+   "benchmark": "LiveCodeBench",
+   "value": 66.67,
+   "setting": "LiveCodeBench v6, n=60, T=3 loop on Qwen4-35B-A3B-FP8 under vLLM; stock T=1 scored 48.33 in the same harness; adapter author's paired scorecard",
+   "source_url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
+   "source_date": "2026-12-05",
+   "reported_by": "third party (adapter author)",
    "source_class": "primary"
   }
  ]
