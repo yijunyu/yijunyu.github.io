@@ -1,5 +1,0 @@
-{
-  "until": "the stalled Nemotron llama-bench process 59702 has exited and the host can take another load",
-  "check": "! ps -p 59702 >/dev/null 2>&1",
-  "since": "2026-12-02T19:13:35Z"
-}
