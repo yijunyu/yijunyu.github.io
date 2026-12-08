@@ -1,0 +1,18 @@
+{
+  "campaign": "local-mind-catalog",
+  "written": "2026-12-08",
+  "kind": "host fact, operator-confirmed",
+  "host": "gb10",
+  "fact": "The gb10 (DGX Spark, GB10, sm_121, 128 GB) is NOT reachable from this host. Confirmed by the operator on 2026-12-08 in session ('gb10 is not reachable yet'), which upgrades the earlier status from an unresolved lookup to a decided one. Two earlier records inferred it: prediction-nvfp4-2026-11-26.json ('gb10 (native NVFP4) not reachable from this host') and sim.json round note ('gb10 unreachable'). A later round must not re-litigate reachability or spend budget probing it; treat gb10 as measurement-blocked until the operator says otherwise.",
+  "consequence": "No measured row can be produced on gb10. Rows already on the gb10 box are upstream publisher figures, carry 'not measured here' in their notes, and stay that way.",
+  "occasion": "User request 2026-12-08: assess the inference engine https://github.com/sfumato-ai/seppia for the farm.",
+  "seppia_verdict": {
+    "repo": "sfumato-ai/seppia, read at commit d42194aed7479cf794520764b5d1d5e0fd26c704 (v0.6.3, 2026-12-08), created 2026-12-02, BSL 1.1",
+    "backends": "CUDA only. src/gpu/ holds only cuda/; no .mm/.msl/HIP/SYCL/CANN source anywhere; the seppia executable is declared inside if(SEPPIA_ENABLE_CUDA) and links seppia_engine_cuda, so a CUDA-off build produces host libraries and tests and no inference binary.",
+    "models": "Two families only: inkling2 and qwen4, the only register_family() implementations (src/engine/cuda/session.cpp). Every other ArchFamily throws 'unsupported model architecture' in models::open_model. Not a general GGUF runtime.",
+    "hosts": "m1u / m2max / m4mini: cannot run it (no Metal backend; measured on m1u 2026-12-08 - CUDA-on configure fails at 'Failed to find nvcc', CUDA-off configure succeeds with no seppia executable in its target list, seppia_core_host compiles clean on Apple Silicon in 14 s). amd395: cannot run it (no ROCm/Vulkan path); the host was unreachable over ssh on 2026-12-08 but the verdict rests on the source, not on the host. a2: cannot run it (no CANN path; measured on the Ascend host 2026-12-08 - aarch64, no nvidia-smi, CANN at /usr/local/Ascend, 8 NPUs). gb10: the only architecturally possible host (sm121 preset named 'DGX Spark GB10 (sm_121 / sm_121a)', block-scaled MoE gated on cc 12.x, 128 GB holds the 31 GB Qwen4 checkpoint), blocked by the reachability fact above. The sm_121 preset is built by no CI job and shipped in no release asset, so it is declared support, not verified support.",
+    "vendor_benchmark": "Vendor's own, RTX 3090/4090, benchmark/bench.py over OpenAI HTTP SSE, llm-serving-bench v3.3, temperature 0, vision off, 8-bit KV at 262K matched: plain decode 156.8 vs llama.cpp build 12977 at 101.8 tok/s, 4K cold prefill 7,976 vs 2,525. Raw data in the repo's benchmark/metrics.json, one hardware pair, no third-party replication. Does not transfer to our machines; gb10 memory bandwidth ~273 GB/s against the 4090's ~1008 GB/s would put decode an order of magnitude lower even if it built there."
+  },
+  "kpi_effect": "C unchanged. seppia adds no candidate: both families it supports, Qwen4-35B-A3B and Inkling-2-Mini, are already covered rows in machines.json, so the frozen denominator and the covered count do not move. Engine coverage for the two candidates gains nothing measurable, because seppia could not be tried on any reachable host.",
+  "published": "inference-engines.html gains an 'External engine: seppia' entry recording claims, source requirements and the two measurements above. machines.json is unchanged: no rate without a method, and no rate of ours exists."
+}
