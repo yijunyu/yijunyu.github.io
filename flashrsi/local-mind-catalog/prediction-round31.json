@@ -60,7 +60,8 @@
     "wired_gb": 2.8,
     "swapusage_raw": "vm.swapusage: total = 1024.00M  used = 10.62M  free = 1013.38M  (encrypted)",
     "device_lease": "crsi device acquire local-mind-catalog REFUSED: 'ultrahub has 0 free chip(s) of 1 ... chip 0: 17258/131072 MB used'. But crsi device status --host ultrahub reports slot 0 FREE (expired lease from inkling2-small). The refusal is an occupancy heuristic reading the three idle production llama-servers' 17.3 GB of resident Metal memory, not a lease held by another campaign, so the mechanism cannot arbitrate this collision on a box that permanently hosts services.",
-    "note": "Markedly quieter than round 30. Both version arms will be run in this one window so the comparison is a comparison."
+    "note": "Markedly quieter than round 30. Both version arms will be run in this one window so the comparison is a comparison.",
+    "device_lease_claim_superseded": "NARROWED on review, 2026-12-09: see device-lease-claim-2026-12-09.json. What survives is the single verbatim reading (acquire refused at 'chip 0: 17258/131072 MB used' while status showed the slot FREE). The attribution of that 17.3 GB to the three idle llama-servers was never measured, and the general claim that the mechanism 'cannot arbitrate this collision on a box that permanently hosts services' does not follow from one reading: a second probe reported 'chip 0: 97344/131072 MB used' at load average 264, where refusing was correct. The test is one probe plus one acquire on a quiet Studio, and it has not been run."
   },
   "primary_risk": {
     "what": "The two version arms drift apart in load during the window and the ratio becomes two unrelated numbers, which is exactly what round 30's figures suffered from",

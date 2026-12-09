@@ -1,0 +1,38 @@
+{
+ "campaign": "local-mind-catalog",
+ "written": "2026-12-09",
+ "kind": "claim narrowed after review; supersedes one sentence of prediction-round31.json",
+ "supersedes": {
+  "file": "flashrsi/local-mind-catalog/prediction-round31.json",
+  "key": "host_conditions_at_prediction.device_lease",
+  "note": "The original string is left byte-for-byte intact there, because it records what was believed when the round-31 prediction was written. This file says which part of it survives. Nothing is overwritten."
+ },
+ "what_was_claimed": "That `crsi device acquire local-mind-catalog` refused because of an occupancy heuristic reading the three idle production llama-servers' 17.3 GB of resident Metal memory, and therefore 'the mechanism cannot arbitrate this collision on a box that permanently hosts services'.",
+ "what_survives": "One reading, verbatim: `crsi device acquire local-mind-catalog` printed 'ultrahub has 0 free chip(s) of 1, but local-mind-catalog needs 1; held: chip 0: 17258/131072 MB used' while `crsi device status --host ultrahub` printed '0  FREE (expired lease from inkling2-small)'. So at that moment the pool slot was free, the acquire refused anyway, and the number it refused on was 17,258 of 131,072 MB -- about 113 GB free. That pairing is the whole of the evidence.",
+ "what_does_not_survive": [
+  "The ATTRIBUTION. That the 17,258 MB was the three idle llama-servers' resident Metal memory is an inference I did not measure. I never matched the probe's figure against those processes' allocations, and a 17 GB figure on this box has several plausible owners.",
+  "The GENERALISATION. 'The mechanism cannot arbitrate this collision on a box that permanently hosts services' does not follow from one reading, and a second reading contradicts the spirit of it: on review the same probe reported 'chip 0: 97344/131072 MB used' at load average 264, wired about 77.5 GB and 'vm.swapusage: total = 5120.00M  used = 3844.06M  free = 1275.94M  (encrypted)'. At THAT moment the refusal was correct -- the box genuinely was full. A mechanism that refuses a full box is working, not broken.",
+  "Any implication that the refusal is a defect to be worked around. It is not, and leases are not to be touched. If the narrow claim is confirmed it is a report to the owner of the `crsi device` pool logic, nothing else."
+ ],
+ "pending_test": {
+  "question": "Does `crsi device acquire` still refuse when the chip is genuinely near-idle, i.e. is the refusal threshold reading occupancy that does not warrant a refusal?",
+  "procedure": "On a QUIET Studio -- wired near 25 GB and `vm.swapusage` showing `used` near zero -- run one `crsi device probe --host ultrahub` and then one `crsi device acquire local-mind-catalog`, and record both outputs verbatim beside the wired/swap/load figures they were taken at.",
+  "decision_rule": "A refusal at a low occupancy figure on a quiet box confirms the narrow claim and is worth reporting to the pool's owner. A refusal at a high occupancy figure, or a success, closes the question: the mechanism was reading a genuinely busy box both times and there is nothing to report.",
+  "status": "NOT YET RUN. The box has not been quiet since the claim was made. Also written down on the coordinator's side as a pending check; do not record a verdict until the quiet-host reading exists."
+ },
+ "host_state_when_this_was_written": {
+  "clock": "2026-12-09 17:48 local",
+  "load1": 122.61,
+  "ncpu": 20,
+  "load_per_core": 6.13,
+  "wired_gb": 54.3,
+  "swapusage_raw": "vm.swapusage: total = 4096.00M  used = 3284.31M  free = 811.69M  (encrypted)",
+  "nothing_of_ours_running": true,
+  "verdict": "Unusable for measurement. Load/core 6.13 against a gate of 1.0, and 3.28 GB of swap in use. No window is to be opened until this comes down, and whatever it is measured at goes in the round's record."
+ },
+ "standing_requirements_for_the_next_round": {
+  "order_balance": "Any version-to-version comparison uses ORDER-BALANCED pairs (ABBA), not one arm first every time. Round 31's pairs ran 0.3.75 first in all four while the load climbed monotonically from load/core 2.03 to 5.02, which systematically penalises whichever arm runs second; the resulting 0.92 median ratio landed inside the predicted 0.85-1.15 band for that reason and was refused rather than banked. Order-balance the pairs on a quiet host, or publish no ratio at all.",
+  "second_window": "A rate is not publishable off one window on this box. Round 30 published 7.4 tok/s decode and 133 t/s prefill from one window; a second window on the identical binary, pack, protocol and internal disk put the same configuration at 3.9-11.0 tok/s, a factor of 2.8, and both numbers were withdrawn to null. Any future rate from this host is checked in a second, separately-timed window before it is published.",
+  "weight_moves": "cp by default, dd when the extra speed is worth stating a reason for, and not rsync -a; verification is the format's own arithmetic where it exists -- the safetensors 8 + header_len + data_end == getsize identity -- because a checksum of a corrupt copy only confirms the corruption. Measured on this volume at one moment: rsync -a about 6 MB/s (4h51m estimate for 32 GB), cp 77 MB/s, dd 178 MB/s. A volume's throughput is not a property of the volume: the same disk read 1.8-3.4 MB/s in one window and 178 MB/s in the next, so it gets measured in-window. Recorded here because the role file's duty 4 was amended by the user on this evidence."
+ }
+}
