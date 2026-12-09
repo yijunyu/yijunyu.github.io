@@ -1,0 +1,58 @@
+{
+  "round": 30,
+  "date": "2026-12-09",
+  "campaign": "local-mind-catalog",
+  "policy": "claude-opus-5",
+  "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs)",
+  "written_before_measuring": true,
+  "candidate": {
+    "kind": "engine release",
+    "engine": "nanoattention v0.3.75 (justrach/nanoattention, MIT, prebuilt nano-aarch64-macos.tar.gz, tag pinned)",
+    "model": "Qwen4-35B-A3B",
+    "weights": [
+      "unsloth/Qwen4-35B-A3B-MLX-4bit (7 shards + model-mtp + model-vision, 35.46 GB per the HF blob sizes)",
+      "RadixArk/Qwen4-35B-A3B-Dflash2 (0.79 GB draft)"
+    ],
+    "host": "m1u (M1 Ultra, 64-core GPU, 128 GB, macOS 26.6.2)",
+    "note": "v0.3.75 is NOT the latest: v0.3.76 was published 2026-12-09 03:11 UTC. The user named .75, so .75 is catalogued and measured."
+  },
+  "harness_edit": {
+    "file": "flashrsi/local-mind-catalog/nanobench.py",
+    "what": "A measurement wrapper for in-engine benches (nano bench first): it records load/core and wired/swap BEFORE and AFTER every repetition, reports median and min/max spread rather than a mean, and REFUSES to print a publishable figure when load/core > 1.0 unless --busy-host is passed, in which case the figure is labelled a busy-host floor. Encodes duty 3's load gate as code instead of as a habit.",
+    "why": "Rounds 24-29 repeatedly hit a loaded m1u and the busy-host caveat was written by hand into each note; a number taken at load/core 3.9 is a floor, not a rate, and nothing in the harness made that distinction mechanical."
+  },
+  "predictions": [
+    {
+      "metric": "nano bench decode, no draft, 129 generated tokens, m1u",
+      "band_tok_s": [40, 90],
+      "midpoint_tok_s": 60,
+      "reasoning": "llama.cpp UD-Q4_K_M on this host decodes 61.0 tok/s and its MTP path 70.7. Upstream claims 89.7 tok/s base greedy on an M3 Ultra 60-core/256 GB, hardware we do not have; the M1 Ultra's bandwidth is comparable (~800 vs ~819 GB/s) but its GPU is two generations older, and the host is at load/core ~3.9 from other lanes' rustc and python jobs, which costs the submission thread. So I expect nano to land near or a little below the llama.cpp figure, not near the upstream one."
+    },
+    {
+      "metric": "nano bench prefill at a 4K prompt, m1u",
+      "band_tok_s": [400, 1500],
+      "midpoint_tok_s": 800,
+      "reasoning": "Upstream claims 2,305 t/s at 4K on an M3 Ultra. llama-cli on this host gives 183 t/s on the GGUF, but that is a 45-token prompt and llama.cpp's Metal prefill on this file is known weak here. A megakernel MLX path should beat it by several times; I do not expect it to reach the M3 Ultra figure on a loaded M1 Ultra."
+    },
+    {
+      "metric": "decode with --draft (DFlash2) over no-draft",
+      "band_ratio": [1.0, 2.0],
+      "midpoint_ratio": 1.3,
+      "reasoning": "llama.cpp's MTP head on the same model gives 1.16x here at acceptance 0.527. Upstream claims 6.27x peak with DFlash2 on an M3 Ultra at AL 6.40, which is a different kernel set and an idle machine. A coding prompt is the friendliest case for a draft."
+    },
+    {
+      "metric": "KPI C = covered/candidates",
+      "predicted": "53/55 = 0.964, unchanged",
+      "reasoning": "nanoattention is an engine candidate, not a new model: Qwen4-35B-A3B already has measured m1u rows, so coverage cannot move. The round's value is engine coverage on an already-covered model, which the spec counts in reporting, not in C."
+    },
+    {
+      "metric": "pick changes on the m1u Pareto front",
+      "predicted": 0,
+      "reasoning": "The m1u 1M pick is Inkling-2-Mini 4-bit (mlx-serve) at 59.8 tok/s and 51.8 GB with the cache at 1M, SWE-bench Verified 79.2. For a nano Qwen4 row to take it, nano would have to beat 59.8 tok/s AND the row would need a published coding score plus a passing tool-call probe. nano's CLI has no OpenAI/Anthropic server endpoint in the help output, so the tool-call probe cannot be run against it at all, which disqualifies the row from being a coding-agent pick whatever it decodes."
+    }
+  ],
+  "primary_risk": {
+    "what": "nano refuses the checkpoint (a vision+MTP Qwen4MoeForConditionalGeneration directory, not the plain text export the README implies)",
+    "probability": 0.25
+  }
+}

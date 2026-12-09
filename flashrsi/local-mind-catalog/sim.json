@@ -926,6 +926,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "An engine candidate can be blocked by the weights rather than by the host, and the harness had no mechanical way to tell a busy-host or slow-storage artefact from an engine rate",
+      "attempts": [
+        {
+          "action": "Catalogued nanoattention 0.3.75 as an external engine (inference-engines.html#nanoattention, index.html engine list) and added a measured m1u row 'Qwen4-35B-A3B (MLX 4-bit, nanoattention)' at 7.4 tok/s decode and 133 t/s prefill, with DFlash2 drafting measured and withheld. Harness edit: flashrsi/local-mind-catalog/nanobench.py, a measurement wrapper that samples load/core, wired memory and swap before and after every repetition, reports median with min/max spread rather than a mean, and refuses to print a publishable figure at load/core > 1.0 unless --busy-host is passed, in which case the figure is labelled a floor.",
+          "rationale": "Duty 3's load gate and the page's external-disk convention were habits written by hand into each note. This round they were load-bearing twice: the first measurement set, taken with the weights on the box's USB volume, disagreed by 2.6x and was withdrawn, and the pack the release names is refused outright, so the engine's blocker was the checkpoint's I64 dtype and not the host at all.",
+          "predicted": {
+            "direction": "flat",
+            "from": 0.964,
+            "magnitude": "no change; nanoattention is an engine candidate on an already-covered model",
+            "metric": "C = covered/candidates",
+            "note": "decode predicted 40-90 tok/s with midpoint 60 against llama.cpp 61.0 on the same host; prefill at 4K predicted 400-1500 t/s with midpoint 800; draft predicted 1.0-2.0x; pick changes predicted 0; primary risk logged at p=0.25 that nano refuses the checkpoint"
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C 53/55 unchanged and 0 pick changes, both as predicted. The two rate predictions were WRONG and wrong in the same direction: decode 7.4-11.0 tok/s (median 9.6), 6.3x below the 60 midpoint and far outside the 40-90 band, and 4K prefill 132.7-136.6 t/s, below the 400-1500 band. The draft prediction was unresolvable: 3.3 and 14.0 tok/s on two reps, a 4.2x disagreement, so no ratio was published, though accepted length 4.16-4.30 per step matched upstream AL. The logged primary risk FIRED: unsloth/Qwen4-35B-A3B-MLX-4bit is refused with UnsupportedDType over three I64 PLE tensors, and a recast diagnostic moves it to WeightShapeMismatch; mlx-community/Qwen4-35B-A3B-4bit loads and answers, so the row is measured on a different export than the release names. An earlier set with the weights on the USB volume (3.0 and 7.7 tok/s, 2.6x apart, 139-154 s loads at single-digit MB/s) was withdrawn rather than published. Weights on / unchanged at 148.8 GB: 30 GB was fetched to the internal NVMe for the measurement and deleted afterwards.",
+            "value": 0.964,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "claude-opus-5",
+            "round": 30
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
