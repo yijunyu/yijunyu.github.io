@@ -957,6 +957,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "A rate this box reports is dominated by what else is running on it, and the harness had no order-balanced design nor any check that a published number survives a second window",
+      "attempts": [
+        {
+          "action": "Measured nanoattention v0.3.76 against v0.3.75 on the m1u. Answered the loader question definitively on both versions, then WITHDREW the round-30 published numbers to null (decode 7.4 tok/s -> null, prefill 133 t/s -> null) with the move recorded in _provenance, corrected the stale 'v0.3.76 not measured' sentence in the engine entry, rewrote both result cells, and aligned the index.html label and badge (0.3.75/0.3.76, measured -> catalogued) with what the table now shows. Harness edit: nanobench.py gains two gates ahead of the host-load gate -- a per-shard safetensors size identity (8 + header_len + data_end == file size, no override flag, OVERSIZED distinguished from TRUNCATED) and an external-volume refusal parsing df -P's mount-point field.",
+          "rationale": "Round 30 published 7.4 tok/s as a busy-host floor on four reps in one window. A second window on the identical binary, pack, protocol and internal disk gave 3.9-6.1 for the same version, so one configuration spans 2.8x across windows -- further apart than the 1.7x that withdrew the M2 Max Qwen3-4B row in August. A floor that moves by 2.8x is not a floor, and the page's own precedent is withdrawal, not restatement.",
+          "predicted": {
+            "direction": "flat",
+            "from": 0.964,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: v0.3.76 still refuses unsloth/Qwen4-35B-A3B-MLX-4bit at UnsupportedDType, confidence 0.75. SECONDARY: if it passes the dtype, WeightShapeMismatch persists, confidence 0.8. Decode .76 median predicted 8-12 tok/s and the .76/.75 ratio 0.85-1.15. Prefill at 4K predicted 120-145 t/s. C unchanged, 0 pick changes."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY HELD: v0.3.76 refuses the pack with the identical verbatim error, nano: cannot load <dir>: UnsupportedDType, and inspect gives error: UnsupportedDType; .75 run in the same window as the control gives the same. SECONDARY HELD: on the I64-recast diagnostic both versions stop at WeightShapeMismatch, so neither wall moved. C 53/55 unchanged and pareto.py reports 0 pick changes, both as predicted. The RATIO prediction held (observed median ratio 0.92, inside 0.85-1.15) while the LEVEL prediction failed badly: .76 decoded 4.9/3.6/6.2/4.0 (median 4.45) and .75 6.1/4.5/5.2/3.9 (median 4.85), both far below the 8-12 band, and prefill came out 93.4-102.4 t/s against a predicted 120-145. The level is load-dominated and the ratio is not even usable: .75 ran first in every pair against a monotonically rising load, which penalises the second arm, so the 0.92 is that confound and no version ratio is claimed. Two window conditions bound the result: the three llama-server services restarted at 16:34:05-16:34:22 mid-window, after which one held 73.4 GB resident, swap went 10.6 MB -> 4.58 GB used and wired reached 81 GB, and .75s next run returned nano: MetalFailure, so the prefill arms are discarded. Net catalogue effect: two published numbers withdrawn to null, an envelope (3.6-11.0 tok/s decode, 93.4-136.6 t/s prefill) kept in the note, and the loader question closed. Weights on / unchanged at 148.8 GB: 32 GB and a 5.2 GB diagnostic were fetched to the internal NVMe and both deleted.",
+            "value": 0.964,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "claude-opus-5",
+            "round": 31
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

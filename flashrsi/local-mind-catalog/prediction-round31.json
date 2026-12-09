@@ -1,0 +1,69 @@
+{
+  "round": 31,
+  "date": "2026-12-09",
+  "campaign": "local-mind-catalog",
+  "policy": "claude-opus-5",
+  "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs)",
+  "written_before_measuring": true,
+  "candidate": {
+    "kind": "engine release",
+    "engine": "nanoattention v0.3.76 (latest; published 2026-12-09 03:11 UTC, titled only \"v0.3.76\", no release notes and no performance numbers)",
+    "predecessor_measured": "v0.3.75 in round 30: decode 7.4 tok/s published (four reps 11.0/9.2/10.0/7.4, median 9.6), prefill 133 t/s at 4,024 tokens, both busy-host floors at load/core 4.1-6.8",
+    "host": "m1u (M1 Ultra, 64-core GPU, 128 GB, macOS 26.6.2)"
+  },
+  "harness_edit": {
+    "file": "flashrsi/local-mind-catalog/nanobench.py",
+    "what": "Two gates added BEFORE the existing host-load gate. Gate 1: every safetensors shard must satisfy 8 + header_len + data_end == os.path.getsize(path), with no acknowledgement flag, and an OVERSIZED verdict distinguished from TRUNCATED. Gate 2: weights on a /Volumes mount are refused unless --external-ok, reading df -P's last field and testing startswith('/Volumes/').",
+    "why": "Round 30 published nothing off corrupt shards only because this identity was checked by hand: a parallel fetcher racing curl -C - produced shards LARGER than the originals that passed ls, du and the HF blob-size sum. The external gate encodes the withdrawn USB measurement set (3.0 and 7.7 tok/s, 2.6x apart, while the volume delivered single-digit MB/s).",
+    "controls_run": "Four, before measuring. (A) intact pack on the internal disk passes both gates; (B) the same pack with 17 appended bytes is caught as OVERSIZED; (C) an intact pack on /Volumes/Data is refused by the external gate; (D) a directory with no shards is refused rather than silently passed. Control A caught a real defect in my own gate 2: a substring test for '/Volumes/' in df output refuses INTERNAL paths too, because macOS reports the internal data volume as /System/Volumes/Data. Gate 2 now parses the mount point by field."
+  },
+  "predictions": [
+    {
+      "metric": "PRIMARY, yes/no: does v0.3.76 load unsloth/Qwen4-35B-A3B-MLX-4bit, the pack v0.3.75's own release names?",
+      "predicted": "NO, still refused at error: UnsupportedDType",
+      "confidence": 0.75,
+      "reasoning": "v0.3.76 carries no release notes at all and no performance numbers, and was published 21 hours after .75. A loader gaining a whole new tensor dtype is the sort of change a project announces, and neither release text mentions dtypes, I64, or the unsloth pack. The three I64 PLE tensors entered that repo's 2026-12-07 revision, one day before .75 shipped, so upstream most likely tested against an earlier revision or its own export and has not seen this failure yet."
+    },
+    {
+      "metric": "SECONDARY, conditional: if .76 gets past the dtype, does the WeightShapeMismatch behind it move?",
+      "predicted": "No: WeightShapeMismatch persists, because the pack names tensors language_model./vision_tower./mtp. where the binary's own messages ask for model.",
+      "confidence_given_dtype_passes": 0.8,
+      "reasoning": "Round 30 established these are two independent walls: recasting the three I64 tensors to U32 moved the error from UnsupportedDType to WeightShapeMismatch, so a dtype fix alone cannot be sufficient. The naming convention is a separate mapping decision in the loader."
+    },
+    {
+      "metric": "decode, v0.3.76 vs v0.3.75, same window, identical protocol (mlx-community/Qwen4-35B-A3B-4bit on the internal NVMe, greedy, --seed 42, --max-tokens 129, 31-token prompt, default --prefill exact, 4 reps each)",
+      "predicted_ratio_band": [0.85, 1.15],
+      "predicted_76_median_tok_s": [8, 12],
+      "reasoning": "v0.3.76 claims nothing about performance. .75's Qwen4 work was the Climb 5B-7 verify kernels and the FP32 cartridges, and a point release a day later with no notes is most likely a fix, not a kernel change. I expect no resolvable difference, and I expect the WITHIN-version spread to be comparable to the between-version difference, which is the real finding to report if it holds."
+    },
+    {
+      "metric": "prefill at a 4,024-token prompt, --prefill mlx, v0.3.76",
+      "predicted_band_tok_s": [120, 145],
+      "reasoning": "Round 30's warm reps on .75 were 136.6 and 132.7 t/s. Today's host is quieter (load/core 2.45 against 4.1-6.8), so if anything this should come out at or slightly above that band; a figure far above it would be the load difference, not the version, which is why both arms are being run in one window."
+    },
+    {
+      "metric": "KPI C = covered/candidates",
+      "predicted": "53/55 = 0.964, unchanged",
+      "reasoning": "An engine release on an already-covered model moves engine coverage, not C."
+    },
+    {
+      "metric": "pick changes on the m1u Pareto front",
+      "predicted": 0,
+      "reasoning": "nano still exposes no OpenAI or Anthropic endpoint in its CLI help, so the streaming tool-call probe cannot be pointed at it and no nanoattention row can be a coding-agent pick whatever it decodes. Its best observed decode is also far below the 1M pick's 59.8 tok/s."
+    }
+  ],
+  "host_conditions_at_prediction": {
+    "load1": 49.09,
+    "ncpu": 20,
+    "load_per_core": 2.45,
+    "pages_free_gb": 75.6,
+    "wired_gb": 2.8,
+    "swapusage_raw": "vm.swapusage: total = 1024.00M  used = 10.62M  free = 1013.38M  (encrypted)",
+    "device_lease": "crsi device acquire local-mind-catalog REFUSED: 'ultrahub has 0 free chip(s) of 1 ... chip 0: 17258/131072 MB used'. But crsi device status --host ultrahub reports slot 0 FREE (expired lease from inkling2-small). The refusal is an occupancy heuristic reading the three idle production llama-servers' 17.3 GB of resident Metal memory, not a lease held by another campaign, so the mechanism cannot arbitrate this collision on a box that permanently hosts services.",
+    "note": "Markedly quieter than round 30. Both version arms will be run in this one window so the comparison is a comparison."
+  },
+  "primary_risk": {
+    "what": "The two version arms drift apart in load during the window and the ratio becomes two unrelated numbers, which is exactly what round 30's figures suffered from",
+    "mitigation": "Interleave the arms rather than running all of .75 then all of .76, and record uptime around every single run"
+  }
+}

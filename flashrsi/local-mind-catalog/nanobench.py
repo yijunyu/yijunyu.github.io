@@ -36,6 +36,7 @@ import os
 import re
 import shlex
 import statistics
+import struct
 import subprocess
 import sys
 import time
@@ -73,6 +74,49 @@ def host_state():
     except Exception as exc:
         out["swap_error"] = str(exc)
     return out
+
+
+def checkpoint_intact(path):
+    """Every safetensors shard must satisfy 8 + header_len + data_end == file size.
+
+    Round 30 earned this the hard way.  A parallel fetcher raced an earlier
+    script on four shards of a 32 GB MLX pack, and `curl -C -` plus a second
+    writer produced files LARGER than the originals.  They passed `ls`, they
+    passed `du`, and the HF blob-size sum looked right to within header bytes.
+    The only check that caught them was this identity, and without it a dtype
+    verdict and a decode rate would have been published off corrupt shards.
+
+    Returns (ok, [per-shard record]).  A pack with no safetensors is reported
+    not-ok, because silently passing an empty directory is the same failure.
+    """
+    recs, ok = [], True
+    if not path or not os.path.isdir(path):
+        return False, [{"error": "not a directory: %r" % path}]
+    shards = sorted(f for f in os.listdir(path) if f.endswith(".safetensors"))
+    if not shards:
+        return False, [{"error": "no .safetensors in %s" % path}]
+    for f in shards:
+        full = os.path.join(path, f)
+        rec = {"file": f, "size": os.path.getsize(full)}
+        try:
+            with open(full, "rb") as fh:
+                n = struct.unpack("<Q", fh.read(8))[0]
+                hdr = json.loads(fh.read(n))
+            end = max(v["data_offsets"][1] for k, v in hdr.items() if k != "__metadata__")
+            rec["expected"] = 8 + n + end
+            rec["ok"] = rec["expected"] == rec["size"]
+            if not rec["ok"]:
+                rec["verdict"] = ("TRUNCATED" if rec["size"] < rec["expected"]
+                                  else "OVERSIZED (two writers, or curl -C - onto a "
+                                       "file that already held bytes)")
+            rec["dtypes"] = sorted({v["dtype"] for k, v in hdr.items()
+                                    if k != "__metadata__"})
+        except Exception as exc:
+            rec["ok"] = False
+            rec["verdict"] = "unreadable header: %s" % exc
+        ok &= rec["ok"]
+        recs.append(rec)
+    return ok, recs
 
 
 PROFILES = {
@@ -138,6 +182,9 @@ def main():
     ap.add_argument("--timeout", type=int, default=1800)
     ap.add_argument("--busy-host", action="store_true",
                     help="acknowledge load/core > 1.0; the figure is then labelled a floor")
+    ap.add_argument("--external-ok", action="store_true", default=False,
+                    help="allow weights on a /Volumes mount; refused by default, because a "
+                         "USB volume delivering single-digit MB/s measures a bus, not an engine")
     ap.add_argument("--out", help="write the record as JSON here")
     a = ap.parse_args()
 
@@ -147,6 +194,42 @@ def main():
     if not tmpl or not pattern:
         ap.error("need --cmd and --parse, or a --profile that supplies both")
 
+    # Gate 1: the weights.  A corrupt shard invalidates every number and every
+    # load/refuse verdict taken on it, so this runs BEFORE the host gate and
+    # has no acknowledgement flag: there is no honest reason to measure a pack
+    # that fails the size identity.
+    if a.checkpoint:
+        intact, shards = checkpoint_intact(a.checkpoint)
+        if not intact:
+            print(json.dumps({"verdict": "refused",
+                              "reason": "checkpoint failed the per-shard size identity "
+                                        "(8 + header_len + data_end == file size)",
+                              "checkpoint": a.checkpoint,
+                              "shards": shards}, indent=1))
+            return 4
+        if a.external_ok is False:
+            # Read the MOUNT POINT, which is df -P's last field, and test it with
+            # startswith.  A substring test for "/Volumes/" anywhere in df's output
+            # refuses internal paths too, because macOS reports the internal data
+            # volume as /System/Volumes/Data -- a control on an internal pack is
+            # what caught that, and it is why this is parsed by field.
+            mount, external = None, False
+            try:
+                line = subprocess.run(["df", "-P", a.checkpoint], capture_output=True,
+                                      text=True, check=True).stdout.strip().splitlines()[-1]
+                mount = line.split(None, 5)[-1]
+                external = mount.startswith("/Volumes/")
+            except Exception as exc:
+                mount = "df failed: %s" % exc
+            if external:
+                print(json.dumps({"verdict": "refused",
+                                  "reason": "weights are on an external volume; this page's "
+                                            "convention is that a rate read off one does not "
+                                            "count. Pass --external-ok to override.",
+                                  "mount": mount}, indent=1))
+                return 5
+
+    # Gate 2: the host.
     before = host_state()
     busy = before.get("load_per_core", 0) > LOAD_GATE
     if busy and not a.busy_host:
