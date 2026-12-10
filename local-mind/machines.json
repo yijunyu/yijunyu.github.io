@@ -2375,7 +2375,7 @@
      ],
      "decode": "41.0 tok/s",
      "prefill": "769 t/s",
-     "engine": "mlxfast cur",
+     "engine": "mlx.fast",
      "ctx": "1M",
      "ctx_tokens": 1048576,
      "ctx_src": "fixtures/inkling2_mini_mlx_v1_track.json target.max_position_embeddings = 1048576; the rate here is at 512 tokens, not 1M",
@@ -2384,8 +2384,9 @@
      "source_date": "2026-12-09",
      "reported_by": "this site",
      "source_class": "primary",
-     "detail": "<b>Model:</b> Inkling-2-Mini NVFP4 (mlxfast b548f21)<br><br>Measured 2026-12-09 on the M1 Ultra 128 GB: 512-token English prompt, 128 teacher-forced greedy steps, median of 9 warm reps across three prompts (one cold rep discarded): decode 41.0 tok/s (40.0-41.4), prefill 769 t/s. Not a quiescent window (host load ~10, GPU util 0.00), so provisional. Needed DARKBLOOM_INKLING2_CERTIFIED=0: the certified proxy kernel uses float atomics the M1 Metal target rejects. MTP 1-7 is not portable to M1: the first verify launch dispatches inkling2_experts_down_post_sc5 with a 768-thread threadgroup, above the M1 maximum of 512. The official local benchmark was not run: the public correctness captures tools/benchmark.sh names are absent from the public repo, and benchd's quiescence gate requires load < 2.00.<br><br><b>Engine:</b> mlxfast b548f21 serial",
-     "short": "Inkling2 NVFP4"
+     "detail": "<b>Model:</b> Inkling-2-Mini NVFP4 (mlx.fast b548f21)<br><br>Measured 2026-12-09 on the M1 Ultra 128 GB: 512-token English prompt, 128 teacher-forced greedy steps, median of 9 warm reps across three prompts (one cold rep discarded): decode 41.0 tok/s (40.0-41.4), prefill 769 t/s. Not a quiescent window (host load ~10, GPU util 0.00), so provisional. Needed DARKBLOOM_INKLING2_CERTIFIED=0: the certified proxy kernel uses float atomics the M1 Metal target rejects. MTP 1-7 is not portable to M1: the first verify launch dispatches inkling2_experts_down_post_sc5 with a 768-thread threadgroup, above the M1 maximum of 512. The official local benchmark was not run: the public correctness captures tools/benchmark.sh names are absent from the public repo, and benchd's quiescence gate requires load < 2.00.<br><br><b>Engine:</b> mlx.fast b548f21 serial",
+     "short": "Inkling2 NVFP4",
+     "pick": true
     },
     {
      "name": "Inkling-2-Mini NVFP4",
@@ -2396,7 +2397,7 @@
      ],
      "decode": "25.2 tok/s",
      "prefill": "611 t/s",
-     "engine": "mlxfast stock",
+     "engine": "mlx.fast stock",
      "ctx": "1M",
      "ctx_tokens": 1048576,
      "ctx_src": "fixtures/inkling2_mini_mlx_v1_track.json target.max_position_embeddings = 1048576; the rate here is at 512 tokens, not 1M",
@@ -2405,7 +2406,7 @@
      "source_date": "2026-12-09",
      "reported_by": "this site",
      "source_class": "primary",
-     "detail": "<b>Model:</b> Inkling-2-Mini NVFP4 (stock d8b85c2)<br><br>Control for the current-engine row, same session, same symlinked weights, same 512-token prompts: median of 9 reps, decode 25.2 tok/s (24.8-25.4), prefill 611 t/s. The current tree (b548f21, serial, certified path off) measures 41.0 tok/s and 769 t/s: 1.62x decode and 1.26x prefill over this stock commit (composite ~1.52x). Host load ~10, so order-comparable but not a quiescent window. No MTP depth ran on this M1 (768-thread threadgroup > 512).<br><br><b>Engine:</b> mlxfast d8b85c2 serial<br><br><b>Variant:</b> stock d8b85c2",
+     "detail": "<b>Model:</b> Inkling-2-Mini NVFP4 (stock d8b85c2)<br><br>Control for the current-engine row, same session, same symlinked weights, same 512-token prompts: median of 9 reps, decode 25.2 tok/s (24.8-25.4), prefill 611 t/s. The current tree (b548f21, serial, certified path off) measures 41.0 tok/s and 769 t/s: 1.62x decode and 1.26x prefill over this stock commit (composite ~1.52x). Host load ~10, so order-comparable but not a quiescent window. No MTP depth ran on this M1 (768-thread threadgroup > 512).<br><br><b>Engine:</b> mlx.fast d8b85c2 serial<br><br><b>Variant:</b> stock d8b85c2",
      "short": "Inkling2 NVFP4"
     }
    ],
