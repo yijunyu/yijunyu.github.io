@@ -276,6 +276,16 @@
   details.more > summary:hover{color:var(--ink);}
   details.more > *:not(summary){margin-top:.6rem;}
 
+  /* Per-row detail: one line at rest, the method and caveats behind the
+     model name. Native <details>, so the closed table stays scannable. */
+  details.rowmore{display:inline-block;max-width:100%;vertical-align:top;}
+  details.rowmore > summary{list-style:none;cursor:pointer;display:inline;}
+  details.rowmore > summary::-webkit-details-marker{display:none;}
+  details.rowmore > summary::after{content:" \25B8";color:var(--ink-3);font-size:.8em;}
+  details.rowmore[open] > summary::after{content:" \25BE";}
+  details.rowmore > .rowdetail{margin-top:.35rem;max-width:44rem;white-space:normal;
+       color:var(--ink-2);font-size:.82rem;line-height:1.35;font-weight:400;}
+
   .platright{display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center;
              justify-content:flex-end;margin-left:auto;}
   /* The platform tabs choose what the heading below them is about, so they sit
@@ -1104,10 +1114,14 @@ sh install --key DS4-… --email you@example.com</div>
       const eng = r.engine ? `<span class="eng">${r.engine}</span>` : `<span class="na">not recorded</span>`;
       // The model cell is the model name and its quantisation only: context has its own
       // column, and architecture prose lives in the hover and the per-model page.
+      const displayName = r.short || r.name;
       const qm = String(r.size || "").match(/\b(?:UD-|AD-)?(?:IQ\d_[A-Z]+|Q\d_K(?:_[A-Z]+)?|Q\d_\d|SQ-\d+|w8a8|q4_0|MXFP4|NVFP4|BF16|F16)\b|\b\d-bit\b/i);
-      const quant = qm && !String(r.name).toLowerCase().includes(qm[0].toLowerCase()) ? ` <span class="variant">${qm[0]}</span>` : "";
+      const quant = r.short ? "" : (qm && !String(r.name).toLowerCase().includes(qm[0].toLowerCase()) ? ` <span class="variant">${qm[0]}</span>` : "");
       const tip = String(r.params || "").replace(/"/g, "&quot;");
-      return `<tr><td class="fam" title="${tip}">${r.name}${quant}</td>`
+      const modelCell = r.detail
+        ? `<details class="rowmore"><summary>${displayName}${quant}</summary><div class="rowdetail">${r.detail}</div></details>`
+        : `${displayName}${quant}`;
+      return `<tr><td class="fam" title="${tip}">${modelCell}</td>`
            + `<td class="num">${r.size}</td><td class="num">${cx}</td><td>${eng}</td><td>${runs}</td><td class="num">${d}</td>`
            + `<td class="num">${pf}</td>${bcols.map(c => benchCell(r, c.key)).join("")}<td class="coding">${probeCell(r)}</td></tr>`;
     }).join("");
