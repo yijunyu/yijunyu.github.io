@@ -2148,7 +2148,7 @@
       "check_17x23": "pass",
       "date": "2026-11-22"
      },
-     "detail": "<b>Model:</b> Inkling-2-Mini 4-bit<br><br>Size:</b> 17.31 GB (mlx-community/Inkling-2-Mini-4bit)<br><b>Engine:</b> mlx-serve 26.11.4-pre-release.1 (mlx 0.32.5, inkling2 plugin)<br><b>Params:</b> 26.4B looped MoE (24 blocks, a 12-block core run 3 times = 48 layer visits), 128 experts at top-8; upstream thinkingmachines weights",
+     "detail": "<b>Model:</b> Inkling-2-Mini 4-bit<br><br>Size:</b> 17.31 GB (mlx-community/Inkling-2-Mini-4bit)<br><b>Engine:</b> mlx-serve 26.11.4-pre-release.1 (mlx 0.32.5, inkling2 plugin)<br><b>Params:</b> 26.4B looped MoE (24 blocks, a 12-block core run 3 times = 48 layer visits), 128 experts at top-8; upstream thinkingmachines weights<br><br><b>Re-measured (2026-12-12, isolated):</b> 70.0 tok/s decode (spread 0.2), 762 t/s prefill with the 127-token protocol; PPL 5.8595 / 7.1044 on the docs / Austen corpora through this engine's echo+logprobs path. Within-engine only; the NVFP4 row carries the cross-pack comparison.",
      "short": "Inkling2 4-bit"
     },
     {
@@ -2384,9 +2384,9 @@
      "source_date": "2026-12-09",
      "reported_by": "this site",
      "source_class": "primary",
-     "detail": "<b>Model:</b> Inkling-2-Mini NVFP4 (mlx.fast b548f21)<br><br>Measured 2026-12-09 on the M1 Ultra 128 GB: 512-token English prompt, 128 teacher-forced greedy steps, median of 9 warm reps across three prompts (one cold rep discarded): decode 41.0 tok/s (40.0-41.4), prefill 769 t/s. Not a quiescent window (host load ~10, GPU util 0.00), so provisional. Needed DARKBLOOM_INKLING2_CERTIFIED=0: the certified proxy kernel uses float atomics the M1 Metal target rejects. MTP 1-7 is not portable to M1: the first verify launch dispatches inkling2_experts_down_post_sc5 with a 768-thread threadgroup, above the M1 maximum of 512. The official local benchmark was not run: the public correctness captures tools/benchmark.sh names are absent from the public repo, and benchd's quiescence gate requires load < 2.00.<br><br><b>Engine:</b> mlx.fast b548f21 serial<br><br><b>Quality (2026-12-12):</b> teacher-forced perplexity across the quant ladder, llama.cpp build 225a534 (<code>llama-perplexity</code>, ctx 2048, Metal), M1 Ultra, two held-out corpora: this site's repo docs (47 KB, 7 chunks) and Pride and Prejudice (90 KB, 11 chunks). PPL docs / Austen: NVFP4 4.6851 / 6.3848, UD-Q4_K_M 4.6925 / 6.3904, BF16 4.6862 / -, Q8_0 4.6844 / 6.3846, UD-IQ2_XXS 4.8996 / -. NVFP4 against Q4_K_M is 0.16% and 0.09% lower, below the ~0.05 mean standard error (chunk sigma 0.13), at near-equal size (17.6 GB against 16.6 GB): a wash in quality, so NVFP4 is the better pick on size alone. NVFP4 matches BF16 within 0.001 because its dense tensors stay BF16. Measured on the NVFP4 GGUF conversion of the same release weights, so quality is weight-bound, not engine-bound. Only 2-bit clearly loses (+4.6%). The 1,019-token benchmark fixture was rejected as memorised (PPL 1.003) and random text scored 491, so the instrument discriminates. Engine cross-check (2026-12-12): mainline llama.cpp 1.1.1 (build 12977) also reads this NVFP4 pack and measures PPL 4.6785 on the docs corpus against 4.6851 here, so the number is not an artefact of one llama.cpp build. mlx-serve is claimed to serve the release checkpoint but no binary is installed on this box; the app's own engines carry no inkling2 support (the ds4-reference-metal binaries and the app contain no inkling2 code path, matching row 32's no load); Strata reads only its own .strata packs; mlx-lm 0.32.2 has no inkling2 model. That is every engine with a plausible NVFP4 path on this host.",
+     "detail": "<b>Model:</b> Inkling-2-Mini NVFP4 (mlx.fast b548f21)<br><br>Measured 2026-12-09 on the M1 Ultra 128 GB: 512-token English prompt, 128 teacher-forced greedy steps, median of 9 warm reps across three prompts (one cold rep discarded): decode 41.0 tok/s (40.0-41.4), prefill 769 t/s. Not a quiescent window (host load ~10, GPU util 0.00), so provisional. Needed DARKBLOOM_INKLING2_CERTIFIED=0: the certified proxy kernel uses float atomics the M1 Metal target rejects. MTP 1-7 is not portable to M1: the first verify launch dispatches inkling2_experts_down_post_sc5 with a 768-thread threadgroup, above the M1 maximum of 512. The official local benchmark was not run: the public correctness captures tools/benchmark.sh names are absent from the public repo, and benchd's quiescence gate requires load < 2.00.<br><br><b>Engine:</b> mlx.fast b548f21 serial<br><br><b>Quality (2026-12-12):</b> teacher-forced perplexity across the quant ladder, llama.cpp build 225a534 (<code>llama-perplexity</code>, ctx 2048, Metal), M1 Ultra, two held-out corpora: this site's repo docs (47 KB, 7 chunks) and Pride and Prejudice (90 KB, 11 chunks). PPL docs / Austen: NVFP4 4.6851 / 6.3848, UD-Q4_K_M 4.6925 / 6.3904, BF16 4.6862 / -, Q8_0 4.6844 / 6.3846, UD-IQ2_XXS 4.8996 / -. NVFP4 against Q4_K_M is 0.16% and 0.09% lower, below the ~0.05 mean standard error (chunk sigma 0.13), at near-equal size (17.6 GB against 16.6 GB): a wash in quality, so NVFP4 is the better pick on size alone. NVFP4 matches BF16 within 0.001 because its dense tensors stay BF16. Measured on the NVFP4 GGUF conversion of the same release weights, so quality is weight-bound, not engine-bound. Only 2-bit clearly loses (+4.6%). The 1,019-token benchmark fixture was rejected as memorised (PPL 1.003) and random text scored 491, so the instrument discriminates. Engine cross-check (2026-12-12): mainline llama.cpp 1.1.1 (build 12977) also reads this NVFP4 pack and measures PPL 4.6785 on the docs corpus against 4.6851 here, so the number is not an artefact of one llama.cpp build. mlx-serve 26.11.4 now serves the release checkpoint directly (see its NVFP4 row); the app's own engines carry no inkling2 support (the ds4-reference-metal binaries and the app contain no inkling2 code path, matching row 32's no load); Strata reads only its own .strata packs; mlx-lm 0.32.2 has no inkling2 model. That is every engine with a plausible NVFP4 path on this host.<br><br><b>2026-12-12:</b> the same release runs 55.8 tok/s through mlx-serve 26.11.4 on this box (isolated), 36% faster than this row's 41.0, so this row leaves the m1u pick; the mlx-serve NVFP4 row carries it.",
      "short": "Inkling2 NVFP4",
-     "pick": true
+     "pick": false
     },
     {
      "name": "Inkling-2-Mini NVFP4",
@@ -2408,6 +2408,28 @@
      "source_class": "primary",
      "detail": "<b>Model:</b> Inkling-2-Mini NVFP4 (stock d8b85c2)<br><br>Control for the current-engine row, same session, same symlinked weights, same 512-token prompts: median of 9 reps, decode 25.2 tok/s (24.8-25.4), prefill 611 t/s. The current tree (b548f21, serial, certified path off) measures 41.0 tok/s and 769 t/s: 1.62x decode and 1.26x prefill over this stock commit (composite ~1.52x). Host load ~10, so order-comparable but not a quiescent window. No MTP depth ran on this M1 (768-thread threadgroup > 512).<br><br><b>Engine:</b> mlx.fast d8b85c2 serial<br><br><b>Variant:</b> stock d8b85c2",
      "short": "Inkling2 NVFP4"
+    },
+    {
+     "name": "Inkling-2-Mini NVFP4",
+     "params": "24 looped layers, 128-expert top-8 MoE, hidden 2304, 1M ctx",
+     "size": "18.2 GiB",
+     "modes": [
+      "gpu"
+     ],
+     "decode": "55.8 tok/s",
+     "prefill": "776 t/s",
+     "engine": "mlx-serve 26.11.4",
+     "ctx": "32k",
+     "ctx_tokens": 32768,
+     "ctx_src": "served at --ctx-size 32768; the release config declares 1048576 max",
+     "note": "Modelopt NVFP4 release; isolated run 2026-12-12 (host load ~6-8).",
+     "source_url": "https://github.com/ddalcu/mlx-serve/releases/tag/v26.11.4",
+     "source_date": "2026-12-12",
+     "reported_by": "this site",
+     "source_class": "primary",
+     "detail": "<b>Model:</b> Inkling-2-Mini NVFP4, the modelopt release checkpoint (18.19 GiB resident), served directly by mlx-serve 26.11.4. This engine reads the safetensors release that the GGUF tools cannot; llama.cpp needs the NVFP4.gguf conversion.<br><br><b>Rates (2026-12-12, isolated):</b> decode 55.8 tok/s (spread 0.2, 125 of 127 requested tokens before EOS), prefill 776 t/s (spread 18, prompts 1,243-1,261 tokens).<br><br><b>Quality:</b> /v1/completions supports echo+logprobs, so the same teacher-forced perplexity harness as the GGUF ladder runs here. Same engine, same harness: NVFP4 5.7627 / 6.9657 (docs / Austen) against 5.8595 / 7.1044 for the MLX-4bit pack, so NVFP4 is 1.7-2.0% better. The absolute level sits ~20% above llama.cpp's raw-token PPL for both MLX packs (4.69 / 6.38 for the NVFP4 GGUF), so the engine's scoring path differs from llama.cpp's: compare within this engine, not across engines.<br><br><b>Engine:</b> mlx-serve 26.11.4 (MLX 0.32.5)",
+     "short": "Inkling2 NVFP4 mlx-serve",
+     "pick": true
     }
    ],
    "os": "mac",
