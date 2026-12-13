@@ -2430,7 +2430,29 @@
      "detail": "<b>Model:</b> Inkling-2-Mini NVFP4, the modelopt release checkpoint (18.19 GiB resident), served directly by mlx-serve 26.11.4. This engine reads the safetensors release that the GGUF tools cannot; llama.cpp needs the NVFP4.gguf conversion.<br><br><b>Rates (2026-12-12, isolated):</b> decode 55.8 tok/s (spread 0.2, 125 of 127 requested tokens before EOS), prefill 776 t/s (spread 18, prompts 1,243-1,261 tokens).<br><br><b>Quality:</b> /v1/completions supports echo+logprobs, so the same teacher-forced perplexity harness as the GGUF ladder runs here. Same engine, same harness: NVFP4 5.7627 / 6.9657 (docs / Austen) against 5.8595 / 7.1044 for the MLX-4bit pack, so NVFP4 is 1.7-2.0% better. The absolute level sits ~20% above llama.cpp's raw-token PPL for both MLX packs (4.69 / 6.38 for the NVFP4 GGUF), so the engine's scoring path differs from llama.cpp's: compare within this engine, not across engines. Task accuracy settles whether the offset matters: the same 120-item battery scores 119/120 here and 119/120 on the NVFP4 GGUF through llama.cpp, arithmetic 40/40 on both, so the roughly 20% PPL offset is a property of this engine's logprob path (the rankings, and therefore the answers, are unchanged) and not of the model's quality. The PPL figures are within-engine comparisons only; the battery is the cross-engine instrument.<br><br><b>Engine:</b> mlx-serve 26.11.4 (MLX 0.32.5)",
      "short": "Inkling2 NVFP4 mlx-serve",
      "pick": true
-    }
+    },   
+   {
+    "name": "Qwen4-35B-A3B Gauss8D",
+    "params": "Qwen4-35B-A3B 35B MoE (3B active): 10,240 routed experts at 2.13-bit Gauss8D-AbsVQ, 360 dense projections + lm_head at W8A16 INT8, 16 MTP drafter projections at FP16, 1H_SiLU_ErrHwy error highway; 1M context, native 4-bit K4V4 KV",
+    "size": "12.03 GB .g8d + 10.56 GB INT4 Engram mmap + 0.95 GiB CPU embed_tokens",
+    "modes": [
+     "gpu"
+    ],
+    "decode": null,
+    "prefill": null,
+    "engine": "not run",
+    "ctx": "1M",
+    "ctx_tokens": 1048576,
+    "note": "2026-12-13: catalogued from the model card and the repository file list; no engine here can load it. The repository holds only model_drop1_final_t1.g8d (12.0 GB), the INT4 Engram assets, the tokenizer and config - no GGUF, no safetensors. The .g8d v1 format is read by invram-run only (FSL-1.1), and that runner ships AOT CUDA kernels (sm_70-sm_120) with manylinux x86_64 wheels: there is no macOS or Metal path. llama.cpp (GGUF), mlx-serve and mlx.fast (MLX safetensors) and ds4-server (GGUF) therefore refuse it by format, before any weights question. Throughput on this host is unmeasurable; the card's 86.5 tok/s (RTX 3060, 1M) and 268.5 tok/s (5090 MTP+SAM) are external claims, not measured here.",
+    "detail": "<b>Model:</b> InVRAM Labs' 2.13-bit Gauss8D compression of Qwen4-35B-A3B (Apache-2.0), built for a 12 GB VRAM + 16 GB DDR4 envelope at 1M context.<br><br><b>What is in the repository:</b> model_drop1_final_t1.g8d (12,025,704,448 B), engram_int4_int4.bin (1.0 GB) + engram_int4_scales.bin (320 MB), a tiktoken model (4.8 MB), the Qwen4 tokenizer/processor python, config.json. No .safetensors and no .gguf anywhere in the tree.<br><br><b>Why no engine here can read it:</b> the .g8d v1 container is a zero-pickle format defined by invram-labs/invram-gauss8d and consumed by invram-labs/invram-run, whose GPU engine ships as stripped native .so extensions built for manylinux_2_28_x86_64 with AOT CUDA kernels for sm_70 through sm_120. The card's receipts are nvidia-smi receipts on RTX 3060/5090. There is no arm64 or Metal build, so the M1 Ultra and the other Macs in this catalogue cannot run it in any engine, and no throughput comparison across engines is possible on this host.<br><br><b>If the question is which engine is fastest for this model family:</b> the base Qwen4-35B-A3B has community GGUF conversions (unsloth UD quants, ISTA-DASLab) and MLX conversions (mlx-community 4-bit/oQ4e/oQ6e/oQ8e, unsloth MLX-4bit). Those are different artifacts - BF16-derived 2-8 bit quants, not the 2.13-bit Gauss8D+ErrHwy checkpoint - and a throughput comparison would be of the family, not of this file.<br><br><b>Vendor claims, not measured here:</b> 86.5 tok/s decode at 1M on a physical 3060; 268.5 tok/s with MTP+SAM on a 5090; HumanEval 86.0%; WT2 KLD 0.569.",
+    "short": "Qwen4-35B Gauss8D",
+    "source_url": "https://huggingface.co/InVRAM-Labs/Qwen4-35B-A3B-Gauss8D-12GB-1M",
+    "source_date": "2026-12-13",
+    "source_class": "primary",
+    "reported_by": "third party",
+    "pick": null
+   }
+
    ],
    "os": "mac",
    "backend": "metal"
