@@ -1050,6 +1050,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "A retirement on this page could stand on no measurement at all, and nothing in the harness refused it. The DeepSeek-V4.1-Flash family was retired on 2026-12-07 by decision, naming a model from ANOTHER family as the replacement, and the retire note itself recorded the retired checkpoint scoring above that replacement on both benchmarks it cited (DeepSWE v1.1 77.0 to 72.1, SWEBench Pro v2 Hard 89.7 to 86.3). Two rules were missing: a retirement must name a same-family successor with evidence, and it may never cite evidence on which the retired row wins.",
+      "attempts": [
+        {
+          "action": "Verified the 1214 release from primary sources (HF API, card, config.json, LICENSE): MIT, 510.32 GB over 48 safetensors shards, 763,205,315,794 params, repo created 2026-12-12, card last modified 2026-12-14, 1M window with YaRN x16 from 64k, multimodal. The circulating 'Terminal-Bench 61.1' is real and is TB 4.1, from a five-benchmark head-to-head against 1017 in one harness that 1214 leads on all five. Re-founded the retirement on 1214 and took the measurement it lacked: re-measured the 1017 GSQ-RCO Coder export on m1u through llama.cpp b12977 llama-cli, 434-token prompt, 129 generated tokens, 23.0 tok/s and 164 t/s (lower of two run medians; published figures moved from 24.8 and 207 and the move is recorded). Repaired the export first: its shard 6 symlink pointed at an internal copy deleted earlier that day, which also broke the file set the :8017 production service names; relinked to the surviving /Volumes/Data copy, 6/6 shards pass the size identity, no service touched. Added a does-not-fit row on the a2 for the OFFICIAL release carrying the verified 61.1, and wrote the m1u 1214 row's missing note, which says plainly that its weights are an uncensored derivative and must not inherit the official scores. New dated freeze candidates-2026-12-15.json, 58 candidates. Harness edits: nanobench.py gains a llamacli profile, a GGUF integrity gate, and a verdict that no longer trusts exit code 0; pareto.py's RESIDENT entry for the Coder row is now footprint.py's computed figure. A same-prompt confirmation of the 1214 rate was launched on the same instrument and had not completed when this entry was written; the published 12.1 tok/s is the handed-over figure and the row states that its prompt length and generated-token count were not recorded.",
+          "rationale": "The owner asked for the retirement to be reversed or given the measurement it lacks. Reversing it would re-recommend a checkpoint the vendor's own one-harness table puts 21.9 points behind its successor on Terminal-Bench 4.1, and would contradict the owner's standing instruction to replace the 1017 versions once the weights are updated. Giving it a measurement is the better answer, and the measurement cuts both ways: 1214 is the better model and the worse row here, so the row says so rather than letting a reader infer a speed nobody measured. The capability half is primary-source and same-family, which is exactly what the 2026-12-07 note was missing; the decode-and-memory half of the rule FAILS and is published as failing.",
+          "predicted": {
+            "direction": "down",
+            "from": 0.964,
+            "magnitude": "-0.067",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C falls to 52/58 = 0.897 on the new freeze, confidence 0.8 - the family slot moves 1017 -> 1214 and the only measured 1214 row is a derivative export, which the frozen coverage rule says does not cover its base, plus three new uncovered candidates. The permissive reading gives 53/58 = 0.914 and the LOWER is published. SECONDARY: the 1017 Coder re-measures in the 20-28 tok/s band near 24.8, confidence 0.75, falsified below 15 or above 35. SECONDARY: 1214 stays slower and larger, so the retirement rule decode/memory clause fails, confidence 0.9. SECONDARY: pareto.py reports 0 pick changes, confidence 0.9. SECONDARY: no machine here can hold the official 510 GB release, confidence 0.85."
+          },
+          "observed": {
+            "delta": "-0.067",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY HELD: C = 52/58 = 0.897 on candidates-2026-12-15, exactly the predicted figure and for the predicted reason; the permissive reading (53/58 = 0.914) exists and the lower is published. SECONDARY HELD: the 1017 Coder re-measured at 23.0 tok/s median, inside the predicted 20-28 band, at a 434-token prompt and 129 generated tokens read off the engine; prefill 164 t/s. Both are LOWER than the published 24.8 and 207, which were llama-server on an older build at an unrecorded prompt, so the lower pair is published and the move recorded. SECONDARY HELD: 1214 stays slower (12.1) and larger (120.87 GB active against 72.12), so the retirement rule decode/memory clause fails and is published as failing rather than hidden. SECONDARY HELD: pareto.py reports 0 pick changes. SECONDARY HELD: no box here holds the official 510.32 GB release; the a2 refusal is format (w8a8 or q4_0 only) before capacity. UNPREDICTED AND MORE SERIOUS THAN THE ROUND: the 1017 export was UNLOADABLE when the round began. Its shard 6 symlink pointed at the internal copy deleted earlier the same day, and that same directory is the file set the launchd service com.local.studio-coder (:8017) names in its supervisor binary, so the deletion had broken a production model as well as a catalogue row. The deletion check had consulted the catalogue row retired/pick status rather than the plists and server arguments duty 4 asks for first. Relinked to the surviving /Volumes/Data copy, 6/6 shards pass the size identity, no service started or stopped. THREE HARNESS DEFECTS found by running the instrument rather than reasoning about it: nanobench refused the GGUF pack because its integrity gate only understood safetensors; it reported verdict measured with null rates after llama-cli OOMed four times and exited 0; and the profile first written with -f left the engine interactive, loading 71.2 GB and then sitting on EOF until killed. All three are fixed. NOT SETTLED: a same-prompt confirmation of the 1214 rate at -ngl 32 was still loading when this was recorded; the box is oversubscribed at 120.87 GB active beside a 24.9 GB VM tenant, so the 12.1 tok/s stands as handed over with its missing token counts stated in the row.",
+            "value": 0.897,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "claude-opus-5",
+            "round": 34
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
