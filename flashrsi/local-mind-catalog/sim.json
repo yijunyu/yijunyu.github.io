@@ -1019,6 +1019,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "pareto.py resolves a row's published coding score through rowmap.json, which is keyed by the row's NAME. Nothing couples that key to the name, so a rename elsewhere in the catalogue silently removes a row's capability score, and because the rule says a row with no score cannot be shown dominated, the loss does not surface as an error -- it surfaces as a PICK MOVING to a lower-scoring row, with a note asserting that row has the highest score.",
+      "attempts": [
+        {
+          "action": "Diagnosed the four pick drifts standing since the 2026-12-07 write instead of applying them. Two were this defect: commit 17e1fe0 moved the engine out of four row names (Inkling-2-Mini 4-bit (mlx-serve) -> Inkling-2-Mini 4-bit, likewise NVFP4, SQ-10, release) without updating rowmap.json, so those rows lost SWE-bench Verified 79.2 and the m1u and amd395 1M picks moved onto DeepSeek-V4-Flash at 79.0, a row the mapped row dominates on all four axes. Harness edit: pareto.py now resolves a row name by the exact rowmap key, then by the key with a trailing parenthetical stripped, and only where that is unambiguous; cand_for() is shared by the score and KV lookups. Second harness edit in the same pass: the dominance arguments append the engine family wherever a row name is not unique in its tier, because the same rename left a tier listing one name twice with two different rates. Then applied the two real changes with --write.",
+          "rationale": "An instruction to apply four drifts is not an instruction to publish four drifts that are wrong. The 2026-12-07 note records the exact score (79.2) that the same rows now read as absent, so the two 1M movements were refutable from this file's own history before anything was written, and writing them would have recommended the slower, lower-scoring row on two of six machines while claiming the opposite in the note. The two surviving changes were then applied as asked.",
+          "predicted": {
+            "direction": "flat",
+            "from": 0.964,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C unchanged at 53/55 -- this round moves picks, not coverage, confidence 0.95. SECONDARY under test: of the four drifts, the two 1M movements onto DeepSeek-V4-Flash are a broken row-name-to-score lookup rather than a Pareto movement, confidence 0.8 before diagnosis, on the evidence that the 2026-12-07 note quotes 79.2 for rows that now read swe=None while a sibling row with the same model still resolves. Falsified if rowmap.json resolves all four names or if the score genuinely changed in the candidate list. SECONDARY: the other two (m1u 32K class tag, gb10 32K new pick) are real and apply. SECONDARY: no GPU job, no host contacted, no weights moved."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY HELD: C unchanged at 53/55 = 0.964. DEFECT CONFIRMED and contained: exactly four rowmap keys match no row name, all four unambiguously the same candidate (thinkingmachines/Inkling-2-Mini), and 55 of 97 row names have no exact key at all, of which only those four are resolvable by stripping the engine suffix -- so the fix changes four rows and nothing else. With the scores restored, pareto.py drops both 1M movements and reports only the two real changes; a second --write then reports no pick changes, so the result is stable. Pick set went 25 -> 26: gb10 Inkling-2-Mini gains the 32K tier (new), m1u Inkling-2-Mini NVFP4 keeps its pick and gains the t32k class it was missing, and NO pick was removed or moved. SECONDARY KPI (share of picks on the Pareto front) improves: two picks that would have been off the front are not written, one tier that had no pick gains a correct one. The gb10 pick is flagged in that box note rather than presented as measured -- 88 tok/s is the upstream Magnitude figure and the host has had no ssh route from this farm since 2026-12-08, so it could not be verified; the only rate measured on that box remains the 21.0 tok/s 1M pick. One presentational regression from the same rename was found and fixed while writing: three same-named Inkling-2-Mini NVFP4 rows appeared in one m1u tier with two rates and no engine to tell them apart. One line aged out of two picks heads (Retired, pick removed: DeepSeek-V4.1-Flash Coder) because it only renders while a retired row still holds a pick; recorded in _provenance rather than left unexplained. No GPU job, no device slot taken, no host contacted, no weights moved.",
+            "value": 0.964,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "claude-opus-5",
+            "round": 33
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

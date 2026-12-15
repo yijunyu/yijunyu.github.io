@@ -36,8 +36,24 @@ def size_gb(s):
     return None if not m else float(m.group(1)) * (1.073741824 if m.group(2) == "GiB" else 1)
 def num(s):
     m = re.search(r"([\d.]+)", str(s or "")); return float(m.group(1)) if m else None
+# ROWMAP is keyed by a row's NAME. Commit 17e1fe0 ("fold row detail and one-line m1u table") moved the
+# engine out of four row names -- "Inkling-2-Mini 4-bit (mlx-serve)" became "Inkling-2-Mini 4-bit" -- and
+# did not update this map, so those four rows silently lost their published SWE-bench score. The effect was
+# not visible as an error: it moved the m1u and amd395 1M picks onto LOWER-scoring rows (79.0 against the
+# 79.2 the mapped row actually has), which then read as Pareto drift. Fixed 2026-12-15 by resolving the
+# exact key first, then the key with a trailing parenthetical stripped, and ONLY where that is unambiguous.
+_strip_engine = lambda s: re.sub(r"\s*\([^()]*\)\s*$", "", s).strip()
+_LOOSE = {}
+for _k, _v in ROWMAP.items():
+    _LOOSE.setdefault(_strip_engine(_k), set()).add(_v)
+def cand_for(name):
+    if name in ROWMAP: return cand.get(ROWMAP[name])
+    ids = _LOOSE.get(_strip_engine(name))
+    if ids and len(ids) == 1: return cand.get(next(iter(ids)))
+    if ids: print(f"  !! {name}: ambiguous row mapping {sorted(ids)}, no score used")
+    return None
 def scores(name, bench):
-    c = cand.get(ROWMAP.get(name, ""))
+    c = cand_for(name)
     pool = list((c or {}).get("coding_agent", {}).get("published_scores", []) or []) + [
         dict(s, variant_or_setting=s.get("setting")) for s in EXTRA.get(name, []) if s.get("source_class", "primary") == "primary"]
     if not pool: return None
@@ -47,7 +63,7 @@ def scores(name, bench):
     return max(v) if v else None
 def kv(name):
     if name.startswith("Inkling-2-Mini"): return 32768, 0.17
-    c = cand.get(ROWMAP.get(name, ""))
+    c = cand_for(name)
     k = c and c["fit"].get("kv_f16_bytes_per_token")
     return (k, 0.0) if k else None
 changes, heads = [], {}
@@ -69,7 +85,16 @@ for b in M["boxes"]:
             x["tier"], x["mem"] = "32K", w + ((k[0] * 32768 / 1e9) if k else 0)
         if x["tier"]: rows.append(x)
     keep, lines = {}, []
-    label = lambda x: x["name"] + (f" ({'Strata' if 'Strata' in x['r']['engine'] else 'llama.cpp'})" if x["name"] == "Qwen3.8-Flash-Next" else "")
+    # A tier can hold several rows with the SAME name on different engines (three
+    # Inkling-2-Mini NVFP4 rows on the m1u), and until 2026-12-15 the engine came from
+    # the row name, which commit 17e1fe0 removed -- so a note listed one name twice with
+    # two different rates and no way to tell them apart. Name alone where it is unique in
+    # the tier; name plus engine family where it is not.
+    def label(x):
+        same = [o for o in rows if o["tier"] == x["tier"] and o["name"] == x["name"]]
+        if len(same) < 2: return x["name"]
+        eng = re.split(r"\s*[(,:+]", str(x["r"].get("engine") or "?"))[0].strip()
+        return f"{x['name']} ({eng})"
     for t, _ in TIERS:
         xs = [x for x in rows if x["tier"] == t]
         if not xs: continue
