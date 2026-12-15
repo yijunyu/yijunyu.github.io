@@ -1,0 +1,63 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 34,
+ "written": "2026-12-15T21:05Z, BEFORE any llama.cpp process was started in this round and BEFORE kpi.py/pareto.py were run",
+ "policy": "claude-opus-5",
+ "benchmark": "candidates-2026-12-15 (new dated freeze, written in this round; see harness_edit)",
+ "question": "The owner escalated the DeepSeek-V4.1-Flash-1214 release and, with it, a defect in this catalogue's own reasoning: the 1017 family was retired on 2026-12-07 by decision, not by measurement, and the retire note itself records 1017 scoring ABOVE its stated replacement (Inkling-2-Small) on both benchmarks it cites (DeepSWE v1.1 77.0 vs 72.1; SWEBench Pro v2 Hard 89.7 vs 86.3). Resolve it: reverse the retirement, or give it the measurement it lacks.",
+ "established_before_this_round_begins": [
+  "deepseek-ai/DeepSeek-V4.1-Flash-1214 verified from the HF API and the card itself: license MIT (cardData + LICENSE), 48 safetensors shards, 510.31 GB (475.26 GiB) over 85 files, safetensors.total 763,205,315,794 params, repo createdAt 2026-12-12T15:40:56Z, card lastModified 2026-12-14T15:00:11Z, pipeline_tag image-text-to-text (it has a vision_config).",
+  "Terminal-Bench 61.1 verified from the card's own table, and it is Terminal-Bench 4.1, not 2.1: 1214 61.1 against 1017 39.2, Claude Code harness. The same table reports TB-Science 0.1 46.5 vs 11.3, SWE-sweep 13.1 vs 4.9, OSWorld V2.1 83.3 vs 74.9 (offline 82-task subset), THU-ResearchMath 65.7 vs 42.7. 1214 beats 1017 on all five.",
+  "text_config.max_position_embeddings 1048576 with YaRN factor 16 from original 65536 -- the row's 1M / ctx_base 64k, from the model's own config.",
+  "The 1017 GSQ-RCO Coder export was NOT lost when the internal 103 GiB Engram shard was deleted. /Volumes/Data/coder/IQ2_XXS assembles the export out of symlinks; shards 1-5 point into /Volumes/Data/coder-store, and shard 6 of 6 pointed at the deleted internal copy, so the export was DANGLING. The surviving copy /Volumes/Data/coder-store/Engram-IQ4_NL.gguf (110,595,290,816 B) was relinked and footprint.py now reports 6/6 shards agreeing with their own tensor tables: 182.72 GB on disk, 110.60 GB lookup table, 71.21 GB of block weights, ACTIVE FOOTPRINT 72.12 GB, under the m1u wired limit of 103.08 GB.",
+  "That same directory is what the production service com.local.studio-coder (:8017) serves -- /Users/yijun/.local/bin/studio-supervisor names /Volumes/Data/coder/IQ2_XXS/...-00001-of-00006.gguf. The service is NOT loaded in launchctl and :8017 does not answer, so nothing was running on the broken file set; the relink restores it. No service was started, stopped or killed."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "Re-measured on m1u on the same build as the 1214 row (llama.cpp b12977, llama-cli, -ngl 99, 129 generated tokens), the 1017 GSQ-RCO Coder export decodes in the 20-28 tok/s band, median near 24.8",
+   "why": "the published 24.8 tok/s was taken on this host through llama-server on an older build; the active footprint 72.12 GB is well inside the 103.08 GB wired limit, so the whole model offloads and nothing streams",
+   "confidence": 0.75,
+   "falsifier": "a median below 15 or above 35 tok/s"
+  },
+  {
+   "id": "P2",
+   "claim": "1214 stays SLOWER and LARGER than 1017 on this machine, so the retirement rule's decode/memory clause is NOT satisfied by the exports this farm holds",
+   "why": "measured 1214 IQ1_M: 12.1 tok/s, 231.47 GB download, 120.87 GB active, hyb at -ngl 32/40 because its blocks exceed the wired limit. 1017 Coder: 72.12 GB active, full offload. Both at 1M. The gap is roughly 2x on decode and 1.7x on active memory and no re-measurement of the 1017 row is going to close it.",
+   "confidence": 0.9,
+   "falsifier": "P1 landing below 12.1 tok/s"
+  },
+  {
+   "id": "P3",
+   "claim": "The resolution is therefore: keep 1017 retired but RE-FOUND the retirement on 1214 (same family, newer checkpoint, vendor head-to-head on five benchmarks in one harness) instead of on the cross-family user decision, and state in the row that the decode/memory clause fails for the exports held. Neither row gains a pick.",
+   "why": "duty 5 wants a same-family successor at least as good on capability with decode and memory no worse. 1214 wins capability outright from a primary source; it loses decode and memory locally. The honest record is a capability-only supersession with its cost measured and stated, not a silent retirement and not a reversal that would re-recommend a checkpoint the vendor's own table shows 22 points behind on Terminal-Bench 4.1.",
+   "confidence": 0.7,
+   "falsifier": "P1 showing 1017 slower than 1214, which would make the retirement clean and the caveat unnecessary"
+  },
+  {
+   "id": "P4",
+   "claim": "pareto.py reports 0 pick changes",
+   "why": "neither DeepSeek-V4.1-Flash row carries a pick; the 1M tier picks are Inkling-2-Mini (m1u 4-bit mlx-serve 59.8 tok/s, amd395 NVFP4 28.2) and both dominate either DeepSeek row on decode and memory at the same window",
+   "confidence": 0.9
+  },
+  {
+   "id": "P5",
+   "claim": "C FALLS on the new freeze, to 52/58 = 0.897, and the fall is the freeze telling the truth rather than a regression",
+   "why": "the family slot moves from 1017 to 1214 (the 2026-12-02 file already excludes the 0910 checkpoint as superseded by 1017, so the same rule moves the slot again) and the frozen coverage rule says a derivative fine-tune row does not cover its base -- the only measured 1214 row here is the AtomicChat UNCENSORED GSQ-RCO export, so the slot is uncovered until an official-weights export is measured. Three new candidates (Nanbeige4.3-3B, flint-v1.1, ZAYA1.5-8B-Diffusion) enter uncovered.",
+   "confidence": 0.8,
+   "falsifier": "a reading of the coverage rule under which the uncensored derivative covers the base; that reading would give 53/58 = 0.914, and the LOWER figure is the one this page publishes"
+  },
+  {
+   "id": "P6",
+   "claim": "No machine in this catalogue can hold the official 1214 release in its published format, and the only exports that run anywhere are the ~231-233 GB 2.4-2.5 bpw GGUFs, on a 128 GB box, hybrid",
+   "why": "510.31 GB of fp8/fp4/I8 safetensors; the largest box is the a2 at 512 GB but its formats are gated to w8a8 (vLLM-Ascend) or q4_0 (llama.cpp CANN) and no such export of 1214 exists; the two MLX packs are 511.9 and 512.2 GB against a 128 GB ceiling on every Apple host. Smallest published official-weights GGUF is unsloth UD-IQ1_S at 232.98 GB, whose active footprint will be close to the 120.87 GB measured for the 231.47 GB IQ1_M -- above the 103.08 GB wired limit, hence hyb.",
+   "confidence": 0.85
+  }
+ ],
+ "harness_edit": {
+  "what": "two edits. (1) nanobench.py gains a built-in `llamacli` profile plus the prompt/decode-token arguments llama-cli needs, so a llama.cpp row is taken through the same instrument as the rest of the campaign -- load/core gate, median over repetitions, min/max spread, host state before and after each rep -- instead of by hand. rates() now maps llama-cli's own wording ('prompt eval time ... tokens per second') onto prefill/decode. (2) a new dated freeze, candidates-2026-12-15.json.",
+  "why": "this round's whole question is whether a retirement rests on a measurement, and the two rates being compared were taken by hand on two different instruments (llama-server for 1017, llama-cli for 1214). A head-to-head needs one instrument, and the instrument needs to be in the harness, not in a shell history.",
+  "retirement_rule_edit": "the role's duty 5 is amended in the catalogue's own record (machines.json _comment and _provenance, this round): a retirement must name a SAME-FAMILY successor and cite either a measured row here or a primary-source head-to-head in one harness; it may never cite evidence on which the retired row wins; and where the decode/memory clause fails, the row must say so in its own retired_reason rather than leaving a reader to infer that the successor is also cheaper to run."
+ },
+ "measurement_plan": "m1u, one GPU job at a time. Host checked first: load 1.90 over 20 cores = 0.095 per core, no llama-server/ds4-server/ollama/mlx process, no tmux server and so no live ds4-rs lane to notify, launchctl holds none of the production labels. /Volumes/Data measured at 268 MB/s with dd in this window. Command: llama-cli -ngl 99 -c 4096 -n 129 --temp 0 --top-k 1 --seed 42 on a fixed prompt, 1 cold + 3 warm processes, median published, LOWER of two readings where they disagree, weights stay on /Volumes/Data."
+}

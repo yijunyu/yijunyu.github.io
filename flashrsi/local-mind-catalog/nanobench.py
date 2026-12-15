@@ -76,6 +76,45 @@ def host_state():
     return out
 
 
+def gguf_pack_intact(first_shard):
+    """The same gate for a GGUF pack, which has its own size identity.
+
+    Round 34 (2026-12-15): the first llama.cpp row taken through this wrapper
+    was REFUSED because the only integrity check here understood safetensors,
+    and a .gguf path is not a directory.  A gate that cannot read the format it
+    is asked about must not pass it either, so this reuses footprint.py's
+    arithmetic -- data start padded to general.alignment plus the padded sum of
+    every tensor's bytes equals the size on disk -- across the whole shard set,
+    followed from shard 1 by name the way llama.cpp follows it.
+    """
+    import importlib.util
+    sys.dont_write_bytecode = True      # do not litter the campaign dir with __pycache__
+    fp_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "footprint.py")
+    spec = importlib.util.spec_from_file_location("lm_footprint", fp_path)
+    fp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fp)
+
+    shards = [first_shard]
+    if "-00001-of-" in first_shard:
+        tail = first_shard.split("-00001-of-")[1]
+        n = int(tail.split(".")[0])
+        shards = [first_shard.replace("-00001-of-", "-%05d-of-" % i) for i in range(1, n + 1)]
+    recs, ok = [], True
+    for s in shards:
+        rec = {"file": os.path.basename(s)}
+        try:
+            kv, tensors, header_end = fp.read_gguf(s)
+            good, expected, actual = fp.check_shard(s, kv, tensors, header_end)
+            rec.update(size=actual, expected=expected, ok=good)
+            if not good:
+                rec["verdict"] = "OVERSIZED" if actual > expected else "TRUNCATED"
+        except Exception as exc:
+            rec.update(ok=False, error="%s: %s" % (type(exc).__name__, exc))
+        ok = ok and rec.get("ok", False)
+        recs.append(rec)
+    return ok, recs
+
+
 def checkpoint_intact(path):
     """Every safetensors shard must satisfy 8 + header_len + data_end == file size.
 
@@ -90,6 +129,8 @@ def checkpoint_intact(path):
     not-ok, because silently passing an empty directory is the same failure.
     """
     recs, ok = [], True
+    if path and path.endswith(".gguf"):
+        return gguf_pack_intact(path)
     if not path or not os.path.isdir(path):
         return False, [{"error": "not a directory: %r" % path}]
     shards = sorted(f for f in os.listdir(path) if f.endswith(".safetensors"))
@@ -129,6 +170,40 @@ PROFILES = {
         # tighten once the engine's exact wording is known for a version.
         "parse": r"(?i)\b(?P<what>prefill|prompt|decode|generate)\b\D{0,24}(?P<rate>\d+(?:\.\d+)?)\s*(?:tok|t)/s",
     },
+    # llama.cpp llama-cli.  Round 34 edit (2026-12-15): the catalogue had two
+    # DeepSeek-V4.1-Flash rows taken by hand on two different instruments
+    # (llama-server for the 1017 Coder, llama-cli for the 1214 export) and then
+    # compared them to decide a retirement.  A head-to-head needs ONE instrument,
+    # and the instrument belongs in the harness rather than in a shell history,
+    # so this profile exists and every llama.cpp row from here is taken through
+    # it: same load gate, same median-with-spread, same host state per rep.
+    #
+    # One process per repetition, so the cold page cache shows up as its own
+    # reading and is discarded rather than averaged in.  --temp 0 --top-k 1
+    # --seed 42 makes the generation deterministic, which is what lets two
+    # repetitions be compared at all.  The prompt is passed as -p, NOT -f: this
+    # build has no -no-cnv, so the only way to get one non-interactive turn is
+    # -st, and -st's own help says it "will not be interactive if first turn is
+    # predefined with --prompt".  With -f the engine loaded all 71.2 GB, read
+    # EOF on stdin and then sat there -- a measured 8-minute hang, killed, which
+    # is why this is a comment and not a flag someone has to rediscover.
+    # {ngl} is passed, never guessed: a row is
+    # `hyb` at the block count that was MEASURED to run, found by varying it.
+    "llamacli": {
+        "cmd": "{bin} -m {checkpoint} -ngl {ngl} -c {context} -n {decode_tokens} "
+               "--temp 0 --top-k 1 --seed 42 -st -lv 3 -p {prompt}",
+        # -lv 3 is the lowest verbosity at which b12977 prints its per-slot
+        # timings (18 log lines); at -lv 1 and 2 it prints only the pretty
+        # summary "[ Prompt: 164.7 t/s | Generation: 23.0 t/s ]", which carries
+        # the two rates but NOT the token counts the catalogue has to quote, and
+        # at -v it buries them under one line per token plus a 4 kB JSON chunk.
+        #   slot print_timing: ... prompt eval time = 2583.49 ms / 434 tokens
+        #       (  5.95 ms per token,  167.99 tokens per second)
+        #   slot print_timing: ...        eval time = 5568.51 ms / 129 tokens
+        #       ( 43.50 ms per token,   22.99 tokens per second)
+        "parse": r"(?P<what>prompt eval|eval) time\s*=[^()]*\([^,]*,\s*"
+                 r"(?P<rate>\d+(?:\.\d+)?)\s*tokens per second\)",
+    },
 }
 
 
@@ -148,10 +223,26 @@ def rates(text, pattern):
     """Every (what, rate) pair the engine printed, keyed to prefill/decode."""
     found = {"prefill": [], "decode": []}
     for m in re.finditer(pattern, text):
-        what = m.group("what").lower()
-        key = "prefill" if what in ("prefill", "prompt") else "decode"
+        what = m.group("what").lower().strip()
+        # "prompt eval" is llama-cli's name for prefill; bare "eval" is decode.
+        key = "prefill" if what.startswith("prompt") or what == "prefill" else "decode"
         found[key].append(float(m.group("rate")))
     return found
+
+
+def token_counts(text):
+    """The engine's own counts, bucketed by which timing line they came from.
+
+    b12977 labels BOTH lines "tokens" ("prompt eval time = ... / 434 tokens",
+    "eval time = ... / 129 tokens"), where older builds said "runs" on the
+    second, so the two cannot be told apart by their unit and are bucketed by
+    the line's own name instead.
+    """
+    out = {"prompt_tokens_reported": set(), "decode_tokens_reported": set()}
+    for what, n in re.findall(r"(prompt eval|eval) time\s*=[^/]*/\s*(\d+)\s*(?:tokens|runs)", text):
+        key = "prompt_tokens_reported" if what == "prompt eval" else "decode_tokens_reported"
+        out[key].add(int(n))
+    return {k: sorted(v) for k, v in out.items()}
 
 
 def summarise(values):
@@ -176,6 +267,12 @@ def main():
     ap.add_argument("--decode-tokens", type=int, default=129,
                     help="the catalogue quotes decode at 129 generated tokens")
     ap.add_argument("--context", type=int, default=8192)
+    ap.add_argument("--ngl", type=int, default=99,
+                    help="llama.cpp GPU block count; MEASURED, not predicted - vary it and "
+                         "publish the count that ran")
+    ap.add_argument("--prompt-file", help="file holding the prompt, for the llamacli profile; "
+                                          "its token count is read back off the engine's own "
+                                          "'prompt eval ... / N tokens' line")
     ap.add_argument("--repeats", type=int, default=3)
     ap.add_argument("--cmd", help="shell command template; overrides --profile")
     ap.add_argument("--parse", help="regex with named groups what/rate")
@@ -243,7 +340,11 @@ def main():
                       checkpoint=shlex.quote(a.checkpoint or ""),
                       prompt_tokens=a.prompt_tokens,
                       decode_tokens=a.decode_tokens,
-                      context=a.context)
+                      context=a.context,
+                      ngl=a.ngl,
+                      prompt_file=shlex.quote(a.prompt_file or ""),
+                      prompt=shlex.quote(open(a.prompt_file).read()
+                                         if a.prompt_file else ""))
 
     reps, dec, pre = [], [], []
     for i in range(a.repeats):
@@ -259,7 +360,13 @@ def main():
             break
 
     after = host_state()
-    failed = any(r["returncode"] != 0 for r in reps)
+    # Round 34: exit code 0 is NOT evidence that a rate was measured.  llama-cli
+    # met kIOGPUCommandBufferCallbackErrorOutOfMemory on all four repetitions,
+    # printed "[ Prompt: 0.0 t/s | Generation: 0.0 t/s ]" and still exited 0, and
+    # this wrapper called the result "measured" with both rates null.  A verdict
+    # of measured now requires at least one parsed decode rate.
+    failed = (any(r["returncode"] != 0 for r in reps) or not dec
+              or any("Compute error" in (r["stdout"] + r["stderr"]) for r in reps))
     rec = {
         "date": time.strftime("%Y-%m-%d %H:%M:%S %z"),
         "command": cmd,
@@ -268,6 +375,12 @@ def main():
         "prefill": summarise(pre),
         "decode_tokens": a.decode_tokens,
         "prompt_tokens": a.prompt_tokens,
+        "ngl": a.ngl,
+        # The token counts the ENGINE says it processed, not the ones we asked
+        # for.  The catalogue quotes decode at 129 generated tokens and states
+        # the prompt length beside it, so both have to come off the engine.
+        "engine_token_counts": token_counts("\n".join(
+            (r["stdout"] + "\n" + r["stderr"]) for r in reps)),
         "host_before": before,
         "host_after": after,
         "host_busy": busy,

@@ -29,7 +29,9 @@ EXTRA = json.load(open(f"{ROOT}/flashrsi/local-mind-catalog/extra-scores.json"))
 #   python3 -I footprint.py <shard-00001-of-N.gguf>
 # and read ACTIVE FOOTPRINT. The three older entries predate the script and are the resident sets their
 # own rows measured.
-RESIDENT = {"DeepSeek-V4.1-Flash Coder": 72.0, "Qwen3.8-Flash-Next MTP": 48.3, "Qwen3.8-Flash-Next|Strata": 60.0,
+# 2026-12-15, round 34: the Coder entry is now the SCRIPT's figure, 72.12, not the 72.0 resident set its
+# row reported in November. The two agree to 0.2%, which is the first independent check this dict has had.
+RESIDENT = {"DeepSeek-V4.1-Flash Coder": 72.12, "Qwen3.8-Flash-Next MTP": 48.3, "Qwen3.8-Flash-Next|Strata": 60.0,
             "DeepSeek-V4.1-Flash-1214 Uncensored GSQ-RCO": 120.87}
 def size_gb(s):
     m = re.search(r"([\d.]+)\s*(GiB|GB)", s or "")
