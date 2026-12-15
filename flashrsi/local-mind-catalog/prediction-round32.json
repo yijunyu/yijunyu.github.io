@@ -1,0 +1,63 @@
+{
+  "campaign": "local-mind-catalog",
+  "round": 32,
+  "written": "2026-12-15T17:40Z, BEFORE kpi.py and pareto.py were run in this round",
+  "policy": "claude-opus-5",
+  "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs)",
+
+  "what_this_round_does": "Publish a rate measured by another session on m1u (DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO IQ1_M, 231.47 GB, llama.cpp b12977, -ngl 32/40) and resolve the mode-convention question that measurement exposed in two existing rows. No GPU work of my own: the measurement is handed over, and the numbers I verify come from the model file's tensor table, which reads headers only.",
+
+  "upstream_prediction": {
+    "source": "the measuring session's own prediction, written before its run, kept verbatim at /private/tmp/claude-502/s/490255868804/scratchpad/ds41flash1214_prediction.md and summarised here so the round has it without the scratchpad",
+    "predicted_decode": "8-30 tok/s, centred about 18",
+    "observed_decode": "12.1-13.7 tok/s at the working configuration -> realised",
+    "falsifiers": {
+      "F1 engine refuses the architecture": "did not fire for llama.cpp; DID fire for ds4_metal",
+      "F2 decode below 3 tok/s": "fired at -ngl 28 (1.8 tok/s) but its stated mechanism - the PLE table not being read sparsely - is refuted by the 120.83 GB resident set, which excludes the table",
+      "F3 host swaps or stalls": "did not fire; swap byte-identical before and after every run"
+    }
+  },
+
+  "my_predictions": [
+    {
+      "claim": "C is unchanged at 53/55 = 0.964",
+      "why": "the 1214 checkpoint was released after the 2026-12-02 freeze, so it is not in the denominator; the frozen list's DeepSeek-V4.1-Flash-1017 entry is already covered and a newer revision of a covered candidate cannot raise C",
+      "confidence": 0.95
+    },
+    {
+      "claim": "pareto.py reports 0 pick changes",
+      "why": "the new row has no published coding score for this export, holds no pick, and belongs to a family the user retired on 2026-12-07; at 12.1 tok/s and 120.87 GB active it is dominated on decode and memory by the 1M pick (Inkling-2-Mini 4-bit, 59.8 tok/s, 51.8 GB)",
+      "confidence": 0.9
+    },
+    {
+      "claim": "the GB-on-internal-disk secondary KPI is unchanged",
+      "why": "the weights are on /Volumes/Data and stay there: the row holds no pick, so the internal-disk rule does not apply, and nothing was copied to /",
+      "confidence": 0.95
+    },
+    {
+      "claim": "the two rows the handed-over write-up calls a conflict are NOT in conflict, and iogpu.wired_limit_mb was never raised for either",
+      "why": "both rows' notes already record a resident figure far below 103.08 GB - 71.8 GB of RSS for the 182.7 GB Coder export and about 45 GiB for the 147 GB Qwen3.8 MTP file - because each carries a per-token lookup table that is mmapped. The catalogue's gpu mode has always meant resident-weights-resident, not download-fits-memory. What is missing is the written convention, not a correct number.",
+      "confidence": 0.85,
+      "falsifier": "a note or provenance line showing a measurement taken with the limit raised, or a resident figure above 103.08 GB for either row"
+    },
+    {
+      "claim": "the write-up's active-footprint figure will not reproduce from the file",
+      "why": "it states 120.55 GB and then lists components (120.09 + 0.46 + 0.455) that sum to 121.00; one of the two is wrong",
+      "confidence": 0.8,
+      "falsifier": "the tensor table reproducing 120.55 GB exactly"
+    }
+  ],
+
+  "harness_edit": {
+    "what": "flashrsi/local-mind-catalog/footprint.py - compute a GGUF model's ACTIVE FOOTPRINT (download minus per-token lookup tables) from its own tensor table, classify per-block / lookup / other, and check it against the host's GPU residency limit; refuse to report at all unless every shard's size on disk equals its header plus its padded tensor bytes.",
+    "which_part_of_the_harness": "the fit rule",
+    "why_this_one": "the fit rule compared a DOWNLOAD against a box's memory. For three rows already on this page that comparison is wrong by more than 2x, and the existing harness knew it only as a prose caveat in candidates-*.json ('the estimate does not model that'). A caveat does not compute a number; this does, and the number it computes is the one the mode column depends on.",
+    "secondary_effect": "the per-shard size identity is the GGUF analogue of the safetensors rule already in use, and it catches the OVERSIZED file that a checksum of a corrupt copy would happily confirm"
+  },
+
+  "stop_conditions_for_this_round": [
+    "no GPU job on m1u: the handed-over numbers are accepted rather than re-measured; a re-run costs ~3 min per configuration plus a discarded cold process and would be taken under a different memory tenancy",
+    "no edit to ds4-rs-metal, its ledger or its kernels: the engine-refusal finding is read-only and attributed",
+    "nothing moved off or onto the internal disk"
+  ]
+}

@@ -988,6 +988,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "The catalogue's fit rule and its mode labels both compared a DOWNLOAD SIZE against a box's memory, while the quantity that decides residency is the ACTIVE FOOTPRINT (download minus any per-token lookup table). The correction existed only as prose -- a caveat in candidates-*.json, a hand-typed RESIDENT dict in pareto.py, a sentence in two row notes -- so it computed nothing, was invisible to a reader, and every new measurement on a lookup-table architecture rediscovered it as an apparent contradiction in the published rows.",
+      "attempts": [
+        {
+          "action": "Published the handed-over m1u measurement of DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO IQ1_M (231.47 GB, llama.cpp b12977 1579b0254, llama-cli at -ngl 32 of 40 blocks): decode 12.1 tok/s and prefill 27.4 t/s, each the LOWER of two warm repetitions, cold first process discarded, modes [hyb]. Resolved the conflict the measurement raised against two existing gpu rows by showing they were never in conflict (71.8 GB of RSS and ~45 GiB resident against a 103.08 GB wired limit) and wrote the convention down in machines.json _comment, the m1u note and docs.html. Harness edit: new flashrsi/local-mind-catalog/footprint.py computes the active footprint from a GGUF's own tensor table, classifies per-block / lookup / other, checks it against iogpu.wired_limit_mb, and REFUSES to report unless every shard's size on disk equals its header plus padded tensor bytes; pareto.py's RESIDENT dict now cites it and carries the new row at 120.87 GB. Corrected three figures in the handed-over write-up rather than copying them.",
+          "rationale": "A rate without its method is not publishable, and the method here turns on which bytes have to be wired. The measuring session read its own 120.09 GB of blocks against a 103.08 GB limit, saw two published rows of 182.7 and 147 GB marked gpu, and could only conclude that the limit had been raised or that gpu did not mean what it says. Both existing rows were right and their own notes said why, but no rule computed the number and no page stated the convention, so the next measurement would have asked again. Making the quantity computable (and checkable against the file's own arithmetic) is worth more than the single row it was built for.",
+          "predicted": {
+            "direction": "flat",
+            "from": 0.964,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C unchanged at 53/55, confidence 0.95 -- the 1214 checkpoint postdates the 2026-12-02 freeze and the frozen DeepSeek-V4.1-Flash-1017 entry is already covered, so a newer revision of a covered candidate cannot raise C. SECONDARY: pareto.py reports 0 pick changes attributable to the new row, confidence 0.9. SECONDARY: GB of benchmark weights on the internal disk unchanged, confidence 0.95 (weights stay on /Volumes/Data; the row holds no pick so the internal-disk rule does not apply). CLAIM UNDER TEST: the two gpu rows are NOT in conflict and iogpu.wired_limit_mb was never raised for either, confidence 0.85, falsified by any note showing a raised limit or a resident figure above 103.08 GB. CLAIM UNDER TEST: the write-up active footprint of 120.55 GB will not reproduce from the file, confidence 0.8, because its own components sum to 121.00. Prediction file: flashrsi/local-mind-catalog/prediction-round32.json, written before kpi.py and pareto.py ran."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY HELD: kpi.py reads C = 53/55 = 0.964 on the frozen candidates-2026-12-02 list, unchanged; the 1214 revision is outside that denominator and is noted for the next freeze rather than added to it. SECONDARY HELD: pareto.py 2026-12-15 prints the IDENTICAL four lines against the pre-edit snapshot and against the edited file, so the new row changes no pick; those four lines are pre-existing drift from rounds that never ran --write since 2026-12-07 and are left for a pick round, not resolved here. SECONDARY HELD: weights on the internal disk unchanged by this round, though the reader now shows 38.2 GB where round 31 recorded 148.8 GB -- an earlier cleanup, not this round. CLAIM CONFIRMED: no limit was raised. The V4.1 Coder row records 71.8 GB of RSS behind a 182.7 GB download (its 110.6 GB table mmapped) and Qwen3.8-Flash-Next MTP about 45 GiB behind 147 GB (95.37 GiB of per-layer embedding read a row at a time); iogpu.wired_limit_mb reads 98,304 = 103.08 GB today, as it did when the 1214 file was refused at -ngl 99. CLAIM CONFIRMED: the write-ups 120.55 GB does not reproduce. The file tensor table gives 119.96 GB of block weights plus 0.91 GB of embedding/output/norms = 120.87 GB active, which agrees with the measured 120.83 GB maximum resident set to 0.03%; the 110.60 GB lookup table is 47.8% of the download, exactly as reported, and summing the table gives 748.5B parameters against the 476.7B of the 1017 Coder export, so the two exports are not one model at two quantisations. THIRD CORRECTION, unpredicted: the handed-over reason for the ds4_metal refusal -- that the engine reads the 1017 engram.* keys where 1214 uses ple.* -- is wrong. The engine reads ple.head_vocab_sizes, ple.head_offsets and ple.layer_multipliers as a documented second spelling and this file carries all three plus engram.token_map and engram.pad_token_id. The refusal stands on the architecture instead: 42 of the files 51 deepseek41.* keys are named nowhere in that engine, and hyper_connection, swiglu_clamp, kv_source_layers and hash_layer_count appear under no prefix at all. Also corrected: the per-token cost of the table was given as 288 B on the reading that ple.layers=[1,14] means two rows a token; the table has 48 heads whose head_vocab_sizes sum to exactly its 768,022,850 rows, so a token reads 2 to 48 rows of 144 B, 288 B to 6.9 kB -- negligible either way, and the residency claim rests on the resident set, not on this. No GPU job was run on m1u and nothing was moved on or off the internal disk. The harness check fired clean: 7/7 shards size-identity.",
+            "value": 0.964,
+            "verdict": "no-effect"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-02 (frozen, 55 upstream LLMs: the 50 from 2026-11-22 plus five releases from 2026-11-19..2026-12-01; rules and sources inside the file)",
+            "policy": "claude-opus-5",
+            "round": 32
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

@@ -22,7 +22,15 @@ TK_INV = {v: k for k, v in TK.items()}
 ROWMAP = json.load(open(f"{ROOT}/flashrsi/local-mind-catalog/rowmap.json"))
 import os
 EXTRA = json.load(open(f"{ROOT}/flashrsi/local-mind-catalog/extra-scores.json")) if os.path.exists(f"{ROOT}/flashrsi/local-mind-catalog/extra-scores.json") else {}
-RESIDENT = {"DeepSeek-V4.1-Flash Coder": 72.0, "Qwen3.8-Flash-Next MTP": 48.3, "Qwen3.8-Flash-Next|Strata": 60.0}
+# ACTIVE FOOTPRINT, not download size, for the rows whose export streams a per-token lookup table from
+# disk. These are decimal GB of weights that must be RESIDENT; the memory axis uses them instead of the
+# `size` column. Since 2026-12-15 the figure is computed from the file's own tensor table by
+# footprint.py (download minus lookup tables), not estimated: run
+#   python3 -I footprint.py <shard-00001-of-N.gguf>
+# and read ACTIVE FOOTPRINT. The three older entries predate the script and are the resident sets their
+# own rows measured.
+RESIDENT = {"DeepSeek-V4.1-Flash Coder": 72.0, "Qwen3.8-Flash-Next MTP": 48.3, "Qwen3.8-Flash-Next|Strata": 60.0,
+            "DeepSeek-V4.1-Flash-1214 Uncensored GSQ-RCO": 120.87}
 def size_gb(s):
     m = re.search(r"([\d.]+)\s*(GiB|GB)", s or "")
     return None if not m else float(m.group(1)) * (1.073741824 if m.group(2) == "GiB" else 1)
