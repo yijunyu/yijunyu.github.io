@@ -384,8 +384,22 @@ def main():
         "host_before": before,
         "host_after": after,
         "host_busy": busy,
+        # Round 34: the load gate tests CPU LOAD, and this campaign's biggest
+        # rows fail on MEMORY instead.  A 120.87 GB active footprint on a 128 GB
+        # box with a 24.9 GB VM tenant resident passed the load gate at 0.14 and
+        # then returned 1.0-1.6 tok/s against the 12.1 the same file gives when
+        # the box is free, while swap rose 1.32 GB.  Swap growth across the run
+        # is therefore recorded, and a run that grew swap is labelled a floor:
+        # it measures the memory the host had, not the engine.
+        "swap_growth_gb": round((after.get("swap_used_gb") or 0)
+                                - (before.get("swap_used_gb") or 0), 3),
         "label": ("BUSY-HOST FLOOR: load/core %.2f, this is a lower bound and not a rate"
-                  % before.get("load_per_core", -1)) if busy else "quiet host",
+                  % before.get("load_per_core", -1)) if busy else
+                 ("MEMORY-PRESSURE FLOOR: swap grew %.2f GB during the run, so this is a lower "
+                  "bound and not a rate" % ((after.get("swap_used_gb") or 0)
+                                            - (before.get("swap_used_gb") or 0)))
+                 if (after.get("swap_used_gb") or 0) - (before.get("swap_used_gb") or 0) > 0.05
+                 else "quiet host",
         "verdict": "engine-failed" if failed else "measured",
         "reps": reps,
     }

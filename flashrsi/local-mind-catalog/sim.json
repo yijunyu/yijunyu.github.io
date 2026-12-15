@@ -1079,6 +1079,32 @@
           },
           "source": "prospective",
           "scope": "domain"
+        },
+        {
+          "action": "Second attempt of the same round: the same-prompt confirmation of the 1214 rate, left running when the first entry was recorded, finished. Three repetitions at -ngl 32 with the 434-token prompt and 129 generated tokens read 1.6, 1.6 and 1.0 tok/s decode and 1.8, 4.2 and 2.0 t/s prefill, each process taking 9 to 22 minutes, with swap rising 1.32 GB. Recorded as a MEMORY-PRESSURE FLOOR in the row and in _provenance; the handed-over 12.1 tok/s is left as published. Fifth harness edit: nanobench.py now records swap growth across a run and labels any run that grew swap a floor, the way it already labels a busy host.",
+          "rationale": "The lower-run-wins rule governs two COMPARABLE runs. A run whose host swapped is not comparable with one whose host did not, and publishing 1.0 tok/s would state as this row speed a number that measures a 24.9 GB VM tenant. The attempt is still worth its cost: it establishes that this row rate is conditional on the box being otherwise empty - 12.1 against 1.0 on the same file, flags and machine on one day - which is a property of a 120.87 GB active footprint on a 128 GB box and is true of no other row here. It also found the hole: the gate that guards every figure in this campaign tests CPU load and cannot see memory, which is the constraint that actually binds the catalogue largest rows.",
+          "predicted": {
+            "direction": "flat",
+            "from": 0.897,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "The confirmation was expected to reproduce 12.1 tok/s within the spread and to tighten the head-to-head by pinning the token counts; C unchanged either way, since a derivative export cannot cover the slot whatever it measures."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "REFUTED as a confirmation: 1.0-1.6 tok/s, an order of magnitude below 12.1, with swap rising 1.32 GB and reps taking 9-22 minutes. NOT published, and NOT taken as the lower of two runs, because the host swapped and the two runs are not comparable. The retirement argument is unaffected and if anything stronger: 1214 is between 1.0 and 12.1 tok/s depending on what else is resident, against the 1017 Coder 23.0 repeating to within 1.1 percent over eight warm repetitions the same afternoon. C unchanged at 52/58 = 0.897, no pick changes. The real find is the gate hole: load/core read 0.14 and passed while the box was 25 GB short of holding the model.",
+            "value": 0.897,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-15 (frozen, 58 upstream LLMs: the 55 of 2026-12-02 with the DeepSeek-V4.1-Flash family slot moved from the 1017 to the 1214 checkpoint, plus Nanbeige4.3-3B, flint-v1.1 and ZAYA1.5-8B-Diffusion; rules, sources and every exclusion with its reason inside the file)",
+            "policy": "claude-opus-5",
+            "round": 34
+          },
+          "source": "prospective",
+          "scope": "domain"
         }
       ]
     }
