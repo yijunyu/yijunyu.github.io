@@ -1,0 +1,41 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 36,
+ "written": "2026-12-16T21:2x UTC, BEFORE any llama-bench process was started in this round and BEFORE kpi.py/pareto.py were run in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-15 (frozen, 58 upstream LLMs)",
+ "question": "The 2026-12-15 freeze added three uncovered candidates that all fit Local Mind boxes and publish official GGUF packs (Nanbeige4.3-3B, flint-v1.1, ZAYA1.5-8B-Diffusion). Cover them with measured rows through llama.cpp's llama-bench on a fitting host.",
+ "established_before_this_round_begins": [
+  "candidates-2026-12-15.json lists all three as coverage_after_round34 = not covered; none has a row in machines.json.",
+  "Published GGUF packs: Nanbeige/Nanbeige4.3-3B-GGUF Nanbeige4.3-3B-Q4_K_M.gguf 2.79 GB; ggml-org/Flint-v1.1-GGUF Flint-v1.1-Q4_K_M.gguf 23.39 GB; Zyphra/ZAYA1.5-8B-Diffusion-GGUF Zaya1.5-8B-Diffusion-Q4_K_M.gguf 5.61 GB. All three are gated apache-2.0 or equivalent primary repos.",
+  "The llama.cpp build at /Volumes/Data/llama.cpp-latest is commit 7a7142b20f012d06e9a351e3ab0bc9b6553b9475 (2026-12-04), whose src/llama-model.cpp registers LLM_ARCH_NANBEIGE, LLM_ARCH_FLINT and LLM_ARCH_ZAYA1; it has llama-bench and llama-cli built for Metal on arm64.",
+  "Host check before the round: mini (M4, 16 GB) is up but has 803,377 wired pages = 12.6 GB wired and 4.5 GB swap used with its inkling-2-mini server resident, so it is not a clean measurement host for even a 2.8 GB model; mac (m2max) refuses ssh (localhost:2223); gb10 is unreachable by standing fact (2026-12-08). The M1 Ultra studio is therefore the fitting host."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "C rises from 53/58 = 0.914 to 56/58 = 0.966 (+0.052): all three candidates get a measured row under the frozen rule (a measured row of the same upstream model on a machine it fits)",
+   "why": "the three GGUF packs are official/primary and the installed llama.cpp main registers all three architectures; the models are 2.79, 23.39 and 5.61 GB and fit the M1 Ultra fully resident.",
+   "confidence": 0.7,
+   "falsifier": "any of the three fails to load or fails the tool-call/correctness probe, which gives +0.035 (two) or +0.017 (one) instead."
+  },
+  {
+   "id": "P2",
+   "claim": "All three rows are GPU-resident on m1u (-ngl 99): largest file 23.39 GB is well under the 103.08 GB iogpu wired limit",
+   "why": "even at f16 KV with 32K context each active footprint is at most ~27 GB against 103.08 GB.",
+   "confidence": 0.95
+  },
+  {
+   "id": "P3",
+   "claim": "Measured through llama-bench pp512/tg129 (new harness profile, 3 processes per model, quiet host): Nanbeige4.3-3B decode 20-70 tok/s / prefill 200-900 t/s; ZAYA1.5-8B-Diffusion decode 12-45 / prefill 100-500; flint-v1.1 decode 25-90 / prefill 200-1000",
+   "why": "4-40B class at Q4_K_M on M1 Ultra Metal; flint is an A3B-class MoE so active work per token is small.",
+   "confidence": 0.5,
+   "falsifier": "a rate outside the stated band."
+  }
+ ],
+ "harness_edit": {
+  "what": "nanobench.py gains a `llamabench` profile parsing llama-bench's markdown pp<n>/tg<n> rows; rates() classifies pp as prefill and tg as decode; token_counts() also reads the pp/tg labels.",
+  "why": "the role file names llama-bench pp/tg as a catalogue instrument, but the harness only had the served/llama-cli shape. One process per repetition, -r 1 inside llama-bench, gives the harness's own three cold/warm processes; pp512 and tg129 are the page's 512-token prompt and 129-token generation convention."
+ },
+ "measurement_plan": "Download the three Q4_K_M GGUFs into /Volumes/Data/models/<family>/<model>/ (weights stay on /Volumes/Data, --external-ok; the models are resident so the timed loop does not touch the disk). Pause inkling-2-mini 1M production on the studio for the crsi device-lease window, acquire ultrahub slot 1, run nanobench.py --profile llamabench --bin /Volumes/Data/llama.cpp-latest/build/bin/llama-bench --ngl 99 --prompt-tokens 512 --decode-tokens 129 --repeats 3 --external-ok for each model, then release the lease and reload production."
+}

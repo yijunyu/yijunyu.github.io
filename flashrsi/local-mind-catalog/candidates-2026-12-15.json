@@ -6412,9 +6412,11 @@
    "rule": "latest",
    "params_src": "HF API safetensors.total, read 2026-12-15",
    "coverage_baseline": "not covered",
-   "rows": [],
+   "rows": [
+    "m1u: Nanbeige4.3-3B (official GGUF Q4_K_M 2.79 GB, llama.cpp 7a7142b llama-bench Metal -ngl 99, 77.58 tok/s decode / 1000.01 t/s prefill pp512/tg129)"
+   ],
    "engine_coverage": {
-    "llama.cpp": "not tried",
+    "llama.cpp": "measured on m1u, llama.cpp 7a7142b llama-bench Metal -ngl 99, Nanbeige4.3-3B-Q4_K_M.gguf: 77.58 tok/s decode, 1000.01 t/s prefill (pp512/tg129, 3 reps, quiet host)",
     "Strata": "not tried",
     "mlx-serve": "not tried",
     "mlx-dspark": "not tried",
@@ -6475,15 +6477,18 @@
      "a2"
     ]
    },
-   "coverage_after_round34": "not covered"
+   "coverage_after_round34": "not covered",
+   "coverage_after_round36": "covered"
   },
   {
    "rule": "latest",
    "params_src": "HF API safetensors.total, read 2026-12-15",
    "coverage_baseline": "not covered",
-   "rows": [],
+   "rows": [
+    "m1u: Flint-v1.1 (official ggml-org GGUF Q4_K_M 23.39 GB, llama.cpp 7a7142b llama-bench Metal -ngl 99, 75.61 tok/s decode / 1681.82 t/s prefill pp512/tg129)"
+   ],
    "engine_coverage": {
-    "llama.cpp": "not tried",
+    "llama.cpp": "measured on m1u, llama.cpp 7a7142b llama-bench Metal -ngl 99, Flint-v1.1-Q4_K_M.gguf: 75.61 tok/s decode, 1681.82 t/s prefill (pp512/tg129, 3 reps, quiet host)",
     "Strata": "not tried",
     "mlx-serve": "not tried",
     "mlx-dspark": "not tried",
@@ -6544,15 +6549,18 @@
     ],
     "m4mini": "a 4-bit pack is about 22 GB against an 11.4 GB working set; only a <=2 bpw export could fit"
    },
-   "coverage_after_round34": "not covered"
+   "coverage_after_round34": "not covered",
+   "coverage_after_round36": "covered"
   },
   {
    "rule": "latest",
    "params_src": "HF API safetensors.total, read 2026-12-15",
    "coverage_baseline": "not covered",
-   "rows": [],
+   "rows": [
+    "m1u: ZAYA1.5-8B-Diffusion (official GGUF Q4_K_M 5.61 GB, llama.cpp 7a7142b llama-bench Metal -ngl 99, 70.87 tok/s decode / 3757.2 t/s prefill pp512/tg129; diffusion decoder, plain path)"
+   ],
    "engine_coverage": {
-    "llama.cpp": "not tried",
+    "llama.cpp": "measured on m1u, llama.cpp 7a7142b llama-bench Metal -ngl 99, Zaya1.5-8B-Diffusion-Q4_K_M.gguf: 70.87 tok/s decode, 3757.2 t/s prefill (pp512/tg129, 3 reps, quiet host); diffusion decoder, plain llama.cpp path",
     "Strata": "not tried",
     "mlx-serve": "not tried",
     "mlx-dspark": "not tried",
@@ -6613,7 +6621,8 @@
      "a2"
     ]
    },
-   "coverage_after_round34": "not covered"
+   "coverage_after_round34": "not covered",
+   "coverage_after_round36": "covered"
   }
  ],
  "engines_note": "General engines the catalogue tries first where a model fits: Strata, llama.cpp, ggml-rs, and mlx-serve on Apple hosts / MLX weights (added 2026-11-22 by user instruction). For candidates other than Inkling-2-Mini this field is derived from the existing machines.json rows; \"not tried\" means no row on that engine. 2026-11-23: mlx-dspark (DSpark/DFlash speculative decoding on MLX) added as a general engine for Apple hosts beside mlx-serve. 2026-12-15 (round 34): engine coverage is now also recorded for a candidate that FITS NOWHERE, because 'no engine was tried' and 'no engine could be tried' are different claims -- see the DeepSeek-V4.1-Flash-1214 entry, where mlx-serve and mlx-dspark are marked not-tried against a 512 GB pack on a 128 GB host.",

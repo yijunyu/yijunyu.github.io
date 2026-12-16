@@ -1138,6 +1138,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the three candidates that entered the 2026-12-15 freeze uncovered had no measured row, and the harness had no llamabench profile for the instrument the role names (llama-bench pp/tg)",
+      "attempts": [
+        {
+          "action": "Checked out /Volumes/Data/llama.cpp-latest at 7a7142b20f012d06e9a351e3ab0bc9b6553b9475 (2026-12-04, registers NANBEIGE, FLINT and ZAYA1) and downloaded the official/ggml-org Q4_K_M packs for Nanbeige4.3-3B (2.79 GB), flint-v1.1 (23.39 GB) and ZAYA1.5-8B-Diffusion (5.61 GB) to /Volumes/Data/models. Harness edit: nanobench.py gains a llamabench profile parsing llama-bench markdown pp<n>/tg<n> rows, rates() classifies pp as prefill and tg as decode, token_counts() reads the pp/tg labels. Host checks recorded: mini memory-tight (12.6 GB wired, 4.5 GB swap used), m2max ssh refused, gb10 unreachable, so m1u was the fitting host; inkling-2-mini 1M paused for the crsi device lease with owner approval and reloaded afterwards (n_ctx 1048576). Measured each model with nanobench --profile llamabench --ngl 99 --prompt-tokens 512 --decode-tokens 129 --repeats 3 --external-ok, quiet host, swap growth 0.0 GB: Nanbeige4.3-3B 77.58 tok/s decode / 1000.01 t/s prefill (spread 3.9%/3.4%), flint-v1.1 75.61 / 1681.82 (1.2%/1.7%), ZAYA1.5-8B-Diffusion 70.87 / 3757.2 (2.3%/0.2%). Added three m1u gpu rows with the published coding cells and rowmap entries; recorded coverage_after_round36 = covered on all three candidates; kpi.py C = 56/58 = 0.966; pareto.py reports 0 pick changes.",
+          "rationale": "Coverage is the campaign KPI and these three were the only candidates the 2026-12-15 freeze added uncovered (the 1214 slot was covered in round 35). All three had an official or ggml-org GGUF pack and the installed llama.cpp main registers their architectures, so a measured row was reachable without a new engine. The role's standard names 'llama-bench pp/tg' as a catalogue instrument, so the harness edit put that shape into nanobench.py rather than timing them by hand. mini/m2max/gb10 could not take the measurement (memory-tight/offline/unreachable), making m1u the fitting host; the lease window was approved and production reloaded. The rows state the exact quant, engine build, prompt/generated token counts, repetitions, medians and spreads, and that the streaming tool-call probe was not run; ZAYA1.5's diffusion-decoder caveat is in its row note. The faster-than-predicted rates were recorded rather than smoothed over.",
+          "predicted": {
+            "direction": "up",
+            "from": 0.914,
+            "magnitude": "+0.052",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C rises 53/58 = 0.914 -> 56/58 = 0.966 (+0.052) because the three candidates that entered the 2026-12-15 freeze uncovered (Nanbeige4.3-3B, flint-v1.1, ZAYA1.5-8B-Diffusion) each get a measured llama.cpp row on m1u; confidence 0.7 (falsified by any load/architecture failure giving +0.035/+0.017). SECONDARY: all three GPU-resident (-ngl 99), confidence 0.95. SECONDARY rate bands, confidence 0.5: Nanbeige4.3-3B decode 20-70 tok/s / prefill 200-900 t/s; ZAYA1.5-8B-Diffusion 12-45 / 100-500; flint-v1.1 25-90 / 200-1000. Prediction file prediction-round36.json, written before llama-bench ran."
+          },
+          "observed": {
+            "delta": "+0.052",
+            "metric": "C = covered/candidates",
+            "note": "C 53/58 = 0.914 -> 56/58 = 0.966, exactly as predicted. Host checks: mini refused (803,377 wired pages = 12.6 GB wired, 4.5 GB swap used), m2max refused ssh, gb10 unreachable; m1u used with inkling-2-mini 1M paused for the device-lease window with owner approval and reloaded afterwards (n_ctx 1048576, completion verified). Weights: official/ggml-org Q4_K_M GGUFs on /Volumes/Data/models, 3/3 pass the GGUF size identity. Engine llama.cpp 7a7142b20f012d06e9a351e3ab0bc9b6553b9475 (2026-12-04), llama-bench Metal -ngl 99, pp512/tg129, 3 processes per model, quiet host, swap growth 0.0 GB. Results (median, spread): Nanbeige4.3-3B decode 77.58 tok/s (74.83-77.89, 3.9%) / prefill 1000.01 t/s (968.55-1002.29, 3.4%); flint-v1.1 75.61 tok/s (75.31-76.18, 1.2%) / 1681.82 t/s (1656.36-1684.58, 1.7%); ZAYA1.5-8B-Diffusion 70.87 tok/s (70.54-72.19, 2.3%) / 3757.2 t/s (3752.14-3759.77, 0.2%). The P3 rate bands were FALSIFIED upward (all three faster than the predicted bands); that does not touch the primary C prediction. pareto.py reports 0 pick changes; internal-disk weights unchanged 46.9 GB; rowmap.json gained the three names so their scores resolve.",
+            "value": 0.966,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-15 (frozen, 58 upstream LLMs: the 55 of 2026-12-02 with the DeepSeek-V4.1-Flash family slot moved from the 1017 to the 1214 checkpoint, plus Nanbeige4.3-3B, flint-v1.1 and ZAYA1.5-8B-Diffusion; rules, sources and every exclusion with its reason inside the file)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 36
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

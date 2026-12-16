@@ -170,6 +170,18 @@ PROFILES = {
         # tighten once the engine's exact wording is known for a version.
         "parse": r"(?i)\b(?P<what>prefill|prompt|decode|generate)\b\D{0,24}(?P<rate>\d+(?:\.\d+)?)\s*(?:tok|t)/s",
     },
+    # llama.cpp llama-bench.  Round 36 edit (2026-12-16): the role names
+    # "llama-bench pp/tg, or in-engine served" as the catalogue instrument, but
+    # the harness only had the served/llama-cli shape.  llama-bench prints one
+    # markdown row per test (pp<n> prompt, tg<n> generated); one process per
+    # repetition keeps the three cold/warm processes visible, and -r 1 inside
+    # the process so the repetitions are the harness's own three, not five
+    # hidden ones.  pp512/tg129 here are the page's 512-token prompt and
+    # 129-token decode.
+    "llamabench": {
+        "cmd": "{bin} -m {checkpoint} -ngl {ngl} -p {prompt_tokens} -n {decode_tokens} -r 1",
+        "parse": r"\|\s*(?P<what>(?:pp|tg)\d+)\s*\|\s*(?P<rate>\d+(?:\.\d+)?)",
+    },
     # llama.cpp llama-cli.  Round 34 edit (2026-12-15): the catalogue had two
     # DeepSeek-V4.1-Flash rows taken by hand on two different instruments
     # (llama-server for the 1017 Coder, llama-cli for the 1214 export) and then
@@ -225,7 +237,9 @@ def rates(text, pattern):
     for m in re.finditer(pattern, text):
         what = m.group("what").lower().strip()
         # "prompt eval" is llama-cli's name for prefill; bare "eval" is decode.
-        key = "prefill" if what.startswith("prompt") or what == "prefill" else "decode"
+        # llama-bench names them pp<n> and tg<n>.
+        key = ("prefill" if what.startswith("prompt") or what.startswith("pp")
+               or what == "prefill" else "decode")
         found[key].append(float(m.group("rate")))
     return found
 
@@ -241,6 +255,9 @@ def token_counts(text):
     out = {"prompt_tokens_reported": set(), "decode_tokens_reported": set()}
     for what, n in re.findall(r"(prompt eval|eval) time\s*=[^/]*/\s*(\d+)\s*(?:tokens|runs)", text):
         key = "prompt_tokens_reported" if what == "prompt eval" else "decode_tokens_reported"
+        out[key].add(int(n))
+    for tag, n in re.findall(r"\|\s*(pp|tg)(\d+)\s*\|", text):
+        key = "prompt_tokens_reported" if tag == "pp" else "decode_tokens_reported"
         out[key].add(int(n))
     return {k: sorted(v) for k, v in out.items()}
 
