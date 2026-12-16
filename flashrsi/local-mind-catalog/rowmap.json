@@ -47,5 +47,6 @@
  "Inkling-2-Mini NVFP4 (ggml-org GGUF)": "thinkingmachines/Inkling-2-Mini",
  "Nanbeige4.3-3B": "Nanbeige/Nanbeige4.3-3B",
  "Flint-v1.1": "RecursiveSI/flint-v1.1",
- "ZAYA1.5-8B-Diffusion": "Zyphra/ZAYA1.5-8B-Diffusion"
+ "ZAYA1.5-8B-Diffusion": "Zyphra/ZAYA1.5-8B-Diffusion",
+ "Hy4-flash": "tencent/Hy4-flash"
 }

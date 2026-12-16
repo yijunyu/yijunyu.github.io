@@ -1169,6 +1169,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "a candidate whose GGUF architecture is registered by the installed llama.cpp build stays uncovered because the engine coverage had only tried older builds, and the fit block still uses estimated export sizes instead of the measured split-GGUF size",
+      "attempts": [
+        {
+          "action": "Checked both remaining uncovered candidates against llama.cpp-latest 7a7142b20f012d06e9a351e3ab0bc9b6553b9475: sensenova/SenseNova-Loop-9B-GGUF Q4_K_M (5.82 GB) declares general.architecture sensenova_loop, while llama.cpp registers only LLM_ARCH_SENSENOVA_U1 -> stays engine-blocked; tencent/Hy4-flash's bartowski IQ1_S GGUF (2 shards, 39.78+31.12 = 70.90 GB) declares general.architecture hy_v4_flash, which llama.cpp registers (LLM_ARCH_HY_V4_FLASH). Downloaded both shards to /Volumes/Data/models/Hy4-flash-IQ1_S (both pass the GGUF size identity), paused inkling-2-mini 1M for the crsi device-lease window with owner approval, measured via nanobench.py --profile llamabench --ngl 99 --prompt-tokens 512 --decode-tokens 129 --repeats 3 --external-ok: decode 3.15/3.18/3.21 median 3.18 tok/s (spread 1.9%), prefill 30.97/34.75/34.79 median 34.75 t/s (spread 11.0%), quiet host, swap growth 0.0 GB. Added m1u row Hy4-flash (gpu, 66.03 GiB/70.90 GB, 218.94 B params, 1.5625 bpw, 1M ctx from hy_v4_flash.context_length 1048576, TB 4.0 19.2 cell) and rowmap entry; recorded coverage_after_round37 = covered on Hy4-flash, not covered on SenseNova-Loop-9B; corrected the Hy4-flash fit block (IQ1_S measured 70.90 GB replaces estimate 52.3 GB, m2max removed, smallest_published updated) and added fit_rule round37_edit. C = 57/58 = 0.983; pareto.py: 0 pick changes. Studio rebooted 21:53Z mid-round; after measuring, released lease and restarted inkling-2-mini 1M + mind-router manually (n_ctx 1048576, completion ok, :8015 serving).",
+          "rationale": "Hy4-flash was only 'engine-blocked' because earlier rounds tried Strata and older llama.cpp builds; llama.cpp-latest 7a7142b now registers hy_v4_flash, and the official-weights bartowski IQ1_S pack fits m1u fully resident (66.03 GiB < 103.08 GB wired limit). Measuring it is the single remaining coverage gain possible without a new engine, since SenseNova-Loop-9B's sensenova_loop architecture is still not in llama.cpp. The fit-rule edit follows the campaign's own rule that a measured file size beats a params x bpw estimate: the IQ1_S estimate of 52.3 GB wrongly listed m2max, while the measured 70.90 GB does not fit 64 GB. The measured rates are far below the predicted bands and are recorded as such: IQ1_S at 1.56 bpw on a 220B MoE decodes at 3.18 tok/s, not a recommendation. No pick changes.",
+          "predicted": {
+            "direction": "up",
+            "from": 0.966,
+            "magnitude": "+0.017",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C rises 56/58 = 0.966 -> 57/58 = 0.983 (+0.017) because tencent/Hy4-flash gets a measured llama.cpp row on m1u (bartowski IQ1_S 70.90 GB, architecture hy_v4_flash registered by llama.cpp-latest 7a7142b), while sensenova/SenseNova-Loop-9B stays uncovered (official GGUF declares sensenova_loop; llama.cpp has sensenova_u1 only); confidence 0.7. SECONDARY: Hy4-flash runs GPU-resident at -ngl 99 or is published hyb, confidence 0.6. SECONDARY rate band confidence 0.4: decode 5-40 tok/s, prefill 50-500 t/s. Predictions written in prediction-round37.json before llama-bench ran."
+          },
+          "observed": {
+            "delta": "+0.017",
+            "metric": "C = covered/candidates",
+            "note": "C 56/58 = 0.966 -> 57/58 = 0.983, as predicted. Both remaining candidates checked: SenseNova-Loop-9B official GGUF Q4_K_M 5.82 GB declares general.architecture sensenova_loop; llama.cpp-latest 7a7142b source registers only LLM_ARCH_SENSENOVA_U1, so it stays uncovered with the engine note. Hy4-flash GGUF (bartowski/Hy4-flash-GGUF Hy4-flash-IQ1_S, 2 shards 39.78+31.12 = 70.90 GB, header general.architecture hy_v4_flash, context_length 1048576) loads on llama.cpp-latest 7a7142b20f012d06e9a351e3ab0bc9b6553b9475 llama-bench Metal -ngl 99, pp512/tg129, 3 processes, quiet host (load/core 0.248 before, 0.336 after), swap growth 0.0 GB: decode 3.15/3.18/3.21 median 3.18 tok/s (spread 1.9%), prefill 30.97/34.75/34.79 median 34.75 t/s (spread 11.0%); llama-bench reports 66.03 GiB, 218.94 B params, IQ1_S 1.5625 bpw. Whole file fits under the 103.08 GB wired limit so row is gpu. The P3 rate band was FALSIFIED DOWNWARD (decode 3.18 < 5, prefill 34.75 < 50); recorded, does not touch the primary C prediction. Fit rule corrected in this round: the candidate's IQ1_S 52.3 GB estimate replaced by measured 70.90 GB, m2max removed from its fits, smallest published GGUF updated to bartowski IQ1_S 70.90 GB. New m1u row Hy4-flash carries the card's TB 4.0 19.2 cell; rowmap.json gained Hy4-flash. pareto.py reports 0 pick changes; internal-disk weights 46.9 GB unchanged. The studio rebooted at 21:53Z mid-round (Data volume remounted, /tmp cleared, GUI LaunchAgent domain absent); after the measurement inkling-2-mini 1M production and mind-router were restarted manually and verified (n_ctx 1048576, completion ok, :8015 serving).",
+            "value": 0.983,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-15 (frozen, 58 upstream LLMs: the 55 of 2026-12-02 with the DeepSeek-V4.1-Flash family slot moved from the 1017 to the 1214 checkpoint, plus Nanbeige4.3-3B, flint-v1.1 and ZAYA1.5-8B-Diffusion; rules, sources and every exclusion with its reason inside the file)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 37
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

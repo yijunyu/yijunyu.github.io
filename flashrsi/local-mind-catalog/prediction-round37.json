@@ -1,0 +1,42 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 37,
+ "written": "2026-12-16T21:47Z, BEFORE the llama-bench measurement ran and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-15 (frozen, 58 upstream LLMs)",
+ "question": "The two remaining uncovered candidates are tencent/Hy4-flash and sensenova/SenseNova-Loop-9B. SenseNova-Loop-9B's official GGUF declares architecture sensenova_loop, which llama.cpp-latest 7a7142b does not register (it has sensenova_u1 only), so it is still engine-blocked. Hy4-flash's GGUF declares hy_v4_flash, which llama.cpp-latest 7a7142b DOES register (LLM_ARCH_HY_V4_FLASH); bartowski publishes an IQ1_S 2-shard GGUF of the official weights at 70.90 GB. Measure it on m1u and cover the candidate.",
+ "established_before_this_round_begins": [
+  "llama.cpp-latest at /Volumes/Data/llama.cpp-latest is commit 7a7142b20f012d06e9a351e3ab0bc9b6553b9475 (2026-12-04), registers LLM_ARCH_HY_V4_FLASH ('hy_v4_flash') in src/llama-arch.cpp and llama-model.cpp, and has llama-bench built for Metal arm64.",
+  "Read from the bartowski/Hy4-flash-GGUF IQ1_S shard 1 header by range request: general.architecture = hy_v4_flash, general.name = Hy4 Flash, hy_v4_flash.context_length = 1048576, 43 blocks, 512 experts top-16 + 1 shared, hyper_connection 4, indexer 16 heads top-2048, sliding window 512.",
+  "bartowski/Hy4-flash-GGUF IQ1_S: Hy4-flash-IQ1_S-00001-of-00002.gguf 39.78 GB + -00002-of-00002.gguf 31.12 GB = 70.90 GB. The candidate's fit block still carries a params x bpw estimate of 52.3 GB and wrongly lists m2max as fitting IQ1_S; the measured 70.90 GB still fits m1u/gb10/amd395 at 32K but not m2max (70.90 + 0.58 KV, x1.1 > 64 GB). This round's harness edit corrects that.",
+  "sensenova/SenseNova-Loop-9B-GGUF official Q4_K_M 5.82 GB declares general.architecture = sensenova_loop; llama.cpp-latest source has only LLM_ARCH_SENSENOVA_U1, so it remains not covered, with the engine note kept.",
+  "Host order: mini is memory-tight (12.6 GB wired, 4.5 GB swap used), m2max ssh refused, gb10 unreachable; m1u is the fitting host."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "C rises from 56/58 = 0.966 to 57/58 = 0.983 (+0.017): tencent/Hy4-flash gets a measured llama.cpp row on m1u, while SenseNova-Loop-9B remains uncovered",
+   "why": "Hy4-flash's GGUF declares hy_v4_flash which llama.cpp 7a7142b registers; SenseNova-Loop-9B declares sensenova_loop which it does not. A measured row of the same upstream model on a machine it fits covers a candidate under the frozen rule.",
+   "confidence": 0.7,
+   "falsifier": "llama-bench fails to load hy_v4_flash, or its architecture check rejects a tensor layout, leaving C at 0.966."
+  },
+  {
+   "id": "P2",
+   "claim": "Hy4-flash IQ1_S (70.90 GB) runs fully GPU-resident on m1u at -ngl 99 (row modes [gpu]), or if it does not fit, it is published as hyb with the measured block count",
+   "why": "70.90 GB of weights plus f16 KV at the measured pp512/tg129 context is under the 103.08 GB wired limit if the whole file is resident; if the loader needs extra working buffers above the limit, the knee is found by varying -ngl rather than predicted.",
+   "confidence": 0.6
+  },
+  {
+   "id": "P3",
+   "claim": "llama-bench pp512/tg129 on m1u gives decode between 5 and 40 tok/s and prefill between 50 and 500 t/s for the 220B MoE at IQ1_S",
+   "why": "220.3B total but only 16 of 512 experts active; IQ1_S keeps the read set small; 70.9 GB file on an M1 Ultra.",
+   "confidence": 0.4,
+   "falsifier": "a rate outside the band."
+  }
+ ],
+ "harness_edit": {
+  "what": "fit rule edit in candidates-2026-12-15.json (fit_rule round37_edit) plus the candidate's fit block: when a published split GGUF's actual shard sizes are read from the Hub, the measured file size replaces the params x bpw estimate for fit placement. Hy4-flash: IQ1_S measured 70.90 GB (bartowski, 2 shards), not the estimated 52.3 GB; the m2max fit entry for IQ1_S is removed and the smallest published GGUF entry is updated from AngelSlim IQ2_AH 135.0 GB to bartowski IQ1_S 70.90 GB.",
+  "why": "the fit rule's own round-2/round-8 notes say a measured file size always wins; Hy4-flash's fit block still carried an estimate that put a 70.90 GB pack on a 64 GB laptop. The measured size also changes which boxes can take the measured pack, and the row's note must quote the real file."
+ },
+ "measurement_plan": "Download both bartowski IQ1_S shards to /Volumes/Data/models/Hy4-flash-IQ1_S (weights stay on /Volumes/Data, --external-ok; resident model). Pause inkling-2-mini 1M production on the studio for the crsi device-lease window with the owner's session approval, acquire ultrahub slot 1, run nanobench.py --profile llamabench --bin /Volumes/Data/llama.cpp-latest/build/bin/llama-bench --checkpoint /Volumes/Data/models/Hy4-flash-IQ1_S/Hy4-flash-IQ1_S-00001-of-00002.gguf --ngl 99 --prompt-tokens 512 --decode-tokens 129 --repeats 3 --external-ok, then release the lease and reload production."
+}

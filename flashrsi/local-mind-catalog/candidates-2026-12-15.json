@@ -135,7 +135,8 @@
   "round5_edit": "Round 5: the rule is retroactive. A candidate whose no-fit verdict predates round 4 gets its explicit row in the next coverage pass; no candidate may stay uncovered only because the rule that proves it no-fit arrived later. Inkling-2-Small, Hy4, GLM-5.3 and Nemotron-3-Ultra are rowed under it.",
   "round8_edit": "Round 8, from the round-7 Nemotron-Super failure: box-memory headroom is necessary but not sufficient. Before loading a model whose weights exceed 64 GB or half the box memory, require the host's active plus wired memory to leave room for weights + KV + 20% headroom; if it does not, wait or use another host. The 10% box-memory rule alone let an 82.5 GB file reach 38.4 GB RSS and fill 11.1 of 12.3 GB of swap without running a test.",
   "round11_edit": "Round 11: a no-local-export verdict expires when a new GGUF or MLX export appears; re-read the Hugging Face tree before leaving a candidate uncovered. MiMo-V2.6-Flash-RL moved from no export on 2026-11-23 to a 126.37 GB Q2_K GGUF on 2026-12-02, still above the 128 GB boxes.",
-  "round12_edit": "Round 12: engine failure is not a no-fit verdict. A candidate that installs and fits but whose engine cannot start stays uncovered, with the failure recorded in engine_coverage; do not mark it covered with a modes [] row. Hy4-Flash installed 130.5 GB and fits at 59.4 GiB resident, but the Strata hy4 0.1.66 engine failed to compile its MoE pipeline."
+  "round12_edit": "Round 12: engine failure is not a no-fit verdict. A candidate that installs and fits but whose engine cannot start stays uncovered, with the failure recorded in engine_coverage; do not mark it covered with a modes [] row. Hy4-Flash installed 130.5 GB and fits at 59.4 GiB resident, but the Strata hy4 0.1.66 engine failed to compile its MoE pipeline.",
+  "round37_edit": "Round 37: when a published split GGUF's actual shard sizes are read from the Hub, the measured file size replaces the params x bpw estimate for fit placement. Hy4-flash IQ1_S measured 70.90 GB in 2 shards (bartowski, read 2026-12-16) against the 52.3 GB estimate, so m2max is no longer listed as fitting IQ1_S (70.90 + 0.58 KV, x1.1 > 64 GB); m1u/gb10/amd395 still fit."
  },
  "kpi": {
   "C_at_previous_freeze": {
@@ -377,7 +378,9 @@
    },
    "coverage_baseline": "not covered",
    "coverage_after_round0": "not covered",
-   "rows": [],
+   "rows": [
+    "m1u: Hy4-flash (bartowski official-weights GGUF IQ1_S 70.90 GB, 2 shards, llama.cpp 7a7142b llama-bench Metal -ngl 99, 3.18 tok/s decode / 34.75 t/s prefill pp512/tg129)"
+   ],
    "fit": {
     "kv_estimate": "MLA 12 layers x (512+64) x 2B + 30 sliding layers (window 512)",
     "kv_f16_bytes_per_token": 13824,
@@ -399,12 +402,11 @@
       ]
      },
      "IQ1_S": {
-      "weights_gb": 52.3,
+      "weights_gb": 70.9,
       "kv_32k_gb": 0.58,
-      "need_gb": 58.2,
+      "need_gb": 78.6,
       "fits": [
        "m1u",
-       "m2max",
        "gb10",
        "amd395"
       ]
@@ -427,9 +429,9 @@
      }
     },
     "smallest_published": {
-     "gb": 62,
-     "file": "strata-engine/Hy4-Flash-Strata SQ-64 (Strata only; smallest GGUF AngelSlim IQ2_AH 135.0)",
-     "read": "2026-11-23 from the Hugging Face tree",
+     "gb": 70.9,
+     "file": "bartowski/Hy4-flash-GGUF Hy4-flash-IQ1_S (2 shards, 70.90 GB; smaller than AngelSlim IQ2_AH 135.0)",
+     "read": "2026-12-16 from the Hugging Face tree",
      "fits_resident_at_32k": [
       "m1u",
       "gb10",
@@ -437,17 +439,18 @@
      ],
      "a2_q4_0_estimate_gb": 123.9,
      "fits_a2_q4_0": true,
-     "verdict": "fits m1u, gb10, amd395"
+     "verdict": "fits m1u, gb10, amd395 (not m2max: 70.90 GB measured exceeds 64 GB)"
     }
    },
    "engine_coverage": {
-    "llama.cpp": "not tried",
+    "llama.cpp": "measured on m1u, llama.cpp 7a7142b llama-bench Metal -ngl 99, bartowski Hy4-flash-IQ1_S (2 shards, 70.90 GB): 3.18 tok/s decode, 34.75 t/s prefill (pp512/tg129, 3 reps, quiet host)",
     "Strata": "tried on m1u 2026-12-02: installed SQ-64 plus Engram-Q8 and vision (130.5 GB on disk, 59.4 GiB resident); hy4 engine 0.1.66 fails to compile pipeline moe_mm_gu2_64_32_4 with XPC_ERROR_CONNECTION_INTERRUPTED, and the same failure repeats in 10.8 s with STRATA_METAL_KEEPALIVE_MS=0; no rate",
     "mlx-serve": "not tried",
     "ggml-rs": "not tried: not installed on any reachable host (install not authorised in round 0)",
     "other": [],
     "mlx-dspark": "not tried (added 2026-11-23; Apple hosts / MLX weights only)"
-   }
+   },
+   "coverage_after_round37": "covered"
   },
   {
    "id": "tencent/Hy4",
@@ -654,13 +657,14 @@
     }
    },
    "engine_coverage": {
-    "llama.cpp": "tried on amd395 b12633 and m1u build 12774 plus OVHai fork 7c8d1e7: no sensenova_loop. The AtomicChat Q4_K_M fails the tensor count (523 vs 427); annelo declares sensenova_loop, which none of those engines has.",
+    "llama.cpp": "official sensenova/SenseNova-Loop-9B-GGUF Q4_K_M (5.82 GB) declares general.architecture sensenova_loop; llama.cpp-latest 7a7142b registers only LLM_ARCH_SENSENOVA_U1, not sensenova_loop -- still not loadable, checked 2026-12-16",
     "Strata": "not tried",
     "mlx-serve": "not tried",
     "ggml-rs": "not tried: not installed on any reachable host (install not authorised in round 0)",
     "other": [],
     "mlx-dspark": "not tried (added 2026-11-23; Apple hosts / MLX weights only)"
-   }
+   },
+   "coverage_after_round37": "not covered"
   },
   {
    "id": "moonshotai/Kimi-K3.1-Pro",
