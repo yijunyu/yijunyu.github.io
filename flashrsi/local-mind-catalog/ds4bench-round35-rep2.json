@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-16 20:52:42 +0000",
+ "command": "/Users/yijun/ds4-upstream/ds4-bench -m /Volumes/Data/ds4-1214-mxfp4/gguf/DeepSeek-V4.1-Flash-1214-MXFP4-experts.gguf --prompt-file /Users/yijun/ds4-upstream/speed-bench/promessi_sposi.txt --ctx-start 4096 --ctx-max 4096 --step-mul 2 --ctx-alloc 36864 --gen-tokens 129 --csv /Volumes/Data/ds4-1214-mxfp4/ds4-bench-round35-rep2.csv --ssd-streaming",
+ "checkpoint": "/Volumes/Data/ds4-1214-mxfp4/gguf/DeepSeek-V4.1-Flash-1214-MXFP4-experts.gguf",
+ "shards": [
+  {
+   "file": "DeepSeek-V4.1-Flash-1214-MXFP4-experts.gguf",
+   "size": 501609136128,
+   "expected": 501609136128,
+   "ok": true
+  }
+ ],
+ "mount": "/Volumes/Data",
+ "seconds": 2297.16,
+ "returncode": 0,
+ "rows": [
+  {
+   "ctx_tokens": 4096,
+   "prefill_tokens": 4096,
+   "prefill_tps": 2.16,
+   "gen_tokens": 129,
+   "gen_tps": 0.33,
+   "gen_first_ms": 3668.402,
+   "gen_steady_tokens": 128,
+   "gen_steady_tps": 0.33,
+   "kvcache_bytes": 0
+  }
+ ],
+ "host_before": {
+  "load1": 1.94,
+  "ncpu": 20,
+  "load_per_core": 0.097,
+  "wired_gb": 3.1,
+  "swapusage_raw": "vm.swapusage: total = 3072.00M  used = 2223.56M  free = 848.44M  (encrypted)",
+  "swap_used_gb": 2.171
+ },
+ "host_after": {
+  "load1": 1.06,
+  "ncpu": 20,
+  "load_per_core": 0.053,
+  "wired_gb": 3.0,
+  "swapusage_raw": "vm.swapusage: total = 3072.00M  used = 2223.56M  free = 848.44M  (encrypted)",
+  "swap_used_gb": 2.171
+ },
+ "host_busy": false,
+ "swap_growth_gb": 0.0,
+ "label": "quiet host",
+ "verdict": "measured",
+ "stdout_tail": "",
+ "stderr_tail": "ds4: Metal device Apple M1 Ultra, 128.00 GiB RAM\nds4: Metal 4 tensor API disabled for pre-M5/pre-A19 devices\nds4: drift-patch flags hc_stable=on norm_unify=on kv_raw_f32=off rope_exp2_log2=off math_safe=off tensor_matmul=off\nds4: Metal SSD streaming mode enabled; full model residency and warmup are skipped\nds4: SSD streaming auto cache budget\nds4:   metal recommends 96.00 GiB working set\nds4:   using 79% total for model + cached experts: 76.00 GiB\nds4:   non-routed weights: 9.37 GiB\nds4:   routed expert size: 17.93 MiB\nds4:   expert budget before prefill reserve: 3805 (66.62 GiB)\nds4: metal SSD streaming cache target 66.62 GiB; effective 66.62 GiB = 13.45 GiB prefill headroom + 53.18 GiB dynamic cache (3037 experts, 17.93 MiB each)\nds4: Metal SSD static weights locked 9.37 GiB; pageable 0.00 GiB\nds4: SSD streaming initial metal model map (569 spans, 9.37 GiB tensor span)\nds4: metal backend initialized for graph diagnostics\nds4: memory: KV 0.23 GiB (raw 0.01 + compressed 0.22) + buffers 7.72 GiB + resident model 9.37 GiB + expert cache 53.18 GiB + prefill expert reserve 13.45 GiB = 83.95 GiB planned\nds4: memory detail: ctx=36864 prefill_cap=8192 raw_kv_rows=128 compressed_kv_rows=36865 backend=metal\nds4-bench: context buffers 8142.51 MiB (ctx=36864, backend=metal, prefill_chunk=8192, raw_kv_rows=128, compressed_kv_rows=36865)\nds4: V4.1 static context buffers 8142.51 MiB (ctx=36864), Engram disk-only\n"
+}

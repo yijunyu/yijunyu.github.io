@@ -1107,7 +1107,8 @@
    "coverage_baseline": "not covered",
    "rows": [
     "m1u: DeepSeek-V4.1-Flash-1214 Uncensored GSQ-RCO (IQ1_M, 231.47 GB, hyb -ngl 32/40) -- a DERIVATIVE export, so it does not cover this candidate",
-    "a2: DeepSeek-V4.1-Flash-1214 (official release, 510.32 GB, modes [] -- format refusal, not a does-not-fit-anywhere claim)"
+    "a2: DeepSeek-V4.1-Flash-1214 (official release, 510.32 GB, modes [] -- format refusal, not a does-not-fit-anywhere claim)",
+    "m1u: DeepSeek-V4.1-Flash-1214 (official weights, antirez MXFP4 GGUF, 501.60 GB, ssd streaming via ds4 main 812770d, 0.28 tok/s decode / 2.16 t/s prefill) -- official-weights export, covers this candidate"
    ],
    "fit": {
     "method": "round-32 fit rule: compare a box against the ACTIVE FOOTPRINT (download minus per-token lookup tables) from the file's own tensor table, not the download size",
@@ -1123,13 +1124,14 @@
     },
     "measured_active_footprint": "120.87 GB for the 231.47 GB IQ1_M export (119.96 GB of block weights over 40 blocks + 0.91 GB), against the m1u iogpu.wired_limit_mb of 98,304 = 103.08 GB. The blocks do not fit the wired limit, so the row is hyb at the MEASURED knee of 32 of 40 blocks.",
     "fits": {
-     "m1u": "yes, hybrid only, at a ~231 GB 2.4-2.5 bpw GGUF; measured",
+     "m1u": "yes: the 231.47 GB IQ1_M derivative runs hyb (-ngl 32/40, 12.1 tok/s), and antirez's official-weights 501.60 GB MXFP4 GGUF runs ssd streaming in ds4 (0.28 tok/s decode, 2.16 t/s prefill); both measured",
      "gb10": "arithmetically the same 128 GB case, but the host has had no ssh route since 2026-12-08, so untested",
      "amd395": "arithmetically the same 128 GB case; the 1017 Coder ran there, so the 1214 export plausibly does too, untested this round",
      "m2max": "no -- 64 GB against a 120.9 GB active footprint",
      "m4mini": "no -- 11.4 GB working set",
      "a2": "no, on FORMAT not capacity: 512 GB of memory would hold 510.32 GB of weights only with no KV and no headroom, and the box is gated to w8a8 (vLLM-Ascend) or q4_0 (llama.cpp CANN), neither of which is published for 1214"
-    }
+    },
+    "measured_active_footprint_mxfp4": "298.84 GB for antirez's 501.60 GB MXFP4 export (296.81 GB of block weights over 40 blocks + 2.03 GB other; 202.76 GB lookup tables excluded), from footprint.py on the 9 shards; over the m1u iogpu wired limit 103.08 GB -> ssd streaming"
    },
    "engine_coverage": {
     "llama.cpp": "measured on m1u, b12977 (1579b0254), Metal, -ngl 32/40 -- but on the uncensored derivative export, not official weights",
@@ -1138,12 +1140,14 @@
     "mlx-dspark": "not tried: same 512 GB wall",
     "ggml-rs": "not tried: not installed on any reachable host (install not authorised)",
     "ds4 (our own ds4_metal)": "REFUSES the architecture: 42 of the 51 deepseek41.* keys the 1214 GGUF carries are named nowhere in the engine's sources (hyper_connection.*, swiglu_clamp_exp/shexp, attention.kv_source_layers, hash_layer_count). Reported by the ds4-rs lane, published here as reported.",
-    "other": []
+    "other": [],
+    "ds4": "measured on m1u, antirez/ds4 main 812770d ds4-bench Metal --ssd-streaming on antirez's official-weights MXFP4 GGUF: 0.28 tok/s decode, 2.16 t/s prefill at ctx 4096, 129 generated, 2 runs, quiet host"
    },
    "supersedes": "deepseek-ai/DeepSeek-V4.1-Flash-1017, which held this slot at the 2026-12-02 freeze and is now superseded by the same rule that excluded the 0910 checkpoint then",
    "coverage_baseline_note": "not covered at this freeze. The m1u carries a MEASURED 1214 row (12.1 tok/s decode, 27.4 t/s prefill, llama.cpp b12977, -ngl 32/40, hyb), but it is the AtomicChat UNCENSORED GSQ-RCO IQ1_M export -- a quant of OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored, a derivative fine-tune. The frozen coverage rule says a derivative fine-tune row does not cover its base, which is the same reading that left Inkling-2-Mini uncovered at the 2026-11-22 freeze while its AtomicChat uncensored derivative had rates. Covering this slot needs an official-weights export measured: AtomicChat GSQ-RCO IQ1_M (231.47 GB) or unsloth UD-IQ1_S (232.98 GB), neither of which is on this farm.",
    "coverage_after_round34": "not covered",
-   "coverage_rule_reading": "A does-not-fit row for this candidate EXISTS (Atlas A2, modes [], added 2026-12-15) and it does NOT make the candidate covered. The coverage rule allows a does-not-fit row to count only when the model fits NOWHERE; this one fits the M1 Ultra hybrid at a ~231 GB GGUF and has been run there, just not on official weights. So the slot stays uncovered until an official-weights export is measured, and the A2 row exists to say why 512 GB of memory still cannot take the release."
+   "coverage_rule_reading": "A does-not-fit row for this candidate EXISTS (Atlas A2, modes [], added 2026-12-15) and it does NOT make the candidate covered. The coverage rule allows a does-not-fit row to count only when the model fits NOWHERE; this one fits the M1 Ultra hybrid at a ~231 GB GGUF and has been run there, just not on official weights. So the slot stays uncovered until an official-weights export is measured, and the A2 row exists to say why 512 GB of memory still cannot take the release.",
+   "coverage_after_round35": "covered"
   },
   {
    "id": "MiniMaxAI/MiniMax-M3.1-Flash",

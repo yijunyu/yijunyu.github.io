@@ -1107,6 +1107,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "a candidate whose only measured row is a derivative export stays uncovered even when its official weights are published and runnable, because the catalogue had no instrument for the official model's own engine (ds4)",
+      "attempts": [
+        {
+          "action": "Checked out antirez/ds4 main 812770d (2026-12-15): no NVFP4 loader (tensor enum stops at DS4_TENSOR_MXFP4=39; NVFP4=40 only in vendored llama.cpp CUDA mmq and non-quantisable gguf-tools metadata), and antirez's HF hosts no NVFP4; selected the native 4-bit 1214 MXFP4 export (467 GiB, 9 shards), downloaded with download_model.sh and merged/verified to a 501.60 GB page-aligned GGUF. Added the round-35 harness edit flashrsi/local-mind-catalog/ds4bench.py (GGUF size identity via footprint.py, external-mount gate, load gate, swap-growth floor label, ds4-bench CSV row parser). Measured twice on m1u with ds4-bench --ssd-streaming (ctx 4096, 4096-token prompt, 129 generated; quiet host, swap growth 0.0): prefill 2.68 and 2.16 t/s, decode 0.28 and 0.33 tok/s; published the LOWER of the two (prefill 2.16 t/s, decode 0.28 tok/s; median 2.42/0.305, spreads 21.5%/16.4%). Added the m1u row for the official-weights MXFP4 file carrying the official card's Terminal-Bench 4.1 61.1 cell, and recorded coverage_after_round35 = covered on deepseek-ai/DeepSeek-V4.1-Flash-1214 with the ds4 engine_coverage and measured active footprint. The 1M inkling-2-mini production service on :8022 was unloaded for the crsi device-lease window with the owner's approval and reloaded afterwards, verified n_ctx 1048576 and serving.",
+          "rationale": "The 1214 slot was uncovered only because the one measured 1214 row (AtomicChat GSQ-RCO IQ1_M, 12.1 tok/s) is a derivative fine-tune, and the frozen coverage rule says a derivative row does not cover its base. The official weights had no measured row anywhere. A quantisation of the official weights published by antirez is covered by the rule's 'any quantisation of its weights', and ds4 is the engine that defines this checkpoint's GGUF layout. The older uncensored row stays published beside it; the new row is slower (0.28 vs 12.1 tok/s decode) and larger, so it changes no pick and does not alter the retirement reasoning. The route is hybrid in the campaign's mode vocabulary (ssd streaming), and its rate is conditional on the external volume's throughput; both facts are in the row note.",
+          "predicted": {
+            "direction": "up",
+            "from": 0.897,
+            "magnitude": "+0.017",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C rises 52/58 = 0.897 -> 53/58 = 0.914 because antirez's MXFP4 GGUF of the OFFICIAL deepseek-ai/DeepSeek-V4.1-Flash-1214 weights measured on m1u covers that candidate slot under the frozen rule (any quantisation of the same upstream model on a machine it fits; modes [ssd]). Confidence 0.85. SECONDARY: ds4-bench --ssd-streaming runs the 467 GiB file and yields prefill/decode with engine, quantisation, context, token counts, reps/spread, host state, confidence 0.7. SECONDARY: the row stays slower than the 1017 Coder 23.0 tok/s and stays streaming (298.84 GB active vs 103.08 GB wired limit), confidence 0.85. SECONDARY: pareto.py reports 0 pick changes and internal-disk GB unchanged, confidence 0.9. Prediction file: flashrsi/local-mind-catalog/prediction-round35.json, written before ds4-bench ran."
+          },
+          "observed": {
+            "delta": "+0.017",
+            "metric": "C = covered/candidates",
+            "note": "C 52/58 = 0.897 -> 53/58 = 0.914, exactly as predicted. Latest antirez/ds4 main 812770d has NO NVFP4 loader (tensor enum stops at DS4_TENSOR_MXFP4 = 39; NVFP4 type 40 exists only in the vendored llama.cpp CUDA mmq tier and as a non-quantisable metadata name in gguf-tools) and antirez hosts no NVFP4, so the native 4-bit 1214 export measured was the MXFP4 one (9 shards, SHA-256 verified, merged to one page-aligned 501.60 GB GGUF; general.source.url = deepseek-ai/DeepSeek-V4.1-Flash-1214 @ 8108c1f, so official weights). footprint.py: 9/9 shard identity agree, 298.84 GB active (296.81 GB blocks + 2.03 GB other; 202.76 GB lookup tables) over the 103.08 GB wired limit -> ssd. Engine ds4-bench at 812770d, Metal --ssd-streaming, ctx 4096, 4096-token promessi_sposi.txt prompt, 129 generated. Two quiet-host runs: prefill 2.68 and 2.16 t/s, decode 0.28 and 0.33 tok/s; published the LOWER of the two (2.16 t/s, 0.28 tok/s; medians 2.42/0.305, spreads 21.5%/16.4%); swap growth 0.0 GB both runs. New m1u row carries the official card's TB 4.1 61.1 cell. pareto.py reports no pick changes; internal-disk weights 46.9 GB unchanged. Inkling-2-mini 1M production (:8022) was paused for the device-lease window with owner approval and reloaded afterwards (n_ctx 1048576, completion verified).",
+            "value": 0.914,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-15 (frozen, 58 upstream LLMs: the 55 of 2026-12-02 with the DeepSeek-V4.1-Flash family slot moved from the 1017 to the 1214 checkpoint, plus Nanbeige4.3-3B, flint-v1.1 and ZAYA1.5-8B-Diffusion; rules, sources and every exclusion with its reason inside the file)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 35
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

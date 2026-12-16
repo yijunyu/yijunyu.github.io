@@ -1,0 +1,49 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 35,
+ "written": "2026-12-16T18:48Z, BEFORE the ds4-bench measurement ran and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-15 (frozen, 58 upstream LLMs)",
+ "question": "Does antirez's original ds4.c engine support NVFP4 for DeepSeek-V4.1-Flash-1214, and what throughput does the latest ds4.c engine give on the official 1214 checkpoint hosted by antirez on Hugging Face, measured on the m1u studio?",
+ "established_before_this_round_begins": [
+  "antirez/ds4 main checked out fresh in ~/ds4-upstream at 812770d85a35bcaa402cfd99bc2f35589131f011 (2026-12-15). The tree has NO NVFP4 loader: ds4.c's tensor enum stops at DS4_TENSOR_MXFP4 = 39 and tensor_is_routed_expert_type() accepts only Q8_0, IQ2_XXS, Q2_K, Q4_K, Q5_K, Q6_K, MXFP4. NVFP4 (GGML type 40) appears only in the vendored llama.cpp CUDA mmq tier (cuda/mmq/, VENDOR.md pin 5c0e946) and as a metadata-only, non-quantizable entry in gguf-tools/quants.c; ds4.c and ds4_metal.m contain zero nvfp4 mentions.",
+  "antirez's Hugging Face repo antirez/deepseek-v4.1-flash-gguf hosts NO NVFP4 export. Its 1214 exports are DeepSeek-V4.1-Flash-1214-IQ2_XXS-Q2_K-imatrix.gguf (366 GB, single file), DeepSeek-V4.1-Flash-Q4.gguf (483 GB), and DeepSeek-V4.1-Flash-1214-MXFP4-experts (467 GiB, 9 shards). MXFP4 is the native 4-bit 1214 export antirez publishes and the one the owner selected for this test.",
+  "The 9 MXFP4 shards were downloaded with the repo's own download_model.sh (SHA-256 verified per shard) into /Volumes/Data/ds4-1214-mxfp4/gguf and merged with gguf-tools/merge_deepseek41_shards.py to the single page-aligned DeepSeek-V4.1-Flash-1214-MXFP4-experts.gguf; merge was still running when this prediction was written.",
+  "footprint.py on the 9 MXFP4 shards: shard size identity 9/9 agree; 501.60 GB on disk (467.2 GiB); 202.76 GB (40.4%) is lookup tables (blk.1 and blk.14 engram_embd); per-block weights 296.81 GB over 40 blocks; other 2.03 GB; ACTIVE FOOTPRINT 298.84 GB against the m1u iogpu_wired_limit_mb 98304 = 103.08 GB, so full offload is impossible and the row is hybrid/SSD-streaming (`hyb`).",
+  "ds4-bench built from the same main 812770d on the studio (~/ds4-upstream/ds4-bench). No throughput measurement has been taken yet; nothing in the catalogue's measured rows is moved by this prediction."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "C rises from 52/58 = 0.897 to 53/58 = 0.914 (+0.017): the official-weights 1214 export measured on m1u covers the frozen deepseek-ai/DeepSeek-V4.1-Flash-1214 candidate",
+   "why": "the frozen coverage rule says covered = a measured row of the SAME upstream model (any quantisation of its weights) on a machine it fits. antirez's MXFP4 file is a quantisation of the official deepseek-ai 1214 weights (not a derivative fine-tune like the GSQ-RCO row currently on m1u), and the m1u is a machine it fits in the campaign's sense (hybrid/SSD streaming, like the 231 GB IQ1_M row).",
+   "confidence": 0.85,
+   "falsifier": "a reading of the coverage rule that does not count an MXFP4 re-quantisation of the official weights, or the measurement failing to load, which would leave C at 0.897."
+  },
+  {
+   "id": "P2",
+   "claim": "ds4-bench with --ssd-streaming runs the 467 GiB official 1214 MXFP4 file on the m1u studio and reports throughput for at least the measured frontier; decode and prefill are published together with engine, quantisation, context, token counts, repetitions/spread and host state",
+   "why": "docs/MODELS.md says V4.1 text inference works on Metal and a 128 GB Mac uses SSD streaming with the expert cache budget left automatic; the ds4 engine is the native engine for its own GGUFs and the 9-shard set passed the size identity.",
+   "confidence": 0.7,
+   "falsifier": "load failure, Metal OOM, or a swap-growing run labelled a memory-pressure floor."
+  },
+  {
+   "id": "P3",
+   "claim": "The official 1214 MXFP4 row stays slower than the 1017 GSQ-RCO Coder row (23.0 tok/s decode) and stays hyb: 298.84 GB active footprint exceeds the 103.08 GB wired limit",
+   "why": "the active footprint is 2.4x the 1017 Coder's 72.12 GB and almost 1.5x the 1214 IQ1_M derivative's 120.87 GB; SSD streaming pays for reading 296.8 GB of blocks while the 1017 Coder fits fully resident at 72.12 GB.",
+   "confidence": 0.85,
+   "falsifier": "a decode rate at or above 23.0 tok/s on the streamed file."
+  },
+  {
+   "id": "P4",
+   "claim": "pareto.py reports 0 pick changes; no row gains a pick; the weights remain on /Volumes/Data (467 GiB cannot sit on the internal disk, internal-disk weight GB unchanged)",
+   "why": "the row carries no pick; the 1M tier picks are Inkling-2-Mini rows which dominate the DeepSeek rows on decode and memory at the same window; internal disk has ~256 GB free.",
+   "confidence": 0.9
+  }
+ ],
+ "harness_edit": {
+  "what": "new flashrsi/local-mind-catalog/ds4bench.py: a gated wrapper for the antirez/ds4 `ds4-bench` engine. It reuses nanobench.py's GGUF size identity (via footprint.py), refuses weights on an external mount unless --external-ok, refuses load/core > 1.0 unless --busy-host, runs ds4-bench with --ssd-streaming, parses ds4-bench's multi-frontier CSV (ctx_tokens, prefill_tokens, prefill_tps, gen_tokens, gen_tps, gen_first_ms, gen_steady_tokens, gen_steady_tps, kvcache_bytes) row by row, records host state and swap growth across the run, and labels a swap-growing run a memory-pressure floor.",
+  "why": "the campaign had no instrument for the ds4 engine at all; rounds 32 and 34 measured V4.1 rows by hand or with llama.cpp's llama-cli. ds4-bench does not print a single rate line, it prints a CSV row per context frontier, so nanobench.py's regex on a rate line cannot express it. A ds4 measurement must pass the same gates as every other row before it is published."
+ },
+ "measurement_plan": "m1u studio, one GPU job. The inkling-2-mini 1M production service (com.local.inkling2-studio, :8022) uses the Metal chip and the crsi device gate requires 0 MB used, so with the owner's approval in this session it is unloaded for the measurement window and reloaded right after, then the device lease is released. The 467 GiB MXFP4 file stays on /Volumes/Data (disk read measured in-window); --external-ok is passed and the disk speed recorded. Command: ds4bench.py --bin ~/ds4-upstream/ds4-bench --checkpoint /Volumes/Data/ds4-1214-mxfp4/gguf/DeepSeek-V4.1-Flash-1214-MXFP4-experts.gguf --prompt-file ~/ds4-upstream/speed-bench/promessi_sposi.txt --ctx-start 4096 --ctx-max 4096 --gen-tokens 129 --ssd-streaming --external-ok --csv /Volumes/Data/ds4-1214-mxfp4/ds4-bench-round35.csv --out flashrsi/local-mind-catalog/ds4bench-round35.json"
+}
