@@ -52,5 +52,37 @@
   "t48_tok_s": 538.6,
   "t48_first_seconds": 12.78
  },
- "short_prompt_note": "25-token prompt prefill of 11-18 tok/s is fixed per-request overhead (~1.6 s TTFT), not long-prompt throughput; long prompt 6,668 tokens reaches 527.8-691.8 tok/s depending on threads."
+ "short_prompt_note": "25-token prompt prefill of 11-18 tok/s is fixed per-request overhead (~1.6 s TTFT), not long-prompt throughput; long prompt 6,668 tokens reaches 527.8-691.8 tok/s depending on threads.",
+ "service": {
+  "unit": "~/.config/systemd/user/photon-openai.service",
+  "enabled": true,
+  "active": true,
+  "linger": true,
+  "host": "127.0.0.1",
+  "port": 18082,
+  "threads": 16,
+  "context": 65536,
+  "default_max_tokens": 1024,
+  "model_id": "inkling-2-mini-unlock-photon",
+  "endpoint": "http://127.0.0.1:18082/v1",
+  "openai_endpoints": [
+   "/v1/models",
+   "/v1/chat/completions",
+   "/v1/completions"
+  ],
+  "script": "/home/y00577373/photon_openai_server.py",
+  "health": "http://127.0.0.1:18082/health"
+ },
+ "pi_agent": {
+  "models_json": "~/.pi/agent/models.json",
+  "provider": "photon-local",
+  "baseUrl": "http://127.0.0.1:18082/v1",
+  "api": "openai-completions",
+  "model_id": "inkling-2-mini-unlock-photon",
+  "settings_json": "~/.pi/agent/settings.json",
+  "defaultProvider": "photon-local",
+  "defaultModel": "inkling-2-mini-unlock-photon",
+  "defaultThinkingLevel": "off",
+  "verified": "pi --list-models shows photon-local/inkling-2-mini-unlock-photon; pi --print with default settings returned OK (with and without tools)"
+ }
 }

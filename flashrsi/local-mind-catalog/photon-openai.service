@@ -1,0 +1,15 @@
+[Unit]
+Description=Inkling-2-PHOTON CPU OpenAI-compatible service (Shino Engine, 16 threads)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/y00577373/PHOTON-Rebuilt
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/y00577373/.venvs/photon/bin/python /home/y00577373/photon_openai_server.py --bundle /home/y00577373/models/inkling2-photon/Inkling2-mini-unlock-PHOTON.photon --worker /home/y00577373/PHOTON-Rebuilt/.build/photon-core --cache /home/y00577373/PHOTON-Rebuilt/.photon/bundles --device cpu --threads 16 --context 65536 --default-max-tokens 1024 --host 127.0.0.1 --port 18082 --model inkling-2-mini-unlock-photon
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
