@@ -1,0 +1,41 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 38,
+ "written": "2026-12-16T23:0x UTC, BEFORE the mlx-lm measurement ran and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-15 (frozen, 58 upstream LLMs)",
+ "question": "The only remaining uncovered candidate is sensenova/SenseNova-Loop-9B. Its GGUF declares sensenova_loop, which llama.cpp (7a7142b and current main) does not register (only sensenova_u1), so llama.cpp cannot load it. NetProjects publishes MLX conversions of the official model with a custom sensenova_loop.py for mlx-lm and trust_remote_code=True; its card reports mlx-lm 0.32+ compatibility. Cover the candidate through mlx-lm on m1u.",
+ "established_before_this_round_begins": [
+  "llama.cpp-latest 7a7142b and current ggml-org/llama.cpp main register LLM_ARCH_SENSENOVA_U1 only; the official sensenova/SenseNova-Loop-9B-GGUF Q4_K_M declares general.architecture sensenova_loop, so llama.cpp cannot load it (checked 2026-12-16, recorded on the candidate in round 37).",
+  "netprojects/SenseNova-Loop-9B-MLX-6bit is an MLX 6-bit affine quantisation (group size 64) of sensenova/SenseNova-Loop-9B revision 329a65f, 7.3 GB of weights, with sensenova_loop.py in the repo for mlx_lm.load(..., trust_remote_code=True). Its card reports mlx-lm 0.32 or newer; the 6-bit build is the card's recommended one (7.3 GB; 96.7% same top token as SenseNova's PyTorch code on 16 prompts; the 4-bit build is 84.4%). The repo also ships mtp.safetensors (464 MB) and vision.safetensors (882 MB); the text mlx-lm path does not use them.",
+  "A venv at ~/.venvs/mlx has Python 3.12, mlx-lm 0.32.2 and mlx 0.32.5 installed. The 6-bit pack was downloaded to /Volumes/Data/models/SenseNova-Loop-9B-MLX-6bit (8.1 GB including mtp/vision/README; model-00001 5.0 GB + model-00002 1.8 GB + model.fp32norms 1 MB).",
+  "Host order: mini is memory-tight (12.6 GB wired, 4.5 GB swap used), m2max ssh refused, gb10 unreachable; m1u is the fitting host. The studio rebooted at 21:53Z during round 37; the post-reboot session has no GUI LaunchAgent domain, and inkling-2-mini 1M and mind-router are running as detached processes restarted manually."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "C rises from 57/58 = 0.983 to 58/58 = 1.000 (+0.017): sensenova/SenseNova-Loop-9B gets a measured row on m1u through mlx-lm (MLX 6-bit pack, trust_remote_code=True) and all 58 frozen candidates are covered",
+   "why": "the MLX pack is a quantisation of the same upstream sensenova/SenseNova-Loop-9B weights, which the frozen rule counts as covered once a measured row exists on a machine it fits; the candidate's fit block places 9.7B at 5.9 GB Q4 on every box including m4mini, and the 6-bit 7.3 GB pack fits m1u easily.",
+   "confidence": 0.75,
+   "falsifier": "mlx-lm cannot import or load the custom sensenova_loop.py module (trust_remote_code path broken), or generation fails, leaving C at 0.983."
+  },
+  {
+   "id": "P2",
+   "claim": "mlx-lm loads the 6-bit pack with trust_remote_code=True and produces prompt_tps / generation_tps for a 512-token prompt and 129 generated tokens in three processes; quiet host, swap growth 0.0 GB",
+   "why": "the repo card documents mlx-lm 0.32+, the venv has 0.32.2, and the 7.3 GB pack is small for a 128 GB M1 Ultra.",
+   "confidence": 0.7
+  },
+  {
+   "id": "P3",
+   "claim": "Rates on m1u fall in decode 10-70 tok/s and prefill 50-600 t/s",
+   "why": "9.7B with two loop passes and mHC at 6-bit MLX on an M1 Ultra: weight traffic ~7.3 GB per forward, so decode is bounded well below a small dense model's; prefill is batched.",
+   "confidence": 0.4,
+   "falsifier": "a rate outside the band."
+  }
+ ],
+ "harness_edit": {
+  "what": "nanobench.py gains a `mlxlm` profile and token_counts() reads the mlxlm prompt/decode counts; new flashrsi/local-mind-catalog/mlxlm_worker.py runs one greedy mlx-lm generation over the first N tokens of the prompt file and prints the engine's own prompt_tps and generation_tps from mlx-lm's GenerationResponse, with trust_remote_code=True. The checkpoint gate reuses nanobench's safetensors size identity on the MLX directory.",
+  "why": "the catalogue's harness had no profile for MLX checkpoints that ship their own model file (sensenova_loop.py) and need mlx_lm.load(..., trust_remote_code=True). The role lists mlx-serve/mlx workloads on Apple hosts as a general engine; a measured row for SenseNova-Loop-9B needs an instrument that records the engine's own token counts and rates under the same load/swap/median-spread gates as llama.cpp and ds4 rows."
+ },
+ "measurement_plan": "Pause the detached inkling-2-mini 1M llama-server on :8022 for the crsi device-lease window (owner approval in session), acquire ultrahub slot 1, run nanobench.py --profile mlxlm --bin ~/.venvs/mlx/bin/python --checkpoint /Volumes/Data/models/SenseNova-Loop-9B-MLX-6bit --prompt-file ~/ds4-upstream/speed-bench/promessi_sposi.txt --prompt-tokens 512 --decode-tokens 129 --repeats 3 --external-ok, then release the lease and restart the inkling server."
+}

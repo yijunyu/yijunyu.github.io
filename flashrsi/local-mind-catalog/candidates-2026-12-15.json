@@ -560,8 +560,8 @@
    "params_b": 9.7,
    "params_src": "HF API safetensors.total (counts packed FP8/I8 scale tensors, so it can exceed the card figure)",
    "architecture": null,
-   "ctx_tokens_declared": null,
-   "ctx_src": null,
+   "ctx_tokens_declared": 524288,
+   "ctx_src": "sensenova/SenseNova-Loop-9B-GGUF Q4_K_M metadata: sensenova_loop.context_length = 524288, rope.scaling.type yarn factor 2.0 original_context_length 262144; read 2026-12-16",
    "coding_agent": {
     "tool_calling_card": "unstated",
     "tool_call_probe": "not run",
@@ -581,7 +581,8 @@
    "coverage_baseline": "not covered",
    "coverage_after_round0": "not covered",
    "rows": [
-    "m1u: catalogue-only row, modes [] because no engine loads it (not a does-not-fit claim)"
+    "m1u: catalogue-only row, modes [] because no engine loads it (not a does-not-fit claim)",
+    "m1u: SenseNova-Loop-9B (netprojects MLX 6-bit pack, 7.3 GB text weights, mlx-lm 0.32.2 Metal trust_remote_code=True, 12.81 tok/s decode / 323.91 t/s prefill, 512-token prompt, 129 generated, 3 reps)"
    ],
    "fit": {
     "kv_estimate": "no config: assumed 32 GQA layers kv8 hd128",
@@ -654,17 +655,22 @@
      "a2_q4_0_estimate_gb": 5.5,
      "fits_a2_q4_0": true,
      "verdict": "fits m1u, m2max, m4mini, gb10, amd395"
+    },
+    "measured_exports": {
+     "netprojects/SenseNova-Loop-9B-MLX-6bit": "7.3 GB text weights (5.37+1.92 GB safetensors + 1.1 MB fp32norms) in an 8.1 GB directory with mtp 487 MB and vision 912 MB; all 5 safetensors pass the size identity; read 2026-12-17"
     }
    },
    "engine_coverage": {
-    "llama.cpp": "official sensenova/SenseNova-Loop-9B-GGUF Q4_K_M (5.82 GB) declares general.architecture sensenova_loop; llama.cpp-latest 7a7142b registers only LLM_ARCH_SENSENOVA_U1, not sensenova_loop -- still not loadable, checked 2026-12-16",
+    "llama.cpp": "still cannot load: official GGUF declares sensenova_loop; llama.cpp-latest 7a7142b and current main register only LLM_ARCH_SENSENOVA_U1 (rechecked 2026-12-17)",
     "Strata": "not tried",
     "mlx-serve": "not tried",
     "ggml-rs": "not tried: not installed on any reachable host (install not authorised in round 0)",
     "other": [],
-    "mlx-dspark": "not tried (added 2026-11-23; Apple hosts / MLX weights only)"
+    "mlx-dspark": "not tried (added 2026-11-23; Apple hosts / MLX weights only)",
+    "mlx-lm": "measured on m1u, mlx-lm 0.32.2 (MLX 0.32.5) on Metal, trust_remote_code=True with the pack's sensenova_loop.py, netprojects/SenseNova-Loop-9B-MLX-6bit (7.3 GB text weights): 12.81 tok/s decode, 323.91 t/s prefill (512-token prompt / 129 generated, 3 reps, quiet host)"
    },
-   "coverage_after_round37": "not covered"
+   "coverage_after_round37": "not covered",
+   "coverage_after_round38": "covered"
   },
   {
    "id": "moonshotai/Kimi-K3.1-Pro",

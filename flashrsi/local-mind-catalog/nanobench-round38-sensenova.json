@@ -1,0 +1,134 @@
+{
+ "date": "2026-12-17 00:45:47 +0000",
+ "command": "/Users/yijun/.venvs/mlx/bin/python flashrsi/local-mind-catalog/mlxlm_worker.py --model /Volumes/Data/models/SenseNova-Loop-9B-MLX-6bit --prompt-file /Users/yijun/ds4-upstream/speed-bench/promessi_sposi.txt --prompt-tokens 512 --max-tokens 129 --trust-remote-code",
+ "repeats_requested": 3,
+ "decode": {
+  "n": 3,
+  "median": 12.81,
+  "min": 12.72,
+  "max": 12.81,
+  "spread_pct": 0.7,
+  "all": [
+   12.81,
+   12.81,
+   12.72
+  ]
+ },
+ "prefill": {
+  "n": 3,
+  "median": 323.91,
+  "min": 82.64,
+  "max": 326.4,
+  "spread_pct": 75.3,
+  "all": [
+   82.64,
+   326.4,
+   323.91
+  ]
+ },
+ "decode_tokens": 129,
+ "prompt_tokens": 512,
+ "ngl": 99,
+ "engine_token_counts": {
+  "prompt_tokens_reported": [
+   512
+  ],
+  "decode_tokens_reported": [
+   129
+  ]
+ },
+ "host_before": {
+  "load1": 3.37,
+  "ncpu": 20,
+  "load_per_core": 0.168,
+  "wired_gb": 2.2,
+  "swapusage_raw": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+  "swap_used_gb": 0.0
+ },
+ "host_after": {
+  "load1": 3.78,
+  "ncpu": 20,
+  "load_per_core": 0.189,
+  "wired_gb": 5.3,
+  "swapusage_raw": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+  "swap_used_gb": 0.0
+ },
+ "host_busy": false,
+ "swap_growth_gb": 0,
+ "label": "quiet host",
+ "verdict": "measured",
+ "reps": [
+  {
+   "cmd": "/Users/yijun/.venvs/mlx/bin/python flashrsi/local-mind-catalog/mlxlm_worker.py --model /Volumes/Data/models/SenseNova-Loop-9B-MLX-6bit --prompt-file /Users/yijun/ds4-upstream/speed-bench/promessi_sposi.txt --prompt-tokens 512 --max-tokens 129 --trust-remote-code",
+   "seconds": 19.01,
+   "returncode": 0,
+   "stdout": "prefill: 82.64 tok/s\ndecode: 12.81 tok/s\nmlxlm prompt_tokens=512 decode_tokens=129\n",
+   "stderr": "[transformers] You are using a model of type `sensenova_loop` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.\n",
+   "rep": 1,
+   "host": {
+    "load1": 3.26,
+    "ncpu": 20,
+    "load_per_core": 0.163,
+    "wired_gb": 8.8,
+    "swapusage_raw": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+    "swap_used_gb": 0.0
+   },
+   "rates": {
+    "prefill": [
+     82.64
+    ],
+    "decode": [
+     12.81
+    ]
+   }
+  },
+  {
+   "cmd": "/Users/yijun/.venvs/mlx/bin/python flashrsi/local-mind-catalog/mlxlm_worker.py --model /Volumes/Data/models/SenseNova-Loop-9B-MLX-6bit --prompt-file /Users/yijun/ds4-upstream/speed-bench/promessi_sposi.txt --prompt-tokens 512 --max-tokens 129 --trust-remote-code",
+   "seconds": 14.36,
+   "returncode": 0,
+   "stdout": "prefill: 326.40 tok/s\ndecode: 12.81 tok/s\nmlxlm prompt_tokens=512 decode_tokens=129\n",
+   "stderr": "[transformers] You are using a model of type `sensenova_loop` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.\n",
+   "rep": 2,
+   "host": {
+    "load1": 3.59,
+    "ncpu": 20,
+    "load_per_core": 0.18,
+    "wired_gb": 8.8,
+    "swapusage_raw": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+    "swap_used_gb": 0.0
+   },
+   "rates": {
+    "prefill": [
+     326.4
+    ],
+    "decode": [
+     12.81
+    ]
+   }
+  },
+  {
+   "cmd": "/Users/yijun/.venvs/mlx/bin/python flashrsi/local-mind-catalog/mlxlm_worker.py --model /Volumes/Data/models/SenseNova-Loop-9B-MLX-6bit --prompt-file /Users/yijun/ds4-upstream/speed-bench/promessi_sposi.txt --prompt-tokens 512 --max-tokens 129 --trust-remote-code",
+   "seconds": 14.59,
+   "returncode": 0,
+   "stdout": "prefill: 323.91 tok/s\ndecode: 12.72 tok/s\nmlxlm prompt_tokens=512 decode_tokens=129\n",
+   "stderr": "[transformers] You are using a model of type `sensenova_loop` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.\n",
+   "rep": 3,
+   "host": {
+    "load1": 3.78,
+    "ncpu": 20,
+    "load_per_core": 0.189,
+    "wired_gb": 8.5,
+    "swapusage_raw": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+    "swap_used_gb": 0.0
+   },
+   "rates": {
+    "prefill": [
+     323.91
+    ],
+    "decode": [
+     12.72
+    ]
+   }
+  }
+ ]
+}

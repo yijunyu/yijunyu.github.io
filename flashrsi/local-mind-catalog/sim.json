@@ -1200,6 +1200,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the last uncovered candidate was engine-blocked only for llama.cpp; its GGUF architecture sensenova_loop is not in llama.cpp, but its official weights have an MLX pack with a custom model file that mlx-lm loads via trust_remote_code, and the harness had no MLX profile",
+      "attempts": [
+        {
+          "action": "Confirmed llama.cpp-latest 7a7142b and ggml-org main still register only LLM_ARCH_SENSENOVA_U1 while SenseNova-Loop-9B's GGUF declares sensenova_loop. Installed a Python 3.12 venv at ~/.venvs/mlx with mlx-lm 0.32.2 and MLX 0.32.5; downloaded netprojects/SenseNova-Loop-9B-MLX-6bit (8.1 GB dir, 7.3 GB text weights, all five safetensors pass the size identity) to /Volumes/Data/models/SenseNova-Loop-9B-MLX-6bit. Harness edit: nanobench.py gains an mlxlm profile and mlxlm_worker.py runs one greedy mlx-lm generation with trust_remote_code=True over the first 512 tokens of promessi_sposi.txt for 129 generated tokens, printing the engine's own prompt_tps / generation_tps; token_counts() reads the mlxlm prompt/decode counts. Paused inkling-2-mini 1M for the crsi device lease (owner approval), acquired ultrahub slot 1, ran nanobench --profile mlxlm --bin ~/.venvs/mlx/bin/python --repeats 3 --external-ok. First attempt: engine error because temp=0.0 is not accepted by mlx-lm 0.32.2 generate_step; removed the kwarg and reran. Results: decode 12.81/12.81/12.72 median 12.81 tok/s (0.7%), prefill 82.64/326.40/323.91 median 323.91 t/s (75.3%, cold first process 82.64 includes Metal kernel compilation; warm reps 326.40/323.91 agree to 0.8%). Added m1u row SenseNova-Loop-9B (gpu, 7.3 GB, mlx-lm 0.32.2 Metal trust_remote_code, 512K ctx from sensenova_loop.context_length 524288, TB 2.1 59.55 cell), rowmap entry, coverage_after_round38=covered, candidate ctx/engine fields. C = 58/58 = 1.000; pareto.py 0 pick changes. Released lease and restarted inkling-2-mini 1M + verified completion and mind-router :8015.",
+          "rationale": "Coverage is the KPI and SenseNova-Loop-9B was the only remaining uncovered candidate. llama.cpp cannot load it, but the official weights have an MLX conversion whose custom model file mlx-lm loads with trust_remote_code, so a measured row was reachable without writing a new engine. The role names MLX workloads on Apple hosts as a general engine path, so the harness edit put an mlxlm profile and worker into nanobench.py at the same load/swap/median-spread gates as llama.cpp and ds4 rows. The published row states the exact pack, quant, engine, prompt/generated token counts, all three prefill/decode readings and spreads, the cold-kernel-compile reason for the 75.3% prefill spread, that MTP and vision were not used, that the tool-call probe was not run, and that the looped architecture makes the rate not directly comparable. C reaches 58/58 = 1.000 on the 2026-12-15 freeze with no pick change.",
+          "predicted": {
+            "direction": "up",
+            "from": 0.983,
+            "magnitude": "+0.017",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C rises 57/58 = 0.983 -> 58/58 = 1.000 (+0.017) because sensenova/SenseNova-Loop-9B gets a measured mlx-lm row on m1u (netprojects/SenseNova-Loop-9B-MLX-6bit, trust_remote_code sensenova_loop.py); confidence 0.75. SECONDARY: mlx-lm loads and gives prompt_tps/generation_tps in 3 processes, quiet host, swap growth 0.0 GB; confidence 0.7. SECONDARY rates band, confidence 0.4: decode 10-70 tok/s, prefill 50-600 t/s. Prediction file prediction-round38.json, written before the measurement."
+          },
+          "observed": {
+            "delta": "+0.017",
+            "metric": "C = covered/candidates",
+            "note": "C 57/58 = 0.983 -> 58/58 = 1.000: all 58 frozen candidates covered, as predicted. llama.cpp-latest 7a7142b and ggml-org main still register only LLM_ARCH_SENSENOVA_U1 for sensenova_loop, so mlx-lm with the pack's custom sensenova_loop.py was the reachable engine (trust_remote_code=True). Downloaded netprojects/SenseNova-Loop-9B-MLX-6bit (8.1 GB dir; 7.3 GB text weights: model-00001 5.37 GB + model-00002 1.92 GB + fp32norms 1.1 MB; all five safetensors including mtp/vision pass the size identity) to /Volumes/Data/models/SenseNova-Loop-9B-MLX-6bit. New harness edit: nanobench.py mlxlm profile + mlxlm_worker.py (one greedy mlx-lm generation, prints engine prompt_tps/generation_tps, token counts read by token_counts); venv ~/.venvs/mlx with Python 3.12, mlx-lm 0.32.2, MLX 0.32.5. First worker attempt failed because mlx-lm 0.32.2's generate_step does not take temp=0.0; removed that kwarg (default greedy) and reran. Measured on m1u (inkling-2-mini 1M paused for lease, restarted manually afterwards at n_ctx 1048576 and verified; mind-router :8015 serving), 3 processes, 512-token promessi_sposi prompt, 129 generated, quiet host (load/core 0.168 -> 0.189), swap growth 0.0 GB: decode 12.81, 12.81, 12.72 -> median 12.81 tok/s, spread 0.7%; prefill 82.64, 326.40, 323.91 -> median 323.91 t/s, spread 75.3% (cold first process 82.64 includes MLX Metal kernel compilation; warm reps agree to 0.8%). P3 rate band realised (12.81 in 10-70, 323.91 in 50-600). New m1u row SenseNova-Loop-9B (gpu, 7.3 GB, 512K context from sensenova_loop.context_length 524288 + yarn x2 from 262144, TB 2.1 59.55 cell), rowmap entry, candidate ctx fields and mlx-lm engine coverage recorded. pareto.py reports 0 pick changes; internal-disk weights 46.9 GB unchanged; weights stay on /Volumes/Data.",
+            "value": 1.0,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-15 (frozen, 58 upstream LLMs: the 55 of 2026-12-02 with the DeepSeek-V4.1-Flash family slot moved from the 1017 to the 1214 checkpoint, plus Nanbeige4.3-3B, flint-v1.1 and ZAYA1.5-8B-Diffusion; rules, sources and every exclusion with its reason inside the file)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 38
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

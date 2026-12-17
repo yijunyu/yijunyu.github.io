@@ -170,6 +170,20 @@ PROFILES = {
         # tighten once the engine's exact wording is known for a version.
         "parse": r"(?i)\b(?P<what>prefill|prompt|decode|generate)\b\D{0,24}(?P<rate>\d+(?:\.\d+)?)\s*(?:tok|t)/s",
     },
+    # mlx-lm generation on Apple hosts.  Round 38 edit (2026-12-16): the
+    # catalogue had no profile for MLX weights whose architecture ships its own
+    # model file in the checkpoint (SenseNova-Loop-9B's sensenova_loop.py needs
+    # mlx_lm.load(..., trust_remote_code=True)).  The worker runs one greedy
+    # generation over the first {prompt_tokens} tokens of the prompt file for
+    # {decode_tokens} generated tokens and prints the engine's own prompt_tps /
+    # generation_tps, read off mlx-lm's GenerationResponse; one process per
+    # repetition keeps the harness's own cold/warm spread.
+    "mlxlm": {
+        "cmd": "{bin} flashrsi/local-mind-catalog/mlxlm_worker.py --model {checkpoint} "
+               "--prompt-file {prompt_file} --prompt-tokens {prompt_tokens} "
+               "--max-tokens {decode_tokens} --trust-remote-code",
+        "parse": r"(?i)\b(?P<what>prefill|decode):\s*(?P<rate>\d+(?:\.\d+)?)\s*(?:tok|t)/s",
+    },
     # llama.cpp llama-bench.  Round 36 edit (2026-12-16): the role names
     # "llama-bench pp/tg, or in-engine served" as the catalogue instrument, but
     # the harness only had the served/llama-cli shape.  llama-bench prints one
@@ -259,6 +273,9 @@ def token_counts(text):
     for tag, n in re.findall(r"\|\s*(pp|tg)(\d+)\s*\|", text):
         key = "prompt_tokens_reported" if tag == "pp" else "decode_tokens_reported"
         out[key].add(int(n))
+    for pt, dt in re.findall(r"mlxlm prompt_tokens=(\d+) decode_tokens=(\d+)", text):
+        out["prompt_tokens_reported"].add(int(pt))
+        out["decode_tokens_reported"].add(int(dt))
     return {k: sorted(v) for k, v in out.items()}
 
 
