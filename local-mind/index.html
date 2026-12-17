@@ -909,9 +909,13 @@ sh install --key DS4-… --email you@example.com</div>
     t = t.replace(/\s+(?:b\d|\d|--).*$/, "").replace(/\s+(?:Metal|CUDA|ROCm|CANN|HIP)$/i, "").trim();
     return t || "none (not runnable here)";
   }
-  // The model family is the leading run of letters of the row's name (Qwen3.6 ->
-  // Qwen, DeepSeek-V4.1 -> DeepSeek), keeping a lower-case word suffix (gpt-oss).
+  // The model family is explicit when the row is a derivative (r.family points at
+  // the original model), otherwise the leading run of letters of the row's name
+  // (Qwen3.6 -> Qwen, DeepSeek-V4.1 -> DeepSeek), keeping a lower-case word suffix
+  // (gpt-oss). Derivatives share their original model's family chip, so the Model
+  // filter has fewer groups.
   function familyLabel(r) {
+    if (r.family) return String(r.family);
     const n = String(r.name || "");
     const m = n.match(/^[A-Za-z]+(?:-[a-z]{2,}(?=[-\s]|$))?/);
     return m ? m[0] : (n.split(/\s/)[0] || "unnamed");
@@ -1129,11 +1133,12 @@ sh install --key DS4-… --email you@example.com</div>
       const displayName = r.short || r.name;
       const qm = String(r.size || "").match(/\b(?:UD-|AD-)?(?:IQ\d_[A-Z]+|Q\d_K(?:_[A-Z]+)?|Q\d_\d|SQ-\d+|w8a8|q4_0|MXFP4|NVFP4|BF16|F16)\b|\b\d-bit\b/i);
       const quant = r.short ? "" : (qm && !String(r.name).toLowerCase().includes(qm[0].toLowerCase()) ? ` <span class="variant">${qm[0]}</span>` : "");
-      const tip = String(r.params || "").replace(/"/g, "&quot;");
+      const tip = String(r.params || "") + (r.derivative_of ? ` \u00b7 derivative of ${r.derivative_of}` : "");
+      const tipEsc = tip.replace(/"/g, "&quot;");
       const modelCell = r.detail
         ? `<details class="rowmore"><summary>${displayName}${quant}</summary><div class="rowdetail">${r.detail}</div></details>`
         : `${displayName}${quant}`;
-      return `<tr><td class="fam" title="${tip}">${modelCell}</td>`
+      return `<tr><td class="fam" title="${tipEsc}">${modelCell}</td>`
            + `<td class="num">${r.size}</td><td class="num">${cx}</td><td>${eng}</td><td>${runs}</td><td class="num">${d}</td>`
            + `<td class="num">${pf}</td>${bcols.map(c => benchCell(r, c.key)).join("")}<td class="coding">${probeCell(r)}</td></tr>`;
     }).join("");
@@ -1153,7 +1158,8 @@ sh install --key DS4-… --email you@example.com</div>
       + " file, not a measurement and not a guarantee: it says nothing about how fast the row"
       + " decodes at that length, every decode figure here was taken short-context, and an engine"
       + " can support less than the file declares. GLM-5.3-Flash is the clearest case \u2014 it"
-      + " declares 1M and this engine's full-attention window ends just under 4k.", false);
+      + " declares 1M and this engine's full-attention window ends just under 4k."
+      + " Derivative rows are grouped under their original model's family chip and mark themselves in the hover as derivative of the base model.", false);
     [...tabsEl.children].forEach((t, n) => t.setAttribute("aria-selected", String(n === i)));
     renderFilters(); writeURL();
   }

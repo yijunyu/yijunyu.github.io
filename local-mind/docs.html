@@ -26,6 +26,22 @@
 <li><a href="./qwen35-9b-defiant.html"><b>Qwen3.5-9B Defiant</b></a> — a 9B dense qwen3.5 hybrid fine-tune with an MTP layer, measured on the exact catalogued MTP-Q4_K_M file. <span class=pill>Measured</span> <span class=pill>Provisional</span> On an M1 Ultra 128 GB it decodes at <b>42.5 tok/s</b> (41.8–46.1 across three separate processes at the default thread count) and prefills 512 tokens at <b>888 t/s</b>. The host was not idle and the same file at <code>-t 8</code> measured 54.0 tok/s, so the decode figure is a floor rather than a quiet-box rate.</li>
 <li><a href="./maxwell-v1-flash.html"><b>Maxwell-V1-Flash</b></a> — a 35B-A3B mixture of experts, 45 layers, 256 experts at 12 active. <span class=pill>Measured</span> <span class=pill>Provisional</span> No llama.cpp has its architecture, so it ran through the publisher&rsquo;s own reference code: <b>0.17 tok/s</b> decode, 0.2–0.3 t/s prefill. Measured twice, at 19.4 and 39.8 GiB of available memory, agreeing to 4% — so the rate is the path, not the host, and about 100× below what the hardware allows. That first explanation (paging) was wrong and the re-measurement is what showed it. Its file also declares <b>the same 4 hyper-connection streams and the same 20 Sinkhorn iterations</b> as the DeepSeek-V4.1-Flash export this site&rsquo;s engine runs.</li>
 </ul>
+<h2 id="derivatives">Model families and derivatives</h2>
+<p>Derivative models are grouped under their original model's family in the machine tables and in the <b>Model</b> filter chips, so the catalogue has fewer model groups. A derivative still has its own measured row when it has been run: the grouping changes only which family chip it belongs to (and the row hover names the base model as <code>derivative of ...</code>). The <code>family</code> and <code>derivative_of</code> fields in <code>machines.json</code> record the mapping.</p>
+<table>
+<tr><th>Original model / family</th><th>Derivative rows grouped with it</th></tr>
+<tr><td>Qwen4-35B-A3B (Qwen)</td><td>CORTEX (Qwen4-35B-A3B surgery); Looped-Qwen4-35B-A3B</td></tr>
+<tr><td>Qwen3.8-27B + Qwen3.6-27B (Qwen)</td><td>Matilda-Quokka-1-40B</td></tr>
+<tr><td>Qwen3.8-Flash-Next (Qwen)</td><td>Looped Qwen3.8-Flash-Next</td></tr>
+<tr><td>Qwen3.6-35B-A3B (Qwen)</td><td>Apex-35B-V1.0</td></tr>
+<tr><td>Qwen3.5-9B (Qwen)</td><td>Qwen3.5-9B Defiant</td></tr>
+<tr><td>Qwen3.5-4B (Qwen)</td><td>DeepSeek-V4-Pro-Qwen3.5-4B</td></tr>
+<tr><td>DeepSeek-V4.1-Flash-1214 (DeepSeek)</td><td>DeepSeek-V4.1-Flash-1214 Uncensored GSQ-RCO</td></tr>
+<tr><td>Inkling-2-Mini (Inkling)</td><td>Inkling-2-Mini-Uncensored (Q4_K / IQ3_S / IQ2_M), Inkling-2-Mini-Unbound v3 Q4_K_M, Inkling-2-Mini-Fast IQ4_NL, Inkling-2-Mini-Unlock PHOTON HierGen (CPU / Metal / bundle), Inkling-2-Mini-Unlock UD-Q4_K_XL, Inkling-2-Mini AD-IQ2_M + DSpark</td></tr>
+<tr><td>Muse Spark (not catalogued; Muse)</td><td>Muse Glimmer 30B</td></tr>
+</table>
+<p>Rows that are quantisations or engine variants of an upstream model (for example the Inkling-2-Mini NVFP4, MLX 4-bit and llama.cpp rows) already share the upstream family and are not derivatives.</p>
+
 <h2>What <i>GPU</i>, <i>CPU+GPU</i> and <i>SSD</i> mean in the machines table</h2>
 <p>The <b>runs</b> column says how a model runs on that machine, and the three labels are about <em>residency</em>, not about file size.</p>
 <ul>
