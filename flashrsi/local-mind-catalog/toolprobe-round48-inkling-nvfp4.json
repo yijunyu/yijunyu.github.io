@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-17 09:05:23 +0000",
+ "url": "http://127.0.0.1:8027",
+ "model": "Inkling-2-Mini-release",
+ "check_17x23": {
+  "pass": true,
+  "answer": "391",
+  "reasoning_present": true,
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 26,
+   "completion_tokens": 44,
+   "total_tokens": 70,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 37
+   }
+  }
+ },
+ "tool_call": {
+  "pass": true,
+  "calls": [
+   {
+    "name": "get_weather",
+    "arguments": "{\"city\":\"Paris\"}",
+    "parsed": {
+     "city": "Paris"
+    },
+    "valid": true
+   }
+  ],
+  "content": "",
+  "raw_tail": [
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498321,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"The\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" user\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" explicitly\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" asks\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" to\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" call\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" get\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"_\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"weather\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" with\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" city\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" Paris\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\".\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" Need\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" use\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" tool\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\".\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" Then\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" answer\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" based\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" on\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" result\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498322,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\".\"},\"finish_reason\":null}],\"usage\":null}",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498323,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_nnKAliE4jeHUPYHnXYwcpIls\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\"",
+   "data: {\"id\":\"chatcmpl-1797498321276\",\"object\":\"chat.completion.chunk\",\"created\":1797498323,\"model\":\"Inkling-2-Mini-release\",\"system_fingerprint\":\"mlx-serve\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}],\"usage\":null,\"timings\":{\"prompt_n\":123,\"cached_n\":0,\"prompt_ms\":343.948,\"prompt",
+   "data: [DONE]"
+  ]
+ },
+ "check_17x23_seconds": 1.74,
+ "tool_call_seconds": 2.19,
+ "seconds": 3.93,
+ "host_before": {
+  "load1": 3.89
+ },
+ "host_after": {
+  "load1": 3.74
+ }
+}

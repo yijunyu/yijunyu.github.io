@@ -1510,6 +1510,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the last m1u llama.cpp/ds4/mlx pick without Our-checks (Inkling-2-Mini NVFP4, mlx-serve 26.11.4) had no 17x23 or streaming tool-call probe recorded because the engine binary was not installed locally",
+      "attempts": [
+        {
+          "action": "Downloaded official mlx-serve v26.11.4 macos-arm64 binary tarball to /Volumes/Data/tools/mlx-serve-26.11.4 and added --extra-json pass-through to toolprobe.py. Paused inkling-2-mini 1M, acquired ultrahub lease, started mlx-serve --model /Volumes/Data/models/inkling-2/Inkling-2-Mini-release --serve --host 127.0.0.1 --port 8027; /v1/models reported id Inkling-2-Mini-release, loaded true, 19,526,019,168 B resident, capabilities chat/tool_use/streaming/vision. Ran toolprobe.py --model Inkling-2-Mini-release --out toolprobe-round48-inkling-nvfp4.json: 17x23 pass (391, 44 completion tokens incl 37 reasoning), tool_call pass (get_weather {\"city\":\"Paris\"}, valid JSON, empty content). Added probes to m1u Inkling-2-Mini NVFP4 row; C 61/61, 0 pick changes, internal-disk 40.6 GB.",
+          "rationale": "Duty 6 probe coverage for the m1u Inkling-2-Mini NVFP4 pick; its NVFP4 modelopt release is only readable by mlx-serve, so the official v26.11.4 binary was installed and served locally. Both checks pass on that engine.",
+          "predicted": {
+            "direction": "flat",
+            "from": 1.0,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C stays 1.000, pareto 0, internal-disk 40.6 GB; SECONDARY: Inkling-2-Mini NVFP4 passes 17x23 (391) and streaming get_weather tool call via mlx-serve 26.11.4; confidence 0.6. Prediction file prediction-round48.json."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C 61/61 = 1.000; pareto 0 pick changes; internal-disk 40.6 GB. mlx-serve 26.11.4 (official macos-arm64 release binary) serving /Volumes/Data/models/inkling-2/Inkling-2-Mini-release (modelopt NVFP4 19.5 GB, model id Inkling-2-Mini-release, capabilities chat/tool_use/streaming) on :8027: 17x23 = 391 (44 completion tokens incl 37 reasoning, finish stop), streaming get_weather {\"city\":\"Paris\"} valid JSON, empty content; both pass, m1u Inkling-2-Mini NVFP4 row probes set. toolprobe.py harness edit adds --extra-json merged into both payloads. Device lease taken with brief inkling pause, released, inkling restarted.",
+            "value": 1.0,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 48
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

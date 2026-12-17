@@ -41,7 +41,7 @@ def post(url, payload, key, timeout, stream=False):
     return resp
 
 
-def check_17x23(base, model, key, timeout, max_tokens=128):
+def check_17x23(base, model, key, timeout, max_tokens=128, extra=None):
     payload = {
         "model": model,
         "messages": [{"role": "user", "content": "What is 17*23? Reply with only the number."}],
@@ -49,6 +49,8 @@ def check_17x23(base, model, key, timeout, max_tokens=128):
         "temperature": 0,
         "chat_template_kwargs": {"enable_thinking": False},
     }
+    if extra:
+        payload.update(extra)
     try:
         r = post(base + "/v1/chat/completions", payload, key, timeout)
     except Exception as exc:
@@ -65,7 +67,7 @@ def check_17x23(base, model, key, timeout, max_tokens=128):
             "finish_reason": finish, "usage": r.get("usage")}
 
 
-def check_tool_stream(base, model, key, timeout, tool_choice="auto"):
+def check_tool_stream(base, model, key, timeout, tool_choice="auto", extra=None):
     payload = {
         "model": model,
         "stream": True,
@@ -88,6 +90,8 @@ def check_tool_stream(base, model, key, timeout, tool_choice="auto"):
         }],
         "chat_template_kwargs": {"enable_thinking": False},
     }
+    if extra:
+        payload.update(extra)
     try:
         resp = post(base + "/v1/chat/completions", payload, key, timeout, stream=True)
     except Exception as exc:
@@ -165,15 +169,24 @@ def main():
     ap.add_argument("--max-tokens", type=int, default=128,
                     help="output budget for the 17x23 probe")
     ap.add_argument("--tool-choice", choices=("auto", "required", "none"), default="auto")
+    ap.add_argument("--extra-json", default="{}", help="JSON object merged into both request payloads")
     ap.add_argument("--out")
     a = ap.parse_args()
     base = a.url.rstrip("/")
+    try:
+        extra = json.loads(a.extra_json or "{}")
+    except ValueError as exc:
+        print("toolprobe: bad --extra-json: %s" % exc, file=sys.stderr)
+        return 2
+    if not isinstance(extra, dict):
+        print("toolprobe: --extra-json must be an object", file=sys.stderr)
+        return 2
     started = time.time()
     before = host_state()
     t1 = time.time()
-    r1 = check_17x23(base, a.model, a.api_key, a.timeout, a.max_tokens)
+    r1 = check_17x23(base, a.model, a.api_key, a.timeout, a.max_tokens, extra)
     t2 = time.time()
-    r2 = check_tool_stream(base, a.model, a.api_key, a.timeout, a.tool_choice)
+    r2 = check_tool_stream(base, a.model, a.api_key, a.timeout, a.tool_choice, extra)
     t3 = time.time()
     rec = {
         "date": time.strftime("%Y-%m-%d %H:%M:%S %z"),

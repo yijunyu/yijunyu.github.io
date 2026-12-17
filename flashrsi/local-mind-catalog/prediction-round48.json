@@ -1,0 +1,34 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 48,
+ "written": "2026-12-17T04:0x UTC, BEFORE the Inkling-2-Mini NVFP4 mlx-serve probe ran and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Fill the Our-checks column for the m1u Inkling-2-Mini NVFP4 pick (t32k, engine mlx-serve 26.11.4, 18.2 GiB modelopt NVFP4 release at /Volumes/Data/models/inkling-2/Inkling-2-Mini-release, no probes). Download the official mlx-serve v26.11.4 macOS arm64 binary, serve the local NVFP4 release, and run toolprobe.py.",
+ "established_before_this_round_begins": [
+  "machines.json m1u row Inkling-2-Mini NVFP4: pick true, class t32k, 18.2 GiB, mlx-serve 26.11.4, 55.8 tok/s, no probes. The weights are /Volumes/Data/models/inkling-2/Inkling-2-Mini-release (model-00001-of-00001.safetensors 19,526,019,168 B, hf_quant_config modelopt NVFP4, mtp.safetensors 635 MB).",
+  "mlx-serve GitHub release v26.11.4 ships mlx-serve-bin-macos-arm64.tar.gz (98.4 MB); it reports 'mlx-serve 26.11.4 (fast)' and supports serving a local MLX model directory with --model DIR --serve.",
+  "Inkling-2-Mini NVFP4 is not a candidate in candidates-2026-12-17.json (the family slot is the base thinkingmachines/Inkling-2-Mini, already covered); the probe updates the m1u row only.",
+  "Host order: m1u is the fitting host; inkling-2-mini 1M is paused for the device-lease window with the owner's session approval and restarted afterwards."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "Inkling-2-Mini NVFP4 passes both catalogue checks through mlx-serve 26.11.4: greedy 17x23 answers 391 and a streaming /v1/chat/completions request with a get_weather tool returns a parsed tool_calls delta with valid JSON city Paris",
+   "why": "mlx-serve 26.11.4 serves the modelopt NVFP4 release directly and implements the model's draft/thinking handling; its OpenAI-compatible API supports chat completions.",
+   "confidence": 0.6,
+   "falsifier": "mlx-serve fails to load the modelopt NVFP4 checkpoint, or the tool probe returns plain text/no parsed tool_calls (which would mean the pick fails duty 6 or needs a different engine config), or 17x23 is not 391."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 40.6 GB unchanged; m1u Inkling-2-Mini NVFP4 row gains probes if P1 passes",
+   "why": "no candidate/row rate changes; probe result only.",
+   "confidence": 0.9
+  }
+ ],
+ "harness_edit": {
+  "what": "toolprobe.py gains --extra-json JSON merged into both request payloads (for server-specific options such as reasoning_effort or chat_template_kwargs), default {}.",
+  "why": "servers differ in how they accept reasoning/template options; the explicit pass-through keeps the same probe usable across llama-server, ds4-server and mlx-serve without editing the script each time."
+ },
+ "measurement_plan": "Download mlx-serve v26.11.4 macos-arm64 tarball to /Volumes/Data/tools/mlx-serve-26.11.4. Pause inkling-2-mini 1M, acquire ultrahub slot 1, start mlx-serve --model /Volumes/Data/models/inkling-2/Inkling-2-Mini-release --serve --host 127.0.0.1 --port 8027 (plus logging), wait readiness, resolve the served model name from /v1/models, run toolprobe.py --url http://127.0.0.1:8027 --model <name> --extra-json ... --out toolprobe-round48-inkling-nvfp4.json, stop the server, release the lease, restart inkling, update row/provenance/sim, kpi/pareto."
+}
