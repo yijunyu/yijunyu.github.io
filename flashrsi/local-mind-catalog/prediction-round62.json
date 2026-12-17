@@ -1,0 +1,33 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 62,
+ "written": "2026-12-17T07:2x UTC, BEFORE inspecting m4mini memory/processes/weights and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Attack the now-reachable m4mini (`ssh Yijuns-Mac-mini.local`): collect a reproducible readiness record (memory/swap, top RSS processes, listening ports, disk free, Qwen3-4B / llama.cpp paths) and, if the resident Inkling/other service leaves enough memory for a bounded Qwen3-4B probe, run the toolprobe checks for the m4mini Qwen3-4B row; otherwise record the exact memory obstacle without disturbing the resident service.",
+ "established_before_this_round_begins": [
+  "C = 61/61 = 1.000; pareto 0; internal-disk 31.0 GB; coverage, internal-disk and pick-probe-qwen38-strata exhausted; open cells other-host-probes and new-candidate-discovery.",
+  "Round 60/61: m4mini ssh Yijuns-Mac-mini.local rc 0 (reachable); m2max = mac-3 currently host down; discovery only derivative LoyalAI/loyal-6gb.",
+  "m4mini box in local-mind/machines.json is M4 mini 16 GB; its Qwen3-4B llama.cpp row (36.2 tok/s, 40k ctx) has no proxies/probes; the obstacle evidence says m4mini has Inkling tool_call missing and Qwen3-4B unprobed with tight memory (inkling resident)."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "The m4mini readiness probe records a 16 GB M4 mini with a resident Inkling server/process; free/reclaimable memory is tight (likely under ~4 GiB free plus swap), so a Qwen3-4B probe either cannot be run safely beside the resident service (record the exact memory obstacle and next action) or, if enough headroom and weights exist, a bounded llama.cpp probe of Qwen3-4B is run and passes both checks (17x23=391; streaming get_weather {\"city\":\"Paris\"}) with a note.",
+   "why": "16 GB unified memory with an 8.5-8.7 GB Inkling GGUF resident leaves little for a second llama-server; weights and binary paths are not yet confirmed on m4mini.",
+   "confidence": 0.5,
+   "falsifier": "the readiness record shows ample memory and working Qwen3-4B weights and the probe fails, or the host becomes unreachable."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 31.0 GB unchanged.",
+   "why": "only remote readiness/possible probe on an existing pick row; no candidate, rate or internal-disk change.",
+   "confidence": 0.95
+  }
+ ],
+ "harness_edit": {
+  "what": "new flashrsi/local-mind-catalog/mini_probe.py: ssh to `mini` (Yijuns-Mac-mini.local) and record hostname/macOS/arch/RAM, vm_stat, sysctl vm.swapusage, top PhysMem/load, top-RSS processes, listening TCP ports, disk free, llama-server path, and Qwen3-4B weight paths as JSON; with --command allows one bounded remote command.",
+  "why": "other-host-probes needs an executable, repeatable readiness record for the reachable m4mini before deciding whether a probe can run beside the resident Inkling service."
+ },
+ "measurement_plan": "Write prediction; create mini_probe.py; pause inkling, acquire ultrahub lease, run mini_probe.py; inspect JSON; if safe headroom + Qwen3-4B weights + llama-server exist, run a bounded probe (llama-server on m4mini port 8191 or a free port, toolprobe via ssh tunnel) and attach probes to the m4mini Qwen3-4B row; otherwise record exact obstacle in PLAN/evidence. Release lease, restart inkling, kpi/pareto, sim record, commit."
+}
