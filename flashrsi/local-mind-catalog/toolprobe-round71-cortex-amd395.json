@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-17 17:50:14 +0000",
+ "url": "http://127.0.0.1:18198",
+ "model": "CORTEX",
+ "seed": 42,
+ "check_17x23": {
+  "pass": true,
+  "answer": "391",
+  "reasoning_present": false,
+  "finish_reason": "stop",
+  "model": "CORTEX",
+  "id": "chatcmpl-rXoHSIzHYCf7WzalFywDrjd69t4Mlkr3",
+  "system_fingerprint": "b1-aa16847",
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 38,
+   "total_tokens": 42,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  }
+ },
+ "tool_call": {
+  "pass": true,
+  "calls": [
+   {
+    "name": "get_weather",
+    "arguments": "{\"city\":\"Paris\"}",
+    "parsed": {
+     "city": "Paris"
+    },
+    "valid": true
+   }
+  ],
+  "content": "",
+  "model": "CORTEX",
+  "finish_reason": "tool_calls",
+  "system_fingerprint": "b1-aa16847",
+  "usage": null,
+  "raw_tail": [
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":null}}],\"created\":1797529813,\"id\":\"chatcmpl-TFwCywLdB0CIyjUZrHTxDDcjwzwYW80m\",\"model\":\"CORTEX\",\"system_fingerprint\":\"b1-aa16847\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"KwkSSuKZPUwt7aoAZa111TJvJnLWdaz9\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"{\"}}]}}],\"created\":1797529813,\"id\":\"chatcmpl-TFwCywLdB0CIyjUZrHTxDDcjwzwYW80m\",\"model\":\"CORTEX\",\"system_fingerpr",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"city\\\":\"}}]}}],\"created\":1797529813,\"id\":\"chatcmpl-TFwCywLdB0CIyjUZrHTxDDcjwzwYW80m\",\"model\":\"CORTEX\",\"system_fingerprint\":\"b1-aa16847\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"Paris\"}}]}}],\"created\":1797529813,\"id\":\"chatcmpl-TFwCywLdB0CIyjUZrHTxDDcjwzwYW80m\",\"model\":\"CORTEX\",\"system_fingerprint\":\"b1-aa16847\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"\"}}]}}],\"created\":1797529813,\"id\":\"chatcmpl-TFwCywLdB0CIyjUZrHTxDDcjwzwYW80m\",\"model\":\"CORTEX\",\"system_fingerprint\":\"b1-aa16847\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"}\"}}]}}],\"created\":1797529813,\"id\":\"chatcmpl-TFwCywLdB0CIyjUZrHTxDDcjwzwYW80m\",\"model\":\"CORTEX\",\"system_fingerprint\":\"b1-aa16847\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"delta\":{}}],\"created\":1797529814,\"id\":\"chatcmpl-TFwCywLdB0CIyjUZrHTxDDcjwzwYW80m\",\"model\":\"CORTEX\",\"system_fingerprint\":\"b1-aa16847\",\"object\":\"chat.completion.chunk\",\"timings\":{\"cache_n\":0,\"prompt_n\":190,\"prompt_ms\":1097.093,\"prompt_per_toke",
+   "data: [DONE]"
+  ]
+ },
+ "check_17x23_seconds": 0.59,
+ "tool_call_seconds": 2.1,
+ "seconds": 2.69,
+ "host_before": {
+  "load1": 2.64
+ },
+ "host_after": {
+  "load1": 2.59
+ },
+ "note": "amd395 (Ryzen AI Max+ 395, CPU only 16 threads); patched llama.cpp b13085 aa16847 + Maincode quokka patch; CORTEX GGUF shards 10,948,032 + 27,989,660,224 + 4,897,230,240 bytes (MIT derivative of Qwen4-35B-A3B by unifiedenergy11, base_model tag Qwen4-35B-A3B-Q4_K_M); -ngl 0 -c 8192 --jinja --temp 1.0 --top-p 0.95 --top-k 20; enable_thinking=false; custom 7-organ CORTEX runtime demo-suite passed separately"
+}

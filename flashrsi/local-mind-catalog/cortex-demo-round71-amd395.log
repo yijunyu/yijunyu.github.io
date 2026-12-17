@@ -1,0 +1,29 @@
+[CORTEX] Loading Qwen4-35B-A3B vocab, token_embd.weight & output.weight from GGUF...
+[CORTEX] Loaded vocab=248320, delim_ids=949 (2.0s)
+=== LIVE DEMO 1/4 ===
+USER> What is the capital of Japan? Answer in one short sentence.
+
+[CORTEX TELEMETRY] Organs=NONE (Quiet Chat: 0.000000b KL) | Mode=DIRECT_RESIDUAL | Arbiter=1.000 | Organ7Pressure=0.001 | 862ms
+CORTEX> The capital of Japan is Tokyo.
+
+=== LIVE DEMO 2/4 ===
+USER> Elena deploys a delivery drone at map grid (1, -1) initially pointing North. First it turns right 90 degrees. Second it moves forward 2 steps. Third it turns left 90 degrees. Fourth it moves forward 1 step. Fifth it turns around 180 degrees. Sixth it moves forward 3 steps. What is the drone's final heading and (x, y) coordinates?
+
+[CORTEX TELEMETRY] Organs=organ4_se2_discovered | Mode=ACTIVE_PERCEPTION_SE2 | Arbiter=0.991 | Organ7Pressure=0.000 | 10516ms
+[VERIFIED STATE  ] {'x': 3, 'y': -3, 'heading': 'South'}
+CORTEX> Based on the CORTEX anatomical computation, the final position is x = 3, y = -3, and the heading is South.
+
+=== LIVE DEMO 3/4 ===
+USER> At a charity gala, the golden key begins sealed inside velvet. First the host swaps velvet and cedar. Next they swap cedar and prism. Third they swap prism and velvet. Fourth they swap velvet and cedar. Which container holds the key now?
+
+[CORTEX TELEMETRY] Organs=organ_perm | Mode=ACTIVE_PERCEPTION_SWAP | Arbiter=1.000 | Organ7Pressure=0.000 | 6107ms
+[VERIFIED STATE  ] cedar
+CORTEX> The CORTEX verified result is: **cedar**.
+
+=== LIVE DEMO 4/4 ===
+USER> In a plant audit, sensor alpha is True and sensor beta is False. Relay gamma equals alpha XOR beta. Safety relay delta is NOT gamma. Valve omega equals delta AND alpha. What is the final True or False state of omega?
+
+[CORTEX TELEMETRY] Organs=organ_bool | Mode=ACTIVE_PERCEPTION_BOOL | Arbiter=1.000 | Organ7Pressure=0.000 | 6359ms
+[VERIFIED STATE  ] False
+CORTEX> Based on the available information, the statement is **False**.
+
