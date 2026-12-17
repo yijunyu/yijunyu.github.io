@@ -1696,6 +1696,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the last amd395 pick row without Our-checks (Muse Glimmer 30B) had no probe, and its row's 15.6 GB ROCm file/ROCm server were not on amd while a same-model 16.76 GB kquant file existed on the studio",
+      "attempts": [
+        {
+          "action": "Added --note to toolprobe.py and recorded it in the JSON output. Copied /Volumes/Data/offload/muse-glimmer-30B-kquant-17gb.gguf (16,756,681,056 B) to amd:/data/gguf. Took ultrahub lease briefly; on amd started temporary Vulkan llama-server on 127.0.0.1:8033 --alias Muse-Glimmer-30B -ngl 99 -c 8192 --jinja, forwarded local 18098 -> amd 8033, ran toolprobe.py --model Muse-Glimmer-30B --note ... --out toolprobe-round54-muse-amd.json: 17x23 pass (391, reasoning present, finish stop), tool_call pass (get_weather {\"city\":\"Paris\"}, finish tool_calls), fingerprint b1-3173a56. Added probes to amd395 Muse Glimmer 30B row; C 61/61, 0 pick changes, internal-disk 31.6 GB; stopped server/tunnel, released lease.",
+          "rationale": "Duty 6 probe coverage for the remaining amd395 pick; no ROCm llama-server binary or 15.6 GB file exists on amd, so the available 16.76 GB same-model kquant file was probed on the Vulkan llama-server and the condition difference recorded in both the probe note and row note. Both checks pass on the model.",
+          "predicted": {
+            "direction": "flat",
+            "from": 1.0,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C stays 1.000, pareto 0, internal-disk 31.6 GB; SECONDARY: amd395 Muse Glimmer 30B passes 17x23 (391) and streaming get_weather tool call on Vulkan llama-server (16.76 GB kquant file); confidence 0.7. Prediction file prediction-round54.json."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C 61/61 = 1.000; pareto 0 pick changes; internal-disk 31.6 GB. Copied muse-glimmer-30B-kquant-17gb.gguf (16,756,681,056 B) to amd:/data/gguf; temporary Vulkan llama-server (fingerprint b1-3173a56) on :8033 probed through ssh tunnel seed 42: 17x23 = 391 (reasoning present, finish stop), streaming get_weather {\"city\":\"Paris\"} valid JSON, empty content, finish tool_calls; both pass, amd395 Muse Glimmer 30B row probes set. Note recorded: row's 15.6 GB ROCm llama-bench file not on amd, no ROCm llama-server binary installed; probe used 16.76 GB kquant file on Vulkan server. toolprobe.py harness edit adds --note. Ultrahub lease taken briefly, released; amd server/tunnel stopped; inkling restarted (n_ctx 1048576).",
+            "value": 1.0,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 54
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

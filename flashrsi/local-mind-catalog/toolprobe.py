@@ -187,6 +187,7 @@ def main():
     ap.add_argument("--tool-choice", choices=("auto", "required", "none"), default="auto")
     ap.add_argument("--extra-json", default="{}", help="JSON object merged into both request payloads")
     ap.add_argument("--out")
+    ap.add_argument("--note", default=None, help="free-text condition note recorded in the output")
     a = ap.parse_args()
     base = a.url.rstrip("/")
     try:
@@ -216,6 +217,7 @@ def main():
         "seconds": round(time.time() - started, 2),
         "host_before": before,
         "host_after": host_state(),
+        "note": a.note,
     }
     if a.out:
         try:

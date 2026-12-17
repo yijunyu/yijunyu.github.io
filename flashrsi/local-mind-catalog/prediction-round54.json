@@ -1,0 +1,34 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 54,
+ "written": "2026-12-17T05:0x UTC, BEFORE the Muse Glimmer transfer/probe and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "The amd395 Muse Glimmer 30B pick row (llama.cpp ROCm llama-bench, 15.6 GB, 11.5 tok/s) has no Our-checks probe; amd has no Muse GGUF and no ROCm llama-server binary, but the studio has the 16.76 GB kquant GGUF probed on m1u (round 44) and amd has a Vulkan llama-server. Copy the file to amd and probe it there with the Vulkan server, noting the engine difference.",
+ "established_before_this_round_begins": [
+  "machines.json amd395 row Muse Glimmer 30B: pick true, 15.6 GB, engine llama.cpp ROCm (llama-bench), 11.5 tok/s, no probes. m1u row (16.8 GB, llama.cpp) passed both checks in round 44 on the 16,756,681,056 B kquant GGUF at /Volumes/Data/offload/muse-glimmer-30B-kquant-17gb.gguf.",
+  "amd /data/gguf has no Muse Glimmer file (605 GB free); its llama-server builds are Vulkan (build 3173a56); no ROCm llama-server binary found.",
+  "Muse Glimmer 30B is not in candidates-2026-12-17; probe updates the amd395 row only.",
+  "Ultrahub device lease is taken briefly with an inkling pause and released; the probe runs on amd."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "amd395 Muse Glimmer 30B (16.76 GB kquant GGUF, Vulkan llama-server) passes both catalogue checks: greedy 17x23 answers 391 and a streaming get_weather request returns a parsed tool_calls delta with valid JSON city Paris",
+   "why": "same GGUF passed both checks on m1u llama-server Metal in round 44; amd Vulkan llama-server parsed tool_calls for three other models in rounds 51-53.",
+   "confidence": 0.7,
+   "falsifier": "17x23 not 391, no parsed tool_calls delta, or Vulkan server fails to load the 16.76 GB file."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 31.6 GB unchanged; amd395 Muse Glimmer 30B row gains probes (note: probe ran the 16.76 GB file on Vulkan llama-server, not the row's 15.6 GB ROCm llama-bench file)",
+   "why": "no coverage/rate/pick input changes; probe only; file goes to amd /data not studio internal disk.",
+   "confidence": 0.85
+  }
+ ],
+ "harness_edit": {
+  "what": "toolprobe.py gains --note TEXT recorded as note in the JSON output.",
+  "why": "a probe record should keep the conditions that differ from the row (file, engine/backend, host) rather than relying on an external commit message."
+ },
+ "measurement_plan": "Take ultrahub lease briefly (pause/restart inkling). scp /Volumes/Data/offload/muse-glimmer-30B-kquant-17gb.gguf to amd:/data/gguf/; start temporary Vulkan llama-server on amd 127.0.0.1:8033 --alias Muse-Glimmer-30B -ngl 99 -c 8192 --jinja -np 1; tunnel local 18098 -> amd 8033; wait health 200; run toolprobe.py --url http://127.0.0.1:18098 --model Muse-Glimmer-30B --note '...' --out toolprobe-round54-muse-amd.json; stop server/tunnel; release lease; update row/provenance/sim; kpi/pareto."
+}
