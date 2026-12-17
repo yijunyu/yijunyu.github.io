@@ -1231,6 +1231,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "a frozen discovery list can exclude a model's derivatives by citing the upstream model as already on the list while omitting the upstream model itself, so the denominator is too small and the coverage KPI flatters itself",
+      "attempts": [
+        {
+          "action": "Re-ran discovery on 2026-12-17 over the HF API (text-generation trending/likes/downloads top 100 each, image-text-to-text trending top 60 and newest 60, plus all repos created since 2026-12-14). Found three qualifying upstream models missing from candidates-2026-12-15.json: Qwen/Qwen4-35B-A3B (10,170 likes; named in the 2026-12-15 exclusions as a candidate already on the list while absent from candidates), openbmb/MiniCPM5-15B-A2.5B and XingChen-AGI/Xing4.1-Preview. Wrote the new dated freeze candidates-2026-12-17.json (61 candidates) adding them, recording Qwen4-35B-A3B as already covered by existing m1u unsloth-GGUF rows and the other two as uncovered, with fit blocks (MiniCPM5 Q4_K_M 9.1 GB; Xing4.1 NVFP4 184.2 GB / FP8 296.1 GB / BF16 572.0 GB), published coding cells for Xing4.1 (TB 2.1 80.8, TB 4.0 28.7, SWE-Bench Pro V2 Hard51 74.5), and exclusions for new derivatives (LoyalAI/loyal-6gb, prism-ml/Ternary-Bonsai-2.5-27B-GGUF, unsloth 1214 GGUF, Qwen4 variants). Added discovery rule round39_edit: any model cited as 'a candidate already on the list' in an exclusion must itself appear in candidates or be added in the same freeze. kpi.py: C 58/58 = 1.000 -> 59/61 = 0.967; pareto.py: 0 pick changes; internal-disk weights unchanged 46.9 GB.",
+          "rationale": "Coverage C is only meaningful if the frozen denominator is honest. The 2026-12-15 freeze omitted Qwen4-35B-A3B (a 10k-like upstream Qwen release from 2026-12-03) even while excluding its derivatives 'as variants of a candidate already on the list (Qwen4-35B-A3B)', and also missed MiniCPM5-15B-A2.5B (1,434 likes, official GGUF/MLX packs) and Xing4.1-Preview (1,297 likes, agentic 286B). Re-freezing with the three added moves C from a flattering 1.000 to the truthful 59/61 = 0.967: Qwen4-35B-A3B is covered by rows already on the page, the two others are genuinely uncovered. The new rule makes the exclusion-list cross-check explicit so this cannot recur. No pick changes and no weights moved.",
+          "predicted": {
+            "direction": "down",
+            "from": 1.0,
+            "magnitude": "-0.033",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: on the new dated freeze candidates-2026-12-17.json (61 candidates), C falls 58/58 = 1.000 -> 59/61 = 0.967 (-0.033): Qwen/Qwen4-35B-A3B is covered by existing m1u rows (already measured on unsloth quantisations), openbmb/MiniCPM5-15B-A2.5B and XingChen-AGI/Xing4.1-Preview are uncovered. Confidence 0.85. SECONDARY: the fall is the freeze telling the truth (two upstream models were missed while one, Qwen4-35B-A3B, was cited as a candidate already on the list in the exclusions while absent from candidates). SECONDARY: pareto.py 0 pick changes and internal-disk weights unchanged 46.9 GB, confidence 0.9. Prediction file prediction-round39.json."
+          },
+          "observed": {
+            "delta": "-0.033",
+            "metric": "C = covered/candidates",
+            "note": "C 1.000 (58/58 on 2026-12-15) -> 59/61 = 0.967 on the new 2026-12-17 freeze, as predicted. Discovery on 2026-12-17 over HF API (text-generation trending/likes/downloads top 100, image-text-to-text top 60 trending and newest, 181 repos created since 2026-12-14) found no new qualifying upstream model created after 2026-12-15, but three qualifying upstream models missed by the 2026-12-15 freeze: Qwen/Qwen4-35B-A3B (2026-12-03, 10,170 likes, 355,962 downloads; the 2026-12-15 exclusions called it a candidate already on the list while it was not in candidates), openbmb/MiniCPM5-15B-A2.5B (2026-11-18, 1,434 likes, 69,041 downloads; official GGUF Q4_K_M 9.1 GB and MLX packs exist) and XingChen-AGI/Xing4.1-Preview (2026-11-25, 1,297 likes, 20,031 downloads; 286.5B params, smallest published export NVFP4 184.2 GB, FP8 296.1 GB, BF16 572.0 GB). Qwen4-35B-A3B is counted covered by existing m1u rows (unsloth GGUF, llama.cpp 61.0 tok/s, MTP 70.7 tok/s); the other two are uncovered. New derivatives excluded, not added: LoyalAI/loyal-6gb (base_model Qwen/Qwen3.8-27B), prism-ml/Ternary-Bonsai-2.5-27B-GGUF (base_model Qwen/Qwen3.8-27B), unsloth/DeepSeek-V4.1-Flash-1214-GGUF and Qwen4-35B-A3B variants. Harness edit: new dated freeze candidates-2026-12-17.json plus discovery rule round39_edit: any model named as 'a candidate already on the list' inside an exclusion must itself appear in candidates or be added in the same freeze. pareto.py reports 0 pick changes; internal-disk weights 46.9 GB unchanged. Device lease acquired by briefly pausing the manually-restarted inkling-2-mini 1M server and restarted immediately; no GPU measurement this round.",
+            "value": 0.967,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 39
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

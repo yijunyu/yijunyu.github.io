@@ -1,0 +1,42 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 39,
+ "written": "2026-12-17T01:0x UTC, AFTER the read-only discovery scan and BEFORE any kpi.py run on the new freeze, BEFORE any pareto.py run and BEFORE the new candidates file was written",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (new dated freeze written in this round; supersedes candidates-2026-12-15)",
+ "question": "C is at 58/58 = 1.000 on the 2026-12-15 freeze. Run discovery duty 1 again (HF trending / likes / downloads top lists, text-generation and image-text-to-text, plus releases since 2026-12-14) and check the frozen list against the rule rather than trusting it.",
+ "established_before_this_round_begins": [
+  "Discovery scan on 2026-12-17 over HF API: text-generation sort=trendingScore / likes / downloads (limit 100 each) and image-text-to-text sort=trendingScore (60) and createdAt (60), plus createdAt >= 2026-12-14 (181 repos).",
+  "The scan found THREE qualifying upstream models absent from the 2026-12-15 frozen candidates: Qwen/Qwen4-35B-A3B (created 2026-12-03, 10,170 likes, 355,962 downloads, Apache-2.0, Qwen4MoeForConditionalGeneration, 1M ctx, multimodal), openbmb/MiniCPM5-15B-A2.5B (created 2026-11-18, 1,434 likes, 69,041 downloads, Apache-2.0, MiniCPM5MoEForCausalLM, 524,288 ctx, official GGUF/MLX packs), XingChen-AGI/Xing4.1-Preview (created 2026-11-25, 1,297 likes, 20,031 downloads, Apache-2.0, DeepseekV32ForCausalLM-style 285-286B model, 1M ctx, agentic card with TB 2.1 80.8 / TB 4.0 28.7 / SWE-Bench Pro V2 Hard51 74.5).",
+  "Qwen4-35B-A3B is especially a defect of the 2026-12-15 freeze, not just a new arrival: that freeze EXCLUDED dozens of Qwen4-35B-A3B derivative uploads with the reason 'a derivative fine-tune or re-quantisation of a candidate already on the list (Qwen4-35B-A3B, Qwen3.5-9B)', yet Qwen4-35B-A3B itself is not among the 58 candidates and is not in excluded. It should have been caught by the same cross-check now written into the discovery rules.",
+  "machines.json already carries measured Qwen4-35B-A3B rows on m1u (llama.cpp 61.0 tok/s, MTP 70.7 tok/s, among others, on unsloth Qwen4-35B-A3B-GGUF quantisations) and gb10 (Magnitude 74 tok/s, upstream figure), so Qwen4-35B-A3B is covered by existing rows of the same upstream model.",
+  "New derivative uploads since the 2026-12-15 freeze are excluded, not added: LoyalAI/loyal-6gb (likes 270, created 2026-12-16) is a ternary GGUF quantisation of Qwen/Qwen3.8-27B (its own base_model tag), prism-ml/Ternary-Bonsai-2.5-27B-GGUF is base_model Qwen/Qwen3.8-27B, unsloth/DeepSeek-V4.1-Flash-1214-GGUF is a quantisation of the covered 1214 candidate, and the Qwen4-35B-A3B variants (AtomicChat/SC117/obliteratus/etc.) remain derivatives of Qwen4-35B-A3B.",
+  "No new qualifying upstream model was created after 2026-12-15; the newest qualifying upstream finds are the three missed models above."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "On the new freeze candidates-2026-12-17.json (61 candidates), C falls from 58/58 = 1.000 to 59/61 = 0.967 (-0.033): Qwen4-35B-A3B is covered by existing m1u rows, while MiniCPM5-15B-A2.5B and Xing4.1-Preview are uncovered",
+   "why": "the frozen rule counts a measured row of the same upstream model (any quantisation of its weights) on a machine it fits; Qwen4-35B-A3B has measured m1u rows on unsloth GGUFs of the official weights, the other two have no measured row anywhere on this farm. The fall is the freeze telling the truth, not a regression.",
+   "confidence": 0.85,
+   "falsifier": "a reading under which Qwen4-35B-A3B is already covered by the 2026-12-15 freeze (it is not in its candidates) or a different count of new candidates."
+  },
+  {
+   "id": "P2",
+   "claim": "Qwen4-35B-A3B counts as covered, and the two new uncovered candidates are MiniCPM5-15B-A2.5B and Xing4.1-Preview; both are added with coverage_baseline = not covered and their fit blocks",
+   "why": "m1u rows for Qwen4-35B-A3B exist in machines.json (source_url unsloth/Qwen4-35B-A3B-GGUF; measured 61.0 tok/s decode via llama.cpp, 32.76 GiB, gpu); MiniCPM5-15B-A2.5B has no m1u rows (only the unrelated MiniCPM-V 4.7 35B-A3B is rowed); Xing4.1-Preview has no rows at all.",
+   "confidence": 0.9
+  },
+  {
+   "id": "P3",
+   "claim": "pareto.py reports 0 pick changes from the new freeze, and the internal-disk weights KPI stays 46.9 GB",
+   "why": "the three added candidates have no measured rows yet (Qwen4's existing rows already went through pareto before), and no weights were moved or downloaded in this round.",
+   "confidence": 0.9
+  }
+ ],
+ "harness_edit": {
+  "what": "a new dated freeze flashrsi/local-mind-catalog/candidates-2026-12-17.json (61 candidates) written from the 2026-12-15 file: adds Qwen/Qwen4-35B-A3B, openbmb/MiniCPM5-15B-A2.5B, XingChen-AGI/Xing4.1-Preview; adds the missed-candidate note and the exclusion of new derivatives (LoyalAI/loyal-6gb and prism-ml/Ternary-Bonsai-2.5-27B-GGUF as Qwen3.8-27B quantisations, unsloth 1214 GGUF as a quantisation of the covered 1214 candidate); and adds a discovery rule: any model named as 'a candidate already on the list' inside an exclusion must itself appear in candidates — or be added in the same freeze. This is a discovery-list edit (the role's duty-7 harness edit class).",
+  "why": "the 2026-12-15 freeze excluded Qwen4-35B-A3B derivatives by citing Qwen4-35B-A3B as already on the list, while omitting the upstream model itself. A frozen list that can hide a 10k-like upstream model behind its own exclusion text makes the denominator wrong and the KPI flattering by one covered model and two uncovered ones. The rule is now explicit so a later freeze cannot repeat it."
+ },
+ "measurement_plan": "No GPU measurement in this round: HF API discovery reads (already established above), write the new freeze, run kpi.py and pareto.py, record. The device-lease gate still applies to the round; pause the detached inkling-2-mini 1M server on :8022 for a few seconds to acquire the ultrahub slot 1 lease, restart it immediately, do the discovery work, release the lease."
+}
