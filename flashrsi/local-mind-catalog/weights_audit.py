@@ -75,7 +75,10 @@ def main():
             except OSError:
                 continue
     linked.sort(key=lambda e: -e["size_gb"])
+    ext_total = sum(int(round(e["size_gb"] * 1e9)) for e in linked)
     print(json.dumps({"files": entries, "total_gb": round(total / 1e9, 1),
+                      "external_count": len(linked),
+                      "external_total_gb": round(ext_total / 1e9, 1),
                       "external_symlinks": linked}, indent=1))
     return 0
 

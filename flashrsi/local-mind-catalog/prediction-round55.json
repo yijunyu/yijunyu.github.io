@@ -1,0 +1,26 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 55,
+ "written": "2026-12-17T05:1x UTC, BEFORE the mmproj move and BEFORE kpi.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "The internal-disk secondary KPI is 31.6 GB across 7 files; six are production/pick weights that belong on internal NVMe, while the 0.62 GB qwen38/mmproj-Qwen3.8-Flash-Next-Q8_0.gguf vision projector is not a pick's resident weights and not held open. Move it to /Volumes/Data/models/qwen38 with a verified copy and symlink, and make weights_audit report externalised bytes as a summary.",
+ "established_before_this_round_begins": [
+  "weights_audit.py lists 7 internal files / 31.6 GB: production Inkling GGUF 8.67 GB; Inkling MLX 4-bit pick 17.3 GB (4 shards); Qwen3-8B pick 5.03 GB; qwen38 mmproj 0.62 GB. None open in lsof except production Inkling.",
+  "The Qwen3.8-Flash-Next pick's measured weights are the Strata 88.8 GB GGUF on /Volumes/Data; the mmproj is an auxiliary vision projector path under ~/models/qwen38, not pick weight memory under duty 4's exception.",
+  "No LaunchAgent/config references qwen38/mmproj; the original path remains usable through a symlink after the move."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes; internal-disk weights fall from 31.6 GB to about 31.0 GB (-0.62 GB) with the mmproj moved to /Volumes/Data/models/qwen38 and symlinked back",
+   "why": "0.62 GB >100 MB regular file leaves the counted path; symlinks are excluded by find -type f.",
+   "confidence": 0.9
+  }
+ ],
+ "harness_edit": {
+  "what": "weights_audit.py output gains external_total_gb and external_count summary fields beside total_gb (summing >100 MB symlinks resolving to /Volumes/Data).",
+  "why": "tiered storage now has 10 externalised links; a total makes the internal-vs-external split auditable from one audit run."
+ },
+ "measurement_plan": "Acquire ultrahub lease with brief inkling pause/restart. cp ~/models/qwen38/mmproj-Qwen3.8-Flash-Next-Q8_0.gguf to /Volumes/Data/models/qwen38/, verify sha256, replace source with symlink; rerun weights_audit.py and kpi.py/pareto.py; record; release lease."
+}

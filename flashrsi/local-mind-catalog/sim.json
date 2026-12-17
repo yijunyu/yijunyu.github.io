@@ -1727,6 +1727,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the internal-disk secondary KPI still counted a 0.62 GB auxiliary vision projector on / although its pick's weight file lives on /Volumes/Data and the projector is not pick resident memory, and the weight audit had no externalised-bytes summary",
+      "attempts": [
+        {
+          "action": "Extended weights_audit.py with external_count and external_total_gb. Acquired ultrahub lease with brief inkling pause; copied ~/models/qwen38/mmproj-Qwen3.8-Flash-Next-Q8_0.gguf to /Volumes/Data/models/qwen38/, verified sha256, deleted source and left symlink at original path. kpi.py internal-disk weights 31.6 GB -> 31.0 GB; audit 6 internal files / 31.0 GB, 10 external links / 56.1 GB. C 61/61, pareto 0; released lease, inkling restarted.",
+          "rationale": "Duty 4's exception keeps pick weights on internal disk when they fit; the mmproj is an auxiliary vision projector for the Qwen3.8-Flash-Next row whose measured pick weights are the 88.8 GB Strata GGUF on /Volumes/Data, so externalising 0.62 GB with a preserved symlink is consistent with the rule. The audit summary makes internal vs external bytes visible.",
+          "predicted": {
+            "direction": "flat",
+            "from": 1.0,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C stays 1.000, pareto 0; SECONDARY: internal-disk weights fall 31.6 GB -> about 31.0 GB (-0.62 GB) by moving the qwen38 mmproj with verified copy + symlink; confidence 0.9. Prediction file prediction-round55.json."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C 61/61 = 1.000; pareto 0 pick changes. Moved qwen38/mmproj-Qwen3.8-Flash-Next-Q8_0.gguf (0.62 GB, sha256 b2e9b5e4...a9dad) to /Volumes/Data/models/qwen38/ with verified cp + symlink; internal-disk weights 31.6 GB -> 31.0 GB; 6 internal files remain (production Inkling GGUF, Inkling MLX 4-bit pick shards, Qwen3-8B pick). weights_audit adds external_count 10 / external_total_gb 56.1 summaries. Device lease taken briefly, released; inkling restarted (n_ctx 1048576).",
+            "value": 1.0,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 55
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
