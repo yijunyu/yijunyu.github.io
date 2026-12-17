@@ -45,7 +45,7 @@ def check_17x23(base, model, key, timeout):
     payload = {
         "model": model,
         "messages": [{"role": "user", "content": "What is 17*23? Reply with only the number."}],
-        "max_tokens": 64,
+        "max_tokens": 128,
         "temperature": 0,
         "chat_template_kwargs": {"enable_thinking": False},
     }
@@ -55,13 +55,14 @@ def check_17x23(base, model, key, timeout):
         return {"pass": False, "answer": None, "error": str(exc)}
     try:
         msg = r["choices"][0]["message"]
+        finish = r["choices"][0].get("finish_reason")
         text = (msg.get("content") or "").strip()
         reasoning = (msg.get("reasoning_content") or "").strip()
     except Exception as exc:
         return {"pass": False, "answer": None, "error": "bad response: %s" % exc, "raw": r}
     ok = "391" in text
     return {"pass": ok, "answer": text[:200], "reasoning_present": bool(reasoning),
-            "usage": r.get("usage")}
+            "finish_reason": finish, "usage": r.get("usage")}
 
 
 def check_tool_stream(base, model, key, timeout):

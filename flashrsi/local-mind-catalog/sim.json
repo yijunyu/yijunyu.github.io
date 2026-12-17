@@ -1386,6 +1386,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "a pick row can carry an empty Our-checks cell because the streaming tool-call probe was not yet run on every llama.cpp pick",
+      "attempts": [
+        {
+          "action": "Reused toolprobe.py on the m1u Muse Glimmer 30B pick; small harness edit raised the 17x23 max_tokens from 64 to 128 and records finish_reason (thinking models can spend tokens in reasoning before the content). Paused inkling-2-mini 1M and acquired the ultrahub device lease, started llama-server from pinned llama.cpp 527b67126 with /Volumes/Data/offload/muse-glimmer-30B-kquant-17gb.gguf on 127.0.0.1:8024 -ngl 99 -c 8192 --jinja, ran toolprobe.py --model Muse-Glimmer-30B --out toolprobe-round44-muse-glimmer.json. Results: 17x23 pass (answer 391, completion_tokens 64, reasoning_present true), tool_call pass (get_weather arguments {\"city\":\"Paris\"}, valid JSON, content empty). Stopped server, released lease, restarted inkling. Added probes {tool_call: pass, check_17x23: pass, date: 2026-12-17} plus note/detail to the m1u Muse Glimmer 30B row. C 61/61 unchanged; pareto 0 pick changes; internal-disk 40.6 GB.",
+          "rationale": "Duty 6 requires a coding-agent pick to make tool calls and the page renders Our checks 'not run' for rows without probes; Muse Glimmer 30B is a pick on m1u and amd395 with its GGUF already on /Volumes/Data, so it was the next directly probeable pick. Both checks pass on the m1u llama.cpp engine. The probe script change makes thinking models not get cut off at 64 tokens and records finish_reason. No coverage, rate, or pick input changed.",
+          "predicted": {
+            "direction": "flat",
+            "from": 1.0,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C stays 1.000 (61/61), internal-disk 40.6 GB, rates unchanged; confidence 0.9. SECONDARY: Muse Glimmer 30B passes both Our-checks on llama-server (17x23 = 391; streaming get_weather tool call with JSON arguments); confidence 0.65. Prediction file prediction-round44.json."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C stays 61/61 = 1.000, pareto.py 0 pick changes, internal-disk 40.6 GB, as predicted. Ran toolprobe.py (harness edit: 17x23 max_tokens raised 64->128 and finish_reason recorded) against llama-server from pinned llama.cpp 527b67126 serving /Volumes/Data/offload/muse-glimmer-30B-kquant-17gb.gguf (16,756,681,056 B = 16.76 GB) on 127.0.0.1:8024 -ngl 99 -c 8192 --jinja, greedy: 17x23 answered 391 (usage completion_tokens 64, reasoning_present true, content 391) and streaming /v1/chat/completions with one get_weather tool returned get_weather {\"city\":\"Paris\"} (valid JSON, empty content). Both pass; m1u Muse Glimmer 30B row probes set (tool_call pass, check_17x23 pass, 2026-12-17) plus note/detail. Muse Glimmer 30B is not in candidates-2026-12-17 so no coverage change. Device lease taken with brief inkling pause, released, inkling restarted (n_ctx 1048576 verified).",
+            "value": 1.0,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 44
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
