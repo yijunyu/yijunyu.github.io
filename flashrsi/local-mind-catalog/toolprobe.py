@@ -41,11 +41,11 @@ def post(url, payload, key, timeout, stream=False):
     return resp
 
 
-def check_17x23(base, model, key, timeout):
+def check_17x23(base, model, key, timeout, max_tokens=128):
     payload = {
         "model": model,
         "messages": [{"role": "user", "content": "What is 17*23? Reply with only the number."}],
-        "max_tokens": 128,
+        "max_tokens": max_tokens,
         "temperature": 0,
         "chat_template_kwargs": {"enable_thinking": False},
     }
@@ -161,19 +161,26 @@ def main():
     ap.add_argument("--model", default="Qwen3-8B")
     ap.add_argument("--api-key", default="local")
     ap.add_argument("--timeout", type=int, default=180)
+    ap.add_argument("--max-tokens", type=int, default=128,
+                    help="output budget for the 17x23 probe")
     ap.add_argument("--out")
     a = ap.parse_args()
     base = a.url.rstrip("/")
     started = time.time()
     before = host_state()
-    r1 = check_17x23(base, a.model, a.api_key, a.timeout)
+    t1 = time.time()
+    r1 = check_17x23(base, a.model, a.api_key, a.timeout, a.max_tokens)
+    t2 = time.time()
     r2 = check_tool_stream(base, a.model, a.api_key, a.timeout)
+    t3 = time.time()
     rec = {
         "date": time.strftime("%Y-%m-%d %H:%M:%S %z"),
         "url": base,
         "model": a.model,
         "check_17x23": r1,
         "tool_call": r2,
+        "check_17x23_seconds": round(t2 - t1, 2),
+        "tool_call_seconds": round(t3 - t2, 2),
         "seconds": round(time.time() - started, 2),
         "host_before": before,
         "host_after": host_state(),

@@ -1448,6 +1448,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "another llama.cpp pick row (m1u MiniCPM-V 4.7) had no Our-checks probe recorded because its official GGUF was not yet local",
+      "attempts": [
+        {
+          "action": "Downloaded openbmb/MiniCPM-V-4.7-35B-A3B-gguf MiniCPM-V-4_7-35B-A3B-Q4_K_M.gguf (21.17 GB) to /Volumes/Data/models/MiniCPM-V-4.7 and verified GGUF size identity. Harness edit: toolprobe.py records check_17x23_seconds / tool_call_seconds and exposes --max-tokens (default 128). Started llama-server from pinned llama.cpp 527b67126 on 127.0.0.1:8025 with -ngl 99 -c 8192 --jinja (health 200 after 98 s), ran toolprobe.py --model MiniCPM-V-4.7 --out toolprobe-round46-minicpmv47.json: 17x23 pass (391, 4 completion tokens, finish stop), tool_call pass (get_weather {\"city\":\"Paris\"}, valid JSON, empty content). Added probes to m1u MiniCPM-V 4.7 row; C 61/61, 0 pick changes, internal-disk 40.6 GB.",
+          "rationale": "Duty 6 probe coverage for picks; MiniCPM-V 4.7 is a t256k pick on m1u and amd395 and its official Q4_K_M matches the row size. Both checks pass on the m1u llama.cpp engine; the probe record now includes per-check durations and an explicit output budget.",
+          "predicted": {
+            "direction": "flat",
+            "from": 1.0,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C stays 1.000, pareto 0, internal-disk 40.6 GB; SECONDARY: MiniCPM-V 4.7 passes 17x23 (391) and streaming get_weather tool call; confidence 0.7. Prediction file prediction-round46.json."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C 61/61 = 1.000; pareto 0 pick changes; internal-disk 40.6 GB. Official openbmb/MiniCPM-V-4.7-35B-A3B-gguf Q4_K_M (21,166,255,008 B, identity pass) served with llama-server 527b67126 on :8025: 17x23 = 391 (4 completion tokens, finish stop, no reasoning), streaming get_weather {\"city\":\"Paris\"} valid JSON, empty content; both pass, m1u row probes set. First attempt failed at HTTP 503 loading model before /health wait expired and a stale loader briefly blocked the lease probe; retried after the process exited, health 200 after 98 s and probe passed. toolprobe.py harness edit records per-check durations and has --max-tokens. Device lease taken with brief inkling pause, released, inkling restarted.",
+            "value": 1.0,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 46
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

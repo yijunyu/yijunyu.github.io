@@ -1,0 +1,34 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 46,
+ "written": "2026-12-17T03:3x UTC, BEFORE the MiniCPM-V 4.7 probe server was started and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Fill the Our-checks column for the m1u MiniCPM-V 4.7 pick (t256k, llama.cpp Q4_K_M, 21.2 GB + 1.12 GB projector, no probes). Download the official openbmb/MiniCPM-V-4.7-35B-A3B-gguf Q4_K_M and run toolprobe.py through the pinned llama-server.",
+ "established_before_this_round_begins": [
+  "machines.json m1u MiniCPM-V 4.7 row: pick true, class t256k, 21.2 GB, gpu, llama.cpp (Metal), 97.8 tok/s, no probes field. ctx_src names MiniCPM-V-4_7-35B-A3B-Q4_K_M.gguf and qwen35moe.context_length 262144.",
+  "Official openbmb/MiniCPM-V-4.7-35B-A3B-gguf lists MiniCPM-V-4_7-35B-A3B-Q4_K_M.gguf at 21.17 GB; a separate projector exists for vision but the text tool probe does not use it.",
+  "MiniCPM-V 4.7 is not in candidates-2026-12-17.json; the probe updates the m1u row only, not C.",
+  "Host order: m1u is the fitting host; inkling-2-mini 1M is paused for the device-lease window with the owner's session approval and restarted afterwards."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "MiniCPM-V 4.7 passes both catalogue checks on llama-server: greedy 17x23 answers 391 and a streaming request with a get_weather tool returns a well-formed tool_calls delta with valid JSON city Paris",
+   "why": "published as a coding-agent pick on m1u and amd395; official Q4_K_M GGUF uses the qwen35moe template with tool calling.",
+   "confidence": 0.7,
+   "falsifier": "17x23 wrong/empty or no parsed tool_calls delta with valid JSON."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 40.6 GB unchanged; m1u MiniCPM-V 4.7 row gains probes",
+   "why": "no candidate/row rate changes; probe result only.",
+   "confidence": 0.9
+  }
+ ],
+ "harness_edit": {
+  "what": "toolprobe.py records per-check durations (check_17x23_seconds, tool_call_seconds) and accepts --max-tokens (default 128) explicitly instead of hard-coding the 17x23 output budget.",
+  "why": "round 43/44 probes showed thinking models can spend the 64-token budget in reasoning; making the budget a flag and recording latency gives the probe record a measured time beside each result."
+ },
+ "measurement_plan": "Download openbmb/MiniCPM-V-4.7-35B-A3B-gguf Q4_K_M (21.17 GB) to /Volumes/Data/models/MiniCPM-V-4.7. Pause the detached inkling-2-mini 1M server, acquire ultrahub slot 1, start llama-server from ~/llama.cpp-photon/build/bin with the GGUF on 127.0.0.1:8025 -ngl 99 -c 8192 --jinja -np 1, wait /health 200, run toolprobe.py --model MiniCPM-V-4.7 --out toolprobe-round46-minicpmv47.json, stop the server, release the lease, restart inkling, update row/provenance/sim, kpi/pareto."
+}
