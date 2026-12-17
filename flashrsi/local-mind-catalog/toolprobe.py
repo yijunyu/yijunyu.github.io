@@ -65,7 +65,7 @@ def check_17x23(base, model, key, timeout, max_tokens=128):
             "finish_reason": finish, "usage": r.get("usage")}
 
 
-def check_tool_stream(base, model, key, timeout):
+def check_tool_stream(base, model, key, timeout, tool_choice="auto"):
     payload = {
         "model": model,
         "stream": True,
@@ -73,6 +73,7 @@ def check_tool_stream(base, model, key, timeout):
         "temperature": 0,
         "messages": [{"role": "user",
                       "content": "You must call the get_weather tool. What is the weather in Paris? Call get_weather with city Paris."}],
+        "tool_choice": tool_choice,
         "tools": [{
             "type": "function",
             "function": {
@@ -163,6 +164,7 @@ def main():
     ap.add_argument("--timeout", type=int, default=180)
     ap.add_argument("--max-tokens", type=int, default=128,
                     help="output budget for the 17x23 probe")
+    ap.add_argument("--tool-choice", choices=("auto", "required", "none"), default="auto")
     ap.add_argument("--out")
     a = ap.parse_args()
     base = a.url.rstrip("/")
@@ -171,7 +173,7 @@ def main():
     t1 = time.time()
     r1 = check_17x23(base, a.model, a.api_key, a.timeout, a.max_tokens)
     t2 = time.time()
-    r2 = check_tool_stream(base, a.model, a.api_key, a.timeout)
+    r2 = check_tool_stream(base, a.model, a.api_key, a.timeout, a.tool_choice)
     t3 = time.time()
     rec = {
         "date": time.strftime("%Y-%m-%d %H:%M:%S %z"),

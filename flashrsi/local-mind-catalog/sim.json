@@ -1479,6 +1479,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "another m1u pick row (GLM-5.3-Flash) had no Our-checks probe recorded because its engine (ds4-server) had not been run against the probe",
+      "attempts": [
+        {
+          "action": "Built ds4-server from antirez/ds4 main 812770d and added --tool-choice {auto,required,none} (default auto) to toolprobe.py. Paused inkling-2-mini 1M, acquired ultrahub lease, served /Volumes/Data/models/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf (96.5 GB) with ds4-server --host 127.0.0.1 --port 8026 -c 8192 --power 100 (~8 min load), ran toolprobe.py --model deepseek-v4-flash --out toolprobe-round47-glm53-flash.json: 17x23 pass (391, 2 completion tokens, finish stop), tool_call pass (get_weather {\"city\":\"Paris\"}, valid JSON, empty content). Added probes to m1u GLM-5.3-Flash row; C 61/61, 0 pick changes, internal-disk 40.6 GB.",
+          "rationale": "Duty 6 probe coverage for picks; GLM-5.3-Flash is the t512k pick on m1u/amd395 and its ds4 engine has OpenAI chat completions with tools. Both checks pass through ds4-server; the probe record includes durations and the new tool_choice flag keeps the check reproducible across servers.",
+          "predicted": {
+            "direction": "flat",
+            "from": 1.0,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C stays 1.000, pareto 0, internal-disk 40.6 GB; SECONDARY: GLM-5.3-Flash passes 17x23 (391) and streaming get_weather tool call via ds4-server; confidence 0.65. Prediction file prediction-round47.json."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C 61/61 = 1.000; pareto 0 pick changes; internal-disk 40.6 GB. ds4-server from antirez/ds4 main 812770d serving GLM-5.3-Flash-Q2.gguf (96,505,816,384 B) on :8026: 17x23 = 391 (2 completion tokens, finish stop, no reasoning), streaming get_weather {\"city\":\"Paris\"} valid JSON, empty content; both pass, m1u GLM-5.3-Flash row probes set. Load took ~8 min from the USB volume. toolprobe.py harness edit adds --tool-choice. Device lease taken with brief inkling pause, released, inkling restarted.",
+            "value": 1.0,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 47
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

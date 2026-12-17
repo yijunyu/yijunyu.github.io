@@ -1,0 +1,34 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 47,
+ "written": "2026-12-17T03:4x UTC, BEFORE the GLM-5.3-Flash ds4-server probe ran and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Fill the Our-checks column for the m1u GLM-5.3-Flash pick (t512k, ds4 reference engine, 96.5 GB Q2 GGUF at /Volumes/Data/models/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf, no probes). Serve it with antirez/ds4 main 812770d ds4-server and run toolprobe.py.",
+ "established_before_this_round_begins": [
+  "machines.json m1u GLM-5.3-Flash row: pick true, class t512k, 96.5 GB, ds4 reference engine, 24.1 tok/s, no probes; ctx_src GLM-5.3-Flash-Q2.gguf glm5-next.context_length.",
+  "ds4-server built from antirez/ds4 main 812770d (make ds4-server) supports /v1/chat/completions with tools and SSE; GLM-5.3-Flash Q2 is 96,505,816,384 B at /Volumes/Data/models/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf.",
+  "GLM-5.3-Flash is not in candidates-2026-12-17.json; the probe updates the m1u row only, not C.",
+  "Host order: m1u is the fitting host; inkling-2-mini 1M is paused for the device-lease window with the owner's session approval and restarted afterwards."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "GLM-5.3-Flash passes both catalogue checks through ds4-server: greedy 17x23 answers 391 and a streaming request with a get_weather tool returns a well-formed SSE tool_calls delta with valid JSON arguments",
+   "why": "ds4-server supports OpenAI chat completions with tools/SSE and GLM-5.3-Flash is an existing coding-agent pick on m1u and amd395; the model is already local on /Volumes/Data.",
+   "confidence": 0.65,
+   "falsifier": "17x23 wrong/empty, no parsed tool_calls delta, or ds4-server fails to load the 96.5 GB GLM file within memory."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 40.6 GB unchanged; m1u GLM-5.3-Flash row gains probes",
+   "why": "no candidate/row rate changes; probe result only.",
+   "confidence": 0.9
+  }
+ ],
+ "harness_edit": {
+  "what": "toolprobe.py gains --tool-choice {auto,required,none} (default auto) and sends tool_choice in the streaming tool-call payload, so servers that do not default to automatic tool choice can be probed uniformly.",
+  "why": "the ds4-server and other OpenAI-compatible servers differ in their default tool_choice behaviour; an explicit flag keeps the probe reproducible across engines."
+ },
+ "measurement_plan": "Pause inkling-2-mini 1M, acquire ultrahub slot 1, start ~/ds4-upstream/ds4-server -m /Volumes/Data/models/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf --host 127.0.0.1 --port 8026 -c 8192 --power 100, wait for readiness, run toolprobe.py --url http://127.0.0.1:8026 --model deepseek-v4-flash --out toolprobe-round47-glm53-flash.json, stop the server, release the lease, restart inkling, update row/provenance/sim, kpi/pareto."
+}

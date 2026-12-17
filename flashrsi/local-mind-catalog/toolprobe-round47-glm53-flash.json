@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-17 08:58:16 +0000",
+ "url": "http://127.0.0.1:8026",
+ "model": "deepseek-v4-flash",
+ "check_17x23": {
+  "pass": true,
+  "answer": "391",
+  "reasoning_present": false,
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 19,
+   "completion_tokens": 2,
+   "total_tokens": 21,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 19
+   }
+  }
+ },
+ "tool_call": {
+  "pass": true,
+  "calls": [
+   {
+    "name": "get_weather",
+    "arguments": "{\"city\":\"Paris\"}",
+    "parsed": {
+     "city": "Paris"
+    },
+    "valid": true
+   }
+  ],
+  "content": "",
+  "raw_tail": [
+   "data: {\"id\":\"chatcmpl-0f4c07ec51639c810078d84d\",\"object\":\"chat.completion.chunk\",\"created\":1797497895,\"model\":\"deepseek-v4-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}]}",
+   "data: {\"id\":\"chatcmpl-0f4c07ec51639c810078d84d\",\"object\":\"chat.completion.chunk\",\"created\":1797497896,\"model\":\"deepseek-v4-flash\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_4ca192d2169ecbbc6c1cce5ffa5e3b5c\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"{\\\"ci",
+   "data: {\"id\":\"chatcmpl-0f4c07ec51639c810078d84d\",\"object\":\"chat.completion.chunk\",\"created\":1797497896,\"model\":\"deepseek-v4-flash\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}",
+   "data: [DONE]"
+  ]
+ },
+ "check_17x23_seconds": 0.84,
+ "tool_call_seconds": 2.46,
+ "seconds": 3.3,
+ "host_before": {
+  "load1": 4.29
+ },
+ "host_after": {
+  "load1": 4.75
+ }
+}
