@@ -67,11 +67,12 @@
   "endpoint": "http://127.0.0.1:18082/v1",
   "openai_endpoints": [
    "/v1/models",
-   "/v1/chat/completions",
+   "/v1/chat/completions (streaming/non-streaming, tools/tool_calls)",
    "/v1/completions"
   ],
   "script": "/home/y00577373/photon_openai_server.py",
-  "health": "http://127.0.0.1:18082/health"
+  "health": "http://127.0.0.1:18082/health",
+  "tools": true
  },
  "pi_agent": {
   "models_json": "~/.pi/agent/models.json",
@@ -84,5 +85,16 @@
   "defaultModel": "inkling-2-mini-unlock-photon",
   "defaultThinkingLevel": "off",
   "verified": "pi --list-models shows photon-local/inkling-2-mini-unlock-photon; pi --print with default settings returned OK (with and without tools)"
+ },
+ "tools": {
+  "enabled": true,
+  "model_support": "Inkling-2-Mini GGUF chat template tool_declare + <|content_invoke_tool_json|> frames",
+  "gateway": "photon_openai_server.py renders tools with the GGUF template (custom tojson filter with sort_keys/separators), sends framed:true to the worker, parses framed output into OpenAI text and tool_calls, and canonicalizes assistant tool_calls arguments for follow-up requests.",
+  "verified": [
+   "non-stream get_weather -> tool_calls name=get_weather arguments={\"city\":\"Paris\"} finish_reason=tool_calls",
+   "stream get_weather -> tool_calls delta + finish_reason=tool_calls",
+   "follow-up tool result -> assistant text Paris is sunny with a temperature of 21°C.",
+   "pi default with tools: read /etc/hostname -> tool call executed -> final answer adablue"
+  ]
  }
 }
