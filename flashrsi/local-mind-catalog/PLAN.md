@@ -27,3 +27,17 @@ Focus experiments on reachable hosts; do not let the blocked ultrahub slot gate 
 - **m4mini** (`ssh Yijuns-Mac-mini.local`, Apple M4 16 GB, macOS 26.5.2): reachable; owner permits stopping existing services for probes; all picks probed (Qwen3-4B, Inkling-2-Mini UD-IQ2_XXS); resident Inkling launchd `com.local.inkling2-mini` restored on `*:8030` (PID 50439).
 - **ultrahub / m1u**: only when an experiment truly needs the M1 Ultra; requires pausing the 1M Inkling production (`:8022`) before `crsi device acquire --host ultrahub --slots 1`. Do not acquire just to satisfy a round while waiting at the fixed point.
 - **gb10**: off. **a2 = 910b**: out of scope for now per owner.
+
+## Replan 2026-12-17 (active track: reachable-machine evidence)
+
+Owner directive: focus on reachable machines for experiments if necessary; gb10 off; a2=910b out of scope; m4mini may stop existing services; ultrahub only for m1u-only approved work.
+
+The primary KPI remains at its fixed point (C=1.000, P=0, B=31.0 GB). The previous WAIT state only watched for a new qualifying upstream model; this replan adds a narrow active track that uses reachable hosts without touching m1u production:
+
+- **New cell `reachable-evidence`** (open; auxiliary evidence, no primary-KPI change): close remaining `Our checks` gaps on rows whose weights/services already exist on reachable hosts.
+- **Immediate next action**: probe the m4mini resident `Inkling-2-Mini-Uncensored IQ2_M` row (`llama-server` already serving `*:8030`, no pause needed) through an ssh tunnel with its API key; record 17x23 and streaming get_weather on that row. This is the only remaining unprobed m4mini row with weights already on the host.
+- **m2max Laguna-S-2.1**: still blocked by device memory (~48 GB weights / 49.6 GB at 32K vs 36-63G used by user apps); do not close user apps without explicit approval. Alternative: a memory-light mmap/CPU-stream experiment only if a suitable local GGUF exists and remains bounded.
+- **Discovery**: keep `discovery_gate.py` in every round; when it exits 0, pause this auxiliary track, open a new dated freeze, and predict `C'=(61+k)/(61+q)`.
+- **ultrahub**: no default lease; only if an m1u-only experiment is approved, pause Inkling and acquire `--host ultrahub --slots 1`.
+
+Next action for `crsi go`: take a round for `reachable-evidence` starting with the m4mini resident Inkling Uncensored IQ2_M probe, with a prediction that primary KPI is flat and the row gains checks.

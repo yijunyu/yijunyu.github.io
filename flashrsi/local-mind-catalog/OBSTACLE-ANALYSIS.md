@@ -135,3 +135,7 @@ or mac-3 reachability/owner decision), not repeated probe rounds.
 
 When an experiment is actually needed (new candidate, new probe, or owner decision), route it to a reachable host without stopping m1u production when possible:
 `m2max` (localhost:2333 user yijunyu) and `m4mini` (Yijuns-Mac-mini.local) first; `ultrahub` only for m1u-only work after pausing the 1M Inkling service and acquiring the slot; `gb10` off and `a2=910b` out of scope. This does not change the fixed point `(C, P, B) = (1.000, 0, 31.0 GB)`, but removes the ultrahub lease gate as a reason to block reachable-host experiments.
+
+## 8. Replan 2026-12-17
+
+The fixed point is unchanged; the campaign adds one auxiliary, non-KPI cell `reachable-evidence` for closing `Our checks` gaps on reachable hosts that already hold weights/services (starting with m4mini's resident Inkling-2-Mini-Uncensored IQ2_M on `*:8030`). Discovery remains the only primary-KPI trigger; m2max Laguna-S-2.1 remains owner-memory-blocked; gb10/a2 remain out of scope.

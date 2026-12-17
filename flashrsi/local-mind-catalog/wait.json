@@ -1,5 +1,0 @@
-{
-  "until": "a qualifying new upstream model appears",
-  "check": "python3 flashrsi/local-mind-catalog/discovery_gate.py",
-  "since": "2026-12-17T13:21:17Z"
-}
