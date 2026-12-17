@@ -6685,6 +6685,7 @@
     "other": [
      "nanoattn row on m1u (29.95 GiB, decode null) exists in machines.json"
     ],
+    "mlx.fast": "not tried: Yukon mlx.fast Qwen 4 35B-A3B trunk (track qwen4-35b-a3b-mlx-v1, Layr-Labs/mlxfast-qwen4-35b-a3b-engine) is a live Apple-Silicon M5 Max 128 GB challenge on mlx-community/Qwen4-35B-A3B-oQ4e-mtp, not an installable engine; public record fetched 2026-12-17: 187.8% faster on Mac, decode 132.1 -> 388.3 tok/s, prefill 5651.2 t/s, MTP head, 49 promoted submissions / 10 solvers (top akki-rock05 / Opus 5.5); no M5 here, no measurement; see inference-engines.html#mlxfast-qwen4.",
     "flact": "not tried: FLACT (v0.1.0, MIT, 2026-12-15) targets Qwen4-35B-A3B but requires Linux x86_64 + NVIDIA CUDA SM 8.0+ (and x86_64 AVX-VNNI for cold experts); no reachable Local Mind box has x86_64 NVIDIA CUDA (m1u/m2max/m4mini arm64 macOS, amd395 has no NVIDIA GPU, gb10 is aarch64 and unreachable, a2 is Ascend). Publisher figures on RTX 4060 Laptop 8GB: 106.1-117.5 tok/s decode, up to 1472.9 tok/s prefill at 128K; not measured here."
    },
    "fit": {
