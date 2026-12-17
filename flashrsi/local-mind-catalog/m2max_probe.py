@@ -31,6 +31,8 @@ def main():
     ap.add_argument("--port", default=PORT)
     ap.add_argument("--find-picks", action="store_true")
     ap.add_argument("--free-disk", action="store_true")
+    ap.add_argument("--mem", action="store_true")
+    ap.add_argument("--close-user-apps", action="store_true")
     ap.add_argument("--out")
     a = ap.parse_args()
     if a.find_picks:
@@ -39,6 +41,21 @@ def main():
                      "df -h / | tail -1; top -l 1 -n 0 -s 1 | grep PhysMem")
     if a.free_disk:
         a.command = "df -k / | tail -1; top -l 1 -n 0 -s 1 | grep PhysMem; ls -l ~/models/Qwen3-4B-Q4_K_M.gguf ~/models/minicpm/MiniCPM-V-4_7-35B-A3B-Q4_K_M.gguf 2>/dev/null"
+    if a.mem:
+        a.command = "top -l 1 -n 0 -s 1 | grep PhysMem; ps ax -o pid,rss,comm | sort -nrk 2 | head -12"
+    if a.close_user_apps:
+        a.command = (
+            "osascript -e 'quit app \"Safari\"' 2>/dev/null || true; "
+            "osascript -e 'quit app \"Microsoft Outlook\"' 2>/dev/null || true; "
+            "osascript -e 'quit app \"iTerm2\"' 2>/dev/null || true; "
+            "osascript -e 'quit app \"WeChat\"' 2>/dev/null || true; "
+            "osascript -e 'quit app \"Dropbox\"' 2>/dev/null || true; "
+            "sleep 4; "
+            "pkill -f 'com.apple.WebKit.WebContent' 2>/dev/null || true; "
+            "pkill -f 'com.apple.WebKit.GPU' 2>/dev/null || true; "
+            "sleep 2; top -l 1 -n 0 -s 1 | grep PhysMem; "
+            "ps ax -o pid,rss,comm | sort -nrk 2 | head -10"
+        )
     cmd = ["ssh", "-p", str(a.port), "-o", "ConnectTimeout=4", "-o", "BatchMode=yes",
            "-o", "User=" + USER, HOST, a.command if a.command else REMOTE]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=90)

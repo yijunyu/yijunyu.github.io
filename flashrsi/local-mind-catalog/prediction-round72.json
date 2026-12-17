@@ -1,0 +1,33 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 72,
+ "written": "2026-12-17T19:0x UTC, BEFORE closing m2max user apps, downloading/serving Laguna-S-2.1 and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Primary KPI V = probe-verified picks / reachable-scope picks is 22/23 = 0.957; the only unverified reachable pick is m2max Laguna-S-2.1 (tile-rs row; 48 GB file). Owner said close m2max user apps. Close m2max GUI/user apps to free memory, download unsloth UD-IQ1_S (smallest fit, ~33.77 GB) to m2max, serve with the existing Laguna-capable llama.cpp photon build 527b671 (ctx 8192), run toolprobe.py for 17x23 and streaming get_weather, record probes/note on the m2max row, and restore/close state as appropriate (apps stay closed per owner instruction).",
+ "established_before_this_round_begins": [
+  "KPI definition revised: primary V = probe-verified picks / reachable-scope picks (m1u, m2max, m4mini, amd395; gb10/a2 excluded); current V = 22/23 = 0.957, target 1.000; only unverified reachable pick = m2max Laguna-S-2.1. Secondary C = 61/61 = 1.000; B = 31.0 GB (floor 31.0).",
+  "m2max is reachable at ssh -p 2333 -o User=yijunyu 127.0.0.1 (M2 Max 64 GB, macOS 27.2.1); memory before closing apps: 59G used / 4.3G unused, user apps include Safari/WebKit, Outlook, iTerm2, WeChat, Dropbox; its ~/llama-photon/bin/llama-server (llama.cpp photon build 527b671) contains laguna architecture support (libllama strings).",
+  "Laguna-S-2.1 is ~110B MoE, 262,144 context, pick row on m2max measured with tile-rs 26.4 tok/s / 48 GB; no probes yet. Candidate fit says IQ1_S 27.9 GB weights / 32.6 GB need fits m2max; unsloth UD-IQ1_S actual 33.77 GB. m2max disk has ample free space."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "Closing m2max user apps frees enough memory for llama.cpp to serve Laguna-S-2.1 UD-IQ1_S (33.77 GB) on m2max; both toolprobe checks pass (17x23 = 391; streaming get_weather {\"city\":\"Paris\"}); the m2max Laguna-S-2.1 row gains probes with a note that the probe used unsloth UD-IQ1_S + llama.cpp photon 527b671 rather than the row's tile-rs 48 GB file. Primary KPI improves V: 22/23 = 0.957 -> 23/23 = 1.000.",
+   "why": "owner authorized closing m2max user apps; m2max llama-photon build supports laguna; UD-IQ1_S is the smallest published quant and should fit 64GB after apps close; all other m2max picks passed the same probes.",
+   "confidence": 0.6,
+   "falsifier": "apps cannot be closed or memory/load still fails; download/serve fails; or either check fails; then record exact obstacle and V stays 22/23."
+  },
+  {
+   "id": "P2",
+   "claim": "Secondary KPI C stays 61/61 = 1.000 and B stays 31.0 GB unchanged; pareto pick changes stay 0.",
+   "why": "only probes/note on an existing pick row; no candidate/freeze/rates/internal-disk change.",
+   "confidence": 0.95
+  }
+ ],
+ "harness_edit": {
+  "what": "extend m2max_probe.py with --close-user-apps (quit known GUI apps Safari/Outlook/iTerm2/WeChat/Dropbox/WebKit helpers via osascript/kill, then print PhysMem) and --mem (top PhysMem + top RSS) so the owner-authorized memory window is executable/recorded.",
+  "why": "the owner authorized closing m2max user apps; the close/memory step must be reproducible rather than hand-run, and the page's provenance needs the resulting headroom."
+ },
+ "measurement_plan": "Write prediction; extend m2max_probe.py; close m2max user apps and record memory; download unsloth/Laguna-S-2.1-GGUF Laguna-S-2.1-UD-IQ1_S.gguf to m2max ~/models/laguna/; serve via ~/llama-photon/bin/llama-server on 127.0.0.1:8194 ctx 8192 -ngl 99 -fa on --jinja; tunnel and run toolprobe.py --out toolprobe-round72-m2max-laguna-s21.json; update m2max Laguna row probes/note; stop test server; verify memory; kpi/pareto/prediction_check; sim record round 72; commit."
+}

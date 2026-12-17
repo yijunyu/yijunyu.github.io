@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-17 19:01:10 +0000",
+ "url": "http://127.0.0.1:18201",
+ "model": "laguna-s-2.1",
+ "seed": 42,
+ "check_17x23": {
+  "pass": true,
+  "answer": "391",
+  "reasoning_present": false,
+  "finish_reason": "stop",
+  "model": "laguna-s-2.1",
+  "id": "chatcmpl-pM18DC9WfgNeJEUCEukDd1AQEo5qaVZu",
+  "system_fingerprint": "b1-527b671",
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 56,
+   "total_tokens": 60,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  }
+ },
+ "tool_call": {
+  "pass": true,
+  "calls": [
+   {
+    "name": "get_weather",
+    "arguments": "{\"city\":\"Paris\"}",
+    "parsed": {
+     "city": "Paris"
+    },
+    "valid": true
+   }
+  ],
+  "content": "",
+  "model": "laguna-s-2.1",
+  "finish_reason": "tool_calls",
+  "system_fingerprint": "b1-527b671",
+  "usage": null,
+  "raw_tail": [
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":null}}],\"created\":1797534070,\"id\":\"chatcmpl-ArQl5YXirhGd3cFBnH7IGg0RuuORhqKJ\",\"model\":\"laguna-s-2.1\",\"system_fingerprint\":\"b1-527b671\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"qBXHr9QMLKERQScWQErO3McCdzBkPKKB\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"{\"}}]}}],\"created\":1797534070,\"id\":\"chatcmpl-ArQl5YXirhGd3cFBnH7IGg0RuuORhqKJ\",\"model\":\"laguna-s-2.1\",\"system_fi",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"city\\\":\"}}]}}],\"created\":1797534070,\"id\":\"chatcmpl-ArQl5YXirhGd3cFBnH7IGg0RuuORhqKJ\",\"model\":\"laguna-s-2.1\",\"system_fingerprint\":\"b1-527b671\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"\"}}]}}],\"created\":1797534070,\"id\":\"chatcmpl-ArQl5YXirhGd3cFBnH7IGg0RuuORhqKJ\",\"model\":\"laguna-s-2.1\",\"system_fingerprint\":\"b1-527b671\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"Paris\"}}]}}],\"created\":1797534070,\"id\":\"chatcmpl-ArQl5YXirhGd3cFBnH7IGg0RuuORhqKJ\",\"model\":\"laguna-s-2.1\",\"system_fingerprint\":\"b1-527b671\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"\"}}]}}],\"created\":1797534070,\"id\":\"chatcmpl-ArQl5YXirhGd3cFBnH7IGg0RuuORhqKJ\",\"model\":\"laguna-s-2.1\",\"system_fingerprint\":\"b1-527b671\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"}\"}}]}}],\"created\":1797534070,\"id\":\"chatcmpl-ArQl5YXirhGd3cFBnH7IGg0RuuORhqKJ\",\"model\":\"laguna-s-2.1\",\"system_fingerprint\":\"b1-527b671\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"delta\":{}}],\"created\":1797534070,\"id\":\"chatcmpl-ArQl5YXirhGd3cFBnH7IGg0RuuORhqKJ\",\"model\":\"laguna-s-2.1\",\"system_fingerprint\":\"b1-527b671\",\"object\":\"chat.completion.chunk\",\"timings\":{\"cache_n\":0,\"prompt_n\":154,\"prompt_ms\":866.887,\"prompt_per",
+   "data: [DONE]"
+  ]
+ },
+ "check_17x23_seconds": 1.22,
+ "tool_call_seconds": 1.5,
+ "seconds": 2.72,
+ "host_before": {
+  "load1": 3.11
+ },
+ "host_after": {
+  "load1": 3.11
+ },
+ "note": "m2max (M2 Max 64GB, macOS 27.2.1) via ssh localhost:2333 user yijunyu; owner approved closing user apps (Safari/WebKit/Outlook/iTerm2/WeChat/Dropbox/Zulip/Stocks/Siri); memory after close 48G used/15G unused, during load 63G used/141M unused; unsloth/Laguna-S-2.1-GGUF@750f92f9 Laguna-S-2.1-UD-Q2_K_XL.gguf 39.68GB (36.9GiB) on m2max ~/models/laguna/ (UD-IQ1_S 33.77GB also downloaded and tried: answered 461/462 wrong on 17x23, rejected); served by m2max ~/llama-photon/bin/llama-server (llama.cpp photon 527b671, laguna) on 127.0.0.1:8194 ctx 8192 -ngl 99 -fa on --jinja; row cites tile-rs 26.4 tok/s / 48GB file, probe uses llama.cpp + UD-Q2_K_XL"
+}

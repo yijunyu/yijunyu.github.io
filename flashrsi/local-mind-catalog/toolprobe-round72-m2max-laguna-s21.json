@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-17 18:52:47 +0000",
+ "url": "http://127.0.0.1:18200",
+ "model": "laguna-s-2.1",
+ "seed": 42,
+ "check_17x23": {
+  "pass": false,
+  "answer": "461",
+  "reasoning_present": false,
+  "finish_reason": "stop",
+  "model": "laguna-s-2.1",
+  "id": "chatcmpl-Fk4ifuYcS2SNYZpwGG3Un9HHtbU6dkDh",
+  "system_fingerprint": "b1-527b671",
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 56,
+   "total_tokens": 60,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  }
+ },
+ "tool_call": {
+  "pass": true,
+  "calls": [
+   {
+    "name": "get_weather",
+    "arguments": "{\"city\":\"Paris\"}",
+    "parsed": {
+     "city": "Paris"
+    },
+    "valid": true
+   }
+  ],
+  "content": "",
+  "model": "laguna-s-2.1",
+  "finish_reason": "tool_calls",
+  "system_fingerprint": "b1-527b671",
+  "usage": null,
+  "raw_tail": [
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":null}}],\"created\":1797533567,\"id\":\"chatcmpl-wTjKSa4icaKEGlp3GhnWIZdeNxsNg1EV\",\"model\":\"laguna-s-2.1\",\"system_fingerprint\":\"b1-527b671\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"JwtpvZ05NCB3YoDH7QB5PW1Yv0hQv2gK\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"{\"}}]}}],\"created\":1797533567,\"id\":\"chatcmpl-wTjKSa4icaKEGlp3GhnWIZdeNxsNg1EV\",\"model\":\"laguna-s-2.1\",\"system_fi",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"city\\\":\"}}]}}],\"created\":1797533567,\"id\":\"chatcmpl-wTjKSa4icaKEGlp3GhnWIZdeNxsNg1EV\",\"model\":\"laguna-s-2.1\",\"system_fingerprint\":\"b1-527b671\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"\"}}]}}],\"created\":1797533567,\"id\":\"chatcmpl-wTjKSa4icaKEGlp3GhnWIZdeNxsNg1EV\",\"model\":\"laguna-s-2.1\",\"system_fingerprint\":\"b1-527b671\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"Paris\"}}]}}],\"created\":1797533567,\"id\":\"chatcmpl-wTjKSa4icaKEGlp3GhnWIZdeNxsNg1EV\",\"model\":\"laguna-s-2.1\",\"system_fingerprint\":\"b1-527b671\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"\"}}]}}],\"created\":1797533567,\"id\":\"chatcmpl-wTjKSa4icaKEGlp3GhnWIZdeNxsNg1EV\",\"model\":\"laguna-s-2.1\",\"system_fingerprint\":\"b1-527b671\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"}\"}}]}}],\"created\":1797533567,\"id\":\"chatcmpl-wTjKSa4icaKEGlp3GhnWIZdeNxsNg1EV\",\"model\":\"laguna-s-2.1\",\"system_fingerprint\":\"b1-527b671\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"delta\":{}}],\"created\":1797533567,\"id\":\"chatcmpl-wTjKSa4icaKEGlp3GhnWIZdeNxsNg1EV\",\"model\":\"laguna-s-2.1\",\"system_fingerprint\":\"b1-527b671\",\"object\":\"chat.completion.chunk\",\"timings\":{\"cache_n\":0,\"prompt_n\":154,\"prompt_ms\":858.571,\"prompt_per",
+   "data: [DONE]"
+  ]
+ },
+ "check_17x23_seconds": 1.01,
+ "tool_call_seconds": 1.5,
+ "seconds": 2.51,
+ "host_before": {
+  "load1": 2.91
+ },
+ "host_after": {
+  "load1": 2.91
+ },
+ "note": "m2max (M2 Max 64GB, macOS 27.2.1, Yijuns-MacBook-Pro.local) via ssh localhost:2333 user yijunyu (mac-3); owner approved closing user apps (Safari/WebKit, Outlook, iTerm, WeChat, Dropbox); memory after close 48G used/15G unused, during load 63G used/102M unused; downloaded unsloth/Laguna-S-2.1-GGUF@750f92f9 Laguna-S-2.1-UD-IQ1_S.gguf 33.77GB (31.4GiB) to ~/models/laguna/; served with /Users/yijunyu/llama-photon/bin/llama-server (llama.cpp photon 527b671, laguna architecture) on 127.0.0.1:8194 ctx 8192 -ngl 99 -fa on --jinja; row cites tile-rs 26.4 tok/s / 48 GB file, so probe uses different engine/quant"
+}
