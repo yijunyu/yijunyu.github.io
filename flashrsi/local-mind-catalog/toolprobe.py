@@ -64,7 +64,8 @@ def check_17x23(base, model, key, timeout, max_tokens=128, extra=None):
         return {"pass": False, "answer": None, "error": "bad response: %s" % exc, "raw": r}
     ok = "391" in text
     return {"pass": ok, "answer": text[:200], "reasoning_present": bool(reasoning),
-            "finish_reason": finish, "model": r.get("model"), "usage": r.get("usage")}
+            "finish_reason": finish, "model": r.get("model"), "id": r.get("id"),
+            "system_fingerprint": r.get("system_fingerprint"), "usage": r.get("usage")}
 
 
 def check_tool_stream(base, model, key, timeout, tool_choice="auto", extra=None):
@@ -101,6 +102,7 @@ def check_tool_stream(base, model, key, timeout, tool_choice="auto", extra=None)
     raw_lines = []
     model_id = None
     finish = None
+    fingerprint = None
     try:
         while True:
             line = resp.readline()
@@ -122,6 +124,8 @@ def check_tool_stream(base, model, key, timeout, tool_choice="auto", extra=None)
                 continue
             if obj.get("model"):
                 model_id = obj.get("model")
+            if obj.get("system_fingerprint"):
+                fingerprint = obj.get("system_fingerprint")
             for ch in obj.get("choices", []):
                 if ch.get("finish_reason"):
                     finish = ch.get("finish_reason")
@@ -153,7 +157,8 @@ def check_tool_stream(base, model, key, timeout, tool_choice="auto", extra=None)
         ok = ok or valid
         parsed.append({"name": c["name"], "arguments": c["arguments"][:300], "parsed": args, "valid": valid})
     return {"pass": ok, "calls": parsed, "content": "".join(content_parts)[:300],
-            "model": model_id, "finish_reason": finish, "raw_tail": raw_lines}
+            "model": model_id, "finish_reason": finish,
+            "system_fingerprint": fingerprint, "raw_tail": raw_lines}
 
 
 def host_state():

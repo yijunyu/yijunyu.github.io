@@ -1,0 +1,34 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 51,
+ "written": "2026-12-17T04:3x UTC, BEFORE the amd395 MiniCPM-V 4.7 probe server ran and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "The amd395 MiniCPM-V 4.7 pick row (llama.cpp Vulkan gfx1151, 19.7 GB, 68.6 tok/s) has no Our-checks probe. The host amd is quiet (load 0.18, 84 GB free, no model server running) and has /home/yijun/models/minicpm/MiniCPM-V-4_7-35B-A3B-Q4_K_M-lmhead-q4k.gguf and a Vulkan llama-server. Start a temporary llama-server there and run toolprobe.py through an ssh tunnel.",
+ "established_before_this_round_begins": [
+  "machines.json amd395 row MiniCPM-V 4.7: pick true, 19.7 GB, engine llama.cpp Vulkan (gfx1151), 68.6 tok/s, no probes; the m1u row for the same model was probed in round 46 and passed both checks.",
+  "amd host: Ryzen AI Max+ 395, 91 GB RAM, load average 0.18, 84 GB free; no llama-server/strata/ds4-local process running; model file /home/yijun/models/minicpm/MiniCPM-V-4_7-35B-A3B-Q4_K_M-lmhead-q4k.gguf 21,035,234,976 B and mmproj 910 MB; Vulkan llama-server at /home/yijun/llama.cpp/build-vulkan/bin/llama-server.",
+  "MiniCPM-V 4.7 is not in candidates-2026-12-17; probe updates the amd395 row only.",
+  "Host order: amd is a non-ultrahub host and is quiet; the crsi device lease on ultrahub is taken briefly with an inkling pause and released before/after, while the probe itself runs on amd."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "amd395 MiniCPM-V 4.7 passes both catalogue checks on llama-server Vulkan: greedy 17x23 answers 391 and a streaming request with a get_weather tool returns a well-formed tool_calls delta with valid JSON city Paris",
+   "why": "same model family and chat template as m1u round 46 (passed there); llama-server parses Qwen-style tool calls on Vulkan.",
+   "confidence": 0.75,
+   "falsifier": "served model fails 17x23 or no parsed tool_calls delta; or Vulkan server cannot load the 21 GB file."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 31.6 GB unchanged; amd395 MiniCPM-V 4.7 row gains probes",
+   "why": "no coverage/rate/pick input changes; probe only.",
+   "confidence": 0.9
+  }
+ ],
+ "harness_edit": {
+  "what": "toolprobe.py records system_fingerprint and response id from the chat completions responses alongside model id and finish_reason.",
+  "why": "probe records then identify the exact server build/model fingerprint that answered (useful across llama-server Vulkan vs Metal and other OpenAI-compatible engines)."
+ },
+ "measurement_plan": "Take the ultrahub device lease briefly (pause inkling, acquire, restart inkling). On amd start a temporary Vulkan llama-server on 127.0.0.1:8030 with MiniCPM-V-4_7-35B-A3B-Q4_K_M-lmhead-q4k.gguf --alias MiniCPM-V-4.7 -ngl 99 -c 8192 --jinja -np 1, open an ssh tunnel local:18095 -> amd:8030, wait /health 200, run toolprobe.py --url http://127.0.0.1:18095 --model MiniCPM-V-4.7 --out toolprobe-round51-minicpmv47-amd.json, kill the amd server and tunnel, release the lease, update row/provenance/sim, kpi/pareto."
+}

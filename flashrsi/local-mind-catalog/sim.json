@@ -1603,6 +1603,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "pick rows on other hosts (amd395) lacked Our-checks probes even where the model file and engine were on a reachable quiet host, and probe records did not identify the server build fingerprint",
+      "attempts": [
+        {
+          "action": "Added system_fingerprint and response id recording to toolprobe.py. Took ultrahub lease briefly and restarted inkling; on quiet amd started temporary Vulkan llama-server (/home/yijun/llama.cpp/build-vulkan/bin/llama-server) with /home/yijun/models/minicpm/MiniCPM-V-4_7-35B-A3B-Q4_K_M-lmhead-q4k.gguf on 127.0.0.1:8030 -ngl 99 -c 8192 --jinja, forwarded local 18095 -> amd 8030, ran toolprobe.py --model MiniCPM-V-4.7 --out toolprobe-round51-minicpmv47-amd.json: 17x23 pass (391, 4 completion tokens, finish stop), tool_call pass (get_weather {\"city\":\"Paris\"}, finish tool_calls), fingerprint b1-3173a56. Added probes to amd395 MiniCPM-V 4.7 row; C 61/61, 0 pick changes, internal-disk 31.6 GB; stopped amd server and tunnel, released lease.",
+          "rationale": "Duty 6 probe coverage for picks; the amd395 MiniCPM-V 4.7 row is a pick and the host was quiet with the GGUF and a Vulkan llama-server already present, while the m1u row had passed the same checks in round 46. Both checks pass on amd395; recording the fingerprint makes the probe attributable to the exact server build.",
+          "predicted": {
+            "direction": "flat",
+            "from": 1.0,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C stays 1.000, pareto 0, internal-disk 31.6 GB; SECONDARY: amd395 MiniCPM-V 4.7 passes 17x23 (391) and streaming get_weather tool call on Vulkan llama-server; confidence 0.75. Prediction file prediction-round51.json."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C 61/61 = 1.000; pareto 0 pick changes; internal-disk 31.6 GB. Host amd quiet; temporary Vulkan llama-server (fingerprint b1-3173a56) serving /home/yijun/models/minicpm/MiniCPM-V-4_7-35B-A3B-Q4_K_M-lmhead-q4k.gguf (21.04 GB) on :8030 probed through ssh tunnel: 17x23 = 391 (4 completion tokens, finish stop, no reasoning), streaming get_weather {\"city\":\"Paris\"} valid JSON, empty content, finish tool_calls; both pass, amd395 MiniCPM-V 4.7 row probes set. toolprobe.py harness edit records system_fingerprint and response id. Ultrahub lease taken with brief inkling pause and released; amd server/tunnel stopped; inkling restarted (n_ctx 1048576).",
+            "value": 1.0,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 51
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
