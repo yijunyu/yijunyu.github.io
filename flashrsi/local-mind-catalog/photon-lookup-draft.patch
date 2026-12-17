@@ -1,0 +1,226 @@
+diff --git a/src/hiergen_model.h b/src/hiergen_model.h
+index b9c2bfe..5fc0747 100644
+--- a/src/hiergen_model.h
++++ b/src/hiergen_model.h
+@@ -635,12 +635,33 @@ static json hiergen(const LearnedHierarchy & hierarchy, Weights & weights, llama
+     const int bound = std::max(legacy_bound, chunk + rolling_tail + hierarchy.prefix +
+                                           instruction_budget + 16 + 4 * hierarchy.retrieval_tokens);
+     const bool use_mtp = hierarchy.has_mtp() && !teacher && (sampler == nullptr || sampling.temperature > 0.0f);
+-    Session local(model, bound, threads, use_mtp,
+-                  use_mtp ? static_cast<uint32_t>(hierarchy.mtp_steps + 1) : 1,
+-                  use_mtp ? hierarchy.mtp_steps : 0, compact_kv);
++    int lookup_draft = 0;
++    int lookup_ngram = 3;
++    int lookup_cooldown_cfg = 8;
++    int lookup_min_matches = 1;
++    if (!use_mtp && !teacher && sampler == nullptr && !(sampling.temperature > 0.0f)) {
++        if (const char * e = std::getenv("PHOTON_LOOKUP_DRAFT")) {
++            lookup_draft = std::max(0, std::min(16, std::atoi(e)));
++        }
++        if (const char * e = std::getenv("PHOTON_LOOKUP_NGRAM")) {
++            lookup_ngram = std::max(2, std::min(8, std::atoi(e)));
++        }
++        if (const char * e = std::getenv("PHOTON_LOOKUP_COOLDOWN")) {
++            lookup_cooldown_cfg = std::max(0, std::min(512, std::atoi(e)));
++        }
++        if (const char * e = std::getenv("PHOTON_LOOKUP_MIN_MATCHES")) {
++            lookup_min_matches = std::max(1, std::min(64, std::atoi(e)));
++        }
++    }
++    const uint32_t local_outputs = use_mtp ? static_cast<uint32_t>(hierarchy.mtp_steps + 1)
++                                           : (lookup_draft > 0 ? static_cast<uint32_t>(lookup_draft + 1) : 1u);
++    Session local(model, bound, threads, use_mtp, local_outputs,
++                  use_mtp ? hierarchy.mtp_steps : lookup_draft, compact_kv);
+     coarse.fast_prefill = local.fast_prefill = fast_prefill;
+     const auto before_prefill = Clock::now();
+     ResponsePrefix response(std::move(starts));
++    const bool use_lookup = !use_mtp && lookup_draft > 0 && !teacher && sampler == nullptr &&
++                            !(sampling.temperature > 0.0f) && !response.active();
+     PromptRecall recall(vocab, prompt, tools.empty() ? hierarchy.retrieval_tokens : 0, rendered);
+     const int instruction_start = instruction_budget ? recall.last_instruction_start(instruction_budget) : length;
+     const auto user_header = recall.user_header_range();
+@@ -744,8 +765,11 @@ static json hiergen(const LearnedHierarchy & hierarchy, Weights & weights, llama
+     int mtp_drafted = 0;
+     int mtp_accepted = 0;
+     int mtp_verify_batches = 0;
++    int lookup_drafted = 0;
++    int lookup_accepted = 0;
++    int lookup_verify_batches = 0;
+     auto sampled_first = started, sampled_last = started;
+-    if (!use_mtp) {
++    if (!use_mtp && !use_lookup) {
+         for (int i = 0; i < budget; ++i) {
+             const auto vocabulary = llama_vocab_n_tokens(vocab);
+             llama_token token;
+@@ -789,6 +813,159 @@ static json hiergen(const LearnedHierarchy & hierarchy, Weights & weights, llama
+             }
+             local_peak = std::max(local_peak, static_cast<int>(local.position));
+         }
++    } else if (use_lookup) {
++        const int vocabulary = llama_vocab_n_tokens(vocab);
++        bool has_rolled_over = false;
++        const auto greedy_argmax = [](const std::vector<float> & row) -> llama_token {
++            const auto best = std::max_element(row.begin(), row.end());
++            require(std::isfinite(*best), "model returned a non-finite logit");
++            return static_cast<llama_token>(best - row.begin());
++        };
++        // Prompt-lookup draft: search the prompt+generated history for the most recent
++        // earlier occurrence of the last 3 tokens and propose the tokens that followed it.
++        const int L = lookup_ngram;
++        const auto lookup_ngram_fn = [&](llama_token tok, int want) -> std::vector<llama_token> {
++            if (want <= 0) return {};
++            std::vector<llama_token> hist;
++            hist.reserve(prompt.size() + tokens.size());
++            hist.insert(hist.end(), prompt.begin(), prompt.end());
++            hist.insert(hist.end(), tokens.begin(), tokens.end());
++            if (static_cast<int>(hist.size()) <= L || hist.back() != tok) return {};
++            const size_t end = hist.size();
++            int matches = 0;
++            for (size_t pos = end - L; pos-- > 0; ) {
++                bool match = true;
++                for (int j = 0; j < L; ++j) {
++                    if (hist[pos + j] != hist[end - L + j]) { match = false; break; }
++                }
++                if (!match) continue;
++                ++matches;
++                if (matches < lookup_min_matches) continue;
++                std::vector<llama_token> draft;
++                for (int j = 0; j < want && pos + L + j < end; ++j) {
++                    draft.push_back(hist[pos + L + j]);
++                }
++                if (!draft.empty()) return draft;
++            }
++            return {};
++        };
++        llama_token token = local.sample(nullptr, vocabulary, {});
++        sampled_first = sampled_last = Clock::now();
++        tokens.push_back(token);
++        if (boundary.ends(vocab, token, in_text) || (observe && !observe(tokens))) {
++            stopped = true;
++        }
++        int lookup_cooldown = 0;
++        while (!stopped && static_cast<int>(tokens.size()) < budget) {
++            current.push_back(token);
++            const bool first_transition = coarse.position == 0;
++            const int threshold = chunk + (first_transition ? 0 : rolling_tail);
++            if (static_cast<int>(current.size()) == threshold) {
++                const int consumed = first_transition ? chunk - transition_tail : chunk;
++                coarse.step(hierarchy.summarize(weights, current.data(), consumed));
++                current.erase(current.begin(), current.begin() + consumed);
++                archived = std::min(length, archived + consumed);
++                has_rolled_over = true;
++                apply_parent(true);
++                if (!current.empty()) {
++                    local.append(current.data(), static_cast<int>(current.size()));
++                }
++                local_peak = std::max(local_peak, static_cast<int>(local.position));
++                token = local.sample(nullptr, vocabulary, {});
++                sampled_last = Clock::now();
++                tokens.push_back(token);
++                if (boundary.ends(vocab, token, in_text) || (observe && !observe(tokens))) {
++                    stopped = true;
++                }
++                continue;
++            }
++            const int remaining_budget = budget - static_cast<int>(tokens.size());
++            const int room_before_rollover = threshold - 1 - static_cast<int>(current.size());
++            const int room_in_bound = bound - static_cast<int>(local.position) - 1;
++            int k = std::min({lookup_draft, remaining_budget - 1, room_before_rollover, room_in_bound});
++            if (lookup_cooldown > 0) {
++                --lookup_cooldown;
++                k = 0;
++            }
++            std::vector<llama_token> draft = k > 0 ? lookup_ngram_fn(token, k) : std::vector<llama_token>{};
++            if (draft.empty()) {
++                local.step(token);
++                local_peak = std::max(local_peak, static_cast<int>(local.position));
++                token = local.sample(nullptr, vocabulary, {});
++                sampled_last = Clock::now();
++                tokens.push_back(token);
++                if (boundary.ends(vocab, token, in_text) || (observe && !observe(tokens))) {
++                    stopped = true;
++                }
++                continue;
++            }
++            const int m = static_cast<int>(draft.size());
++            std::vector<llama_token> verify_tokens;
++            verify_tokens.reserve(static_cast<size_t>(m) + 1);
++            verify_tokens.push_back(token);
++            for (int j = 0; j < m; ++j) verify_tokens.push_back(draft[j]);
++            const llama_pos pos_before = local.position;
++            const auto target_logits = local.verify_batch(verify_tokens.data(), m + 1, vocabulary);
++            local_peak = std::max(local_peak, static_cast<int>(local.position));
++            ++lookup_verify_batches;
++            lookup_drafted += m;
++            int accepted = 0;
++            bool rejected = false;
++            llama_token next_token = LLAMA_TOKEN_NULL;
++            for (int j = 0; j < m; ++j) {
++                const llama_token verified_tok = greedy_argmax(target_logits[j]);
++                sampled_last = Clock::now();
++                tokens.push_back(verified_tok);
++                if (verified_tok == draft[j]) {
++                    ++accepted;
++                    ++lookup_accepted;
++                }
++                if (boundary.ends(vocab, verified_tok, in_text) || (observe && !observe(tokens))) {
++                    stopped = true;
++                    break;
++                }
++                if (verified_tok == draft[j]) {
++                    current.push_back(verified_tok);
++                } else {
++                    rejected = true;
++                    next_token = verified_tok;
++                    break;
++                }
++            }
++            if (stopped) {
++                break;
++            }
++            if (accepted == 0) {
++                lookup_cooldown = lookup_cooldown_cfg;
++            } else if (accepted == 1) {
++                lookup_cooldown = std::min(4, lookup_cooldown_cfg);
++            } else {
++                lookup_cooldown = 0;
++            }
++            if (rejected) {
++                const llama_pos keep_pos = pos_before + accepted + 1;
++                if (!local.truncate(keep_pos)) {
++                    if (coarse.position > 0) {
++                        apply_parent(has_rolled_over);
++                    } else {
++                        local.reset();
++                    }
++                    if (!current.empty()) {
++                        local.append(current.data(), static_cast<int>(current.size()));
++                    }
++                }
++                token = next_token;
++            } else {
++                next_token = greedy_argmax(target_logits[m]);
++                sampled_last = Clock::now();
++                tokens.push_back(next_token);
++                if (boundary.ends(vocab, next_token, in_text) || (observe && !observe(tokens))) {
++                    stopped = true;
++                    break;
++                }
++                token = next_token;
++            }
++        }
+     } else {
+         const int vocabulary = llama_vocab_n_tokens(vocab);
+         const bool stochastic = sampling.temperature > 0.0f;
+@@ -978,6 +1155,11 @@ static json hiergen(const LearnedHierarchy & hierarchy, Weights & weights, llama
+         result["mtp_accepted"] = mtp_accepted;
+         result["mtp_verify_batches"] = mtp_verify_batches;
+     }
++    if (use_lookup) {
++        result["lookup_drafted"] = lookup_drafted;
++        result["lookup_accepted"] = lookup_accepted;
++        result["lookup_verify_batches"] = lookup_verify_batches;
++    }
+     if (rendered.end > rendered.begin)
+         result["rendered_user_span_tokens"] = rendered.end - rendered.begin;
+     if (header_first) {

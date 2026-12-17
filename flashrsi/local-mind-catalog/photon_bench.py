@@ -120,7 +120,7 @@ def measure(worker, photon_mod, render, text, max_tokens, runs):
         gen = len(r.get("tokens", []))
         pre = float(r.get("prefill_seconds", 0.0))
         dec = float(r.get("decode_seconds", 0.0))
-        reps.append({
+        rep = {
             "rep": i + 1,
             "prompt_tokens": pt,
             "generated_tokens": gen,
@@ -131,7 +131,13 @@ def measure(worker, photon_mod, render, text, max_tokens, runs):
             "wall_seconds": round(wall, 3),
             "prefill_tps": round(pt / pre, 1) if pre > 0 else None,
             "decode_tps": round((gen - 1) / dec, 2) if gen > 1 and dec > 0 else None,
-        })
+            "token_ids": r.get("tokens", []),
+        }
+        for k in ("lookup_drafted", "lookup_accepted", "lookup_verify_batches",
+                  "mtp_drafted", "mtp_accepted", "mtp_verify_batches"):
+            if k in r:
+                rep[k] = r[k]
+        reps.append(rep)
     return reps
 
 
