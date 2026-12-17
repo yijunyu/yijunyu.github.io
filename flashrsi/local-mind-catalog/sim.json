@@ -1262,6 +1262,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "a newly added upstream candidate is uncovered because the engine coverage had not yet been checked against the installed llama.cpp build, and the exclusion cross-check from round 39 was still prose rather than an executable check",
+      "attempts": [
+        {
+          "action": "Wrote and tested the round-40 harness edit discovery_check.py (implements the round-39 rule: names cited as 'a candidate already on the list' inside exclusions must exist in candidates; it exits 1 on candidates-2026-12-15.json with 'MISSING from candidates: Qwen4-35B-A3B' and 0 on candidates-2026-12-17.json). Checked llama.cpp-latest 7a7142b registers LLM_ARCH_MINICPM5_MOE; read the official MiniCPM5-15B-A2.5B-Q4_K_M.gguf header (general.architecture minicpm5_moe, context_length 524288, 28 blocks, 160 experts top-16 + 1 shared); downloaded the official 9.12 GB Q4_K_M to /Volumes/Data/models/MiniCPM5-15B-A2.5B (size identity passes). Paused inkling-2-mini 1M, acquired the ultrahub device lease, ran nanobench.py --profile llamabench --ngl 99 --prompt-tokens 512 --decode-tokens 129 --repeats 3 --external-ok, released the lease and restarted inkling. Measured: decode 134.01/133.67/134.36 median 134.01 tok/s (0.5%), prefill 2096.30/2099.85/2096.26 median 2096.30 t/s (0.2%), quiet host, swap growth 0.0 GB, gpu. Added the m1u row MiniCPM5-15B-A2.5B, rowmap entry, coverage_after_round40=covered and llama.cpp engine coverage; Xing4.1-Preview left uncovered. C = 59/61 = 0.967 -> 60/61 = 0.984; pareto.py 0 pick changes.",
+          "rationale": "MiniCPM5-15B-A2.5B is a qualifying upstream model added at the 2026-12-17 freeze with an official GGUF whose architecture minicpm5_moe is already registered by the installed llama.cpp build, so a measured row was one download away. The measurement follows the same gated llamabench profile as the other llama.cpp rows (identity, load gate, 3 processes, median/spread, host state), and the row notes the missing tool-call probe and the SVG-only card benchmarks. Xing4.1-Preview is left uncovered honestly: its smallest published export is 184.2 GB, no 128 GB box holds it, and the a2 is format-gated with an untested FlagRelease W8A8-ascend repo. The harness edit makes round 39's discovery rule executable so a missing cited base fails a check. No pick changed; weights remain on /Volumes/Data.",
+          "predicted": {
+            "direction": "up",
+            "from": 0.967,
+            "magnitude": "+0.017",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C rises 59/61 = 0.967 -> 60/61 = 0.984 (+0.017) because openbmb/MiniCPM5-15B-A2.5B gets a measured llama.cpp row on m1u (official Q4_K_M GGUF, minicpm5_moe registered by llama.cpp-latest 7a7142b), while XingChen-AGI/Xing4.1-Preview stays uncovered; confidence 0.8. SECONDARY: gpu -ngl 99, 0 pick changes, internal disk 46.9 GB unchanged, confidence 0.9. SECONDARY rate band, confidence 0.4: decode 20-120 tok/s, prefill 300-3000 t/s. Prediction file prediction-round40.json, written before llama-bench ran."
+          },
+          "observed": {
+            "delta": "+0.017",
+            "metric": "C = covered/candidates",
+            "note": "C 59/61 = 0.967 -> 60/61 = 0.984, as predicted. openbmb/MiniCPM5-15B-A2.5B official Q4_K_M GGUF (9,115,883,936 B = 9.12 GB; size identity pass; general.architecture minicpm5_moe, context_length 524288, 28 blocks, 160 experts top-16+1 shared) measured on m1u via the llamabench profile (llama.cpp 7a7142b20f012d06e9a351e3ab0bc9b6553b9475, llama-bench Metal -ngl 99, pp512/tg129, 3 processes, quiet host load/core 0.180 -> 0.170, swap growth 0.0 GB): decode 134.01/133.67/134.36 median 134.01 tok/s (spread 0.5%), prefill 2096.30/2099.85/2096.26 median 2096.30 t/s (spread 0.2%); gpu row. P3 decode band was FALSIFIED UPWARD (134.01 > 120; prefill 2096.30 in 300-3000); recorded, does not touch primary C prediction. New m1u row MiniCPM5-15B-A2.5B (no coding cell: card charts are SVG only), rowmap entry added, candidate coverage_after_round40=covered + measured export recorded. XingChen-AGI/Xing4.1-Preview remains uncovered (184.2 GB NVFP4 smallest export > 128 GB boxes; a2 format-gated, untested). Harness edit discovery_check.py tested: fails candidates-2026-12-15.json with MISSING from candidates: Qwen4-35B-A3B; passes candidates-2026-12-17.json. pareto.py reports 0 pick changes; internal-disk weights 46.9 GB unchanged. Device lease taken by pausing inkling-2-mini 1M, released, inkling restarted manually and verified n_ctx 1048576 + completion ok.",
+            "value": 0.984,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 40
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

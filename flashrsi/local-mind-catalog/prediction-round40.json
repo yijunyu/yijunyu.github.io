@@ -1,0 +1,41 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 40,
+ "written": "2026-12-17T01:0x UTC, BEFORE the llama-bench measurement ran and BEFORE kpi.py/pareto.py ran on this round's result",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "The 2026-12-17 freeze leaves two uncovered candidates: openbmb/MiniCPM5-15B-A2.5B and XingChen-AGI/Xing4.1-Preview. MiniCPM5-15B-A2.5B publishes an official Q4_K_M GGUF whose header declares general.architecture minicpm5_moe, which llama.cpp-latest 7a7142b registers (LLM_ARCH_MINICPM5_MOE); measure it on m1u. Xing4.1-Preview's smallest export is 184.2 GB (no 128 GB box holds it) so it should stay uncovered this round.",
+ "established_before_this_round_begins": [
+  "llama.cpp-latest at /Volumes/Data/llama.cpp-latest is commit 7a7142b20f012d06e9a351e3ab0bc9b6553b9475 (2026-12-04); src/llama-arch.cpp registers LLM_ARCH_MINICPM5_MOE ('minicpm5_moe') and llama-model.cpp builds llama_model_minicpm5_moe.",
+  "Read from the openbmb/MiniCPM5-15B-A2.5B-GGUF MiniCPM5-15B-A2.5B-Q4_K_M.gguf header by range request: general.architecture = minicpm5_moe, general.name = MiniCPM5-15B-A2.5B-job1616654-iter000164, minicpm5_moe.context_length = 524288, block_count 28, expert_count 160, expert_used_count 16, expert_shared_count 1, leading_dense_block_count 1. HF API file sizes: Q4_K_M 9.1 GB, Q8_0 16.0 GB, BF16 30.0 GB; MLX packs also exist (openbmb/MiniCPM5-15B-A2.5B-MLX).",
+  "candidates-2026-12-17.json has openbmb/MiniCPM5-15B-A2.5B coverage_baseline not covered and XingChen-AGI/Xing4.1-Preview coverage_baseline not covered; all other 59 candidates are covered. Xing4.1-Preview smallest export NVFP4 184.2 GB over 17 shards (FP8 296.1 GB, BF16 572.0 GB); exceeds every 128 GB box; a2 has capacity but is format-gated (w8a8 vLLM-Ascend or q4_0 llama.cpp CANN) and a FlagRelease W8A8-ascend repo exists untested.",
+  "Host order: mini is memory-tight (12.6 GB wired, 4.5 GB swap used), m2max ssh refused, gb10 unreachable; m1u is the fitting host. The studio has no GUI LaunchAgent domain since the 21:53Z reboot; inkling-2-mini 1M and mind-router run as detached processes restarted manually."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "C rises from 59/61 = 0.967 to 60/61 = 0.984 (+0.017): openbmb/MiniCPM5-15B-A2.5B gets a measured llama.cpp row on m1u; Xing4.1-Preview stays uncovered",
+   "why": "official Q4_K_M GGUF declares minicpm5_moe which llama.cpp 7a7142b registers; the 9.1 GB file fits m1u; Xing4.1-Preview has no export under 184.2 GB and no 128 GB box can take it.",
+   "confidence": 0.8,
+   "falsifier": "llama.cpp fails to load or validate minicpm5_moe tensors, leaving C at 59/61 = 0.967."
+  },
+  {
+   "id": "P2",
+   "claim": "The row is gpu (-ngl 99): 9.1 GB Q4_K_M plus KV is well under the m1u 103.08 GB wired limit; no pick changes and internal-disk weights unchanged at 46.9 GB",
+   "why": "15B A2.5B MoE at Q4_K_M is ~9.1 GB; pareto scores come from candidate published_scores (empty for this candidate), so it cannot displace a scored pick; weights stay on /Volumes/Data.",
+   "confidence": 0.9
+  },
+  {
+   "id": "P3",
+   "claim": "llama-bench pp512/tg129 on m1u gives decode 20-120 tok/s and prefill 300-3000 t/s",
+   "why": "MoE with 2.5B active params at 4-bit on an M1 Ultra; 28 layers, 160 experts top-16.",
+   "confidence": 0.4,
+   "falsifier": "a rate outside the band."
+  }
+ ],
+ "harness_edit": {
+  "what": "new flashrsi/local-mind-catalog/discovery_check.py implements the round-39 discovery rule mechanically: it scans every excluded reason for names cited after 'candidate already on the list (...)' and fails if any cited base is absent from candidates. Tested: candidates-2026-12-15.json exits 1 with 'MISSING from candidates: Qwen4-35B-A3B'; candidates-2026-12-17.json exits 0 ('all cited candidates exist in candidates').",
+  "why": "round 39 added the rule as prose; round 40 makes it executable so a later freeze cannot repeat the Qwen4-35B-A3B omission without a failing check."
+ },
+ "measurement_plan": "Download openbmb/MiniCPM5-15B-A2.5B-GGUF MiniCPM5-15B-A2.5B-Q4_K_M.gguf (9.1 GB) to /Volumes/Data/models/MiniCPM5-15B-A2.5B (weights stay on /Volumes/Data, --external-ok). Pause the detached inkling-2-mini 1M server on :8022 for the crsi device-lease window with the owner's session approval, acquire ultrahub slot 1, run nanobench.py --profile llamabench --bin /Volumes/Data/llama.cpp-latest/build/bin/llama-bench --checkpoint /Volumes/Data/models/MiniCPM5-15B-A2.5B/MiniCPM5-15B-A2.5B-Q4_K_M.gguf --ngl 99 --prompt-tokens 512 --decode-tokens 129 --repeats 3 --external-ok, release the lease and restart inkling."
+}

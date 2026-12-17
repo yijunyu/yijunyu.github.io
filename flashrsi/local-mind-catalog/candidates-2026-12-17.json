@@ -6710,9 +6710,11 @@
     "collected": "2026-12-17 from the HF card"
    },
    "coverage_baseline": "not covered",
-   "rows": [],
+   "rows": [
+    "m1u: MiniCPM5-15B-A2.5B (official GGUF Q4_K_M 9.12 GB, llama.cpp 7a7142b llama-bench Metal -ngl 99, 134.01 tok/s decode / 2096.30 t/s prefill pp512/tg129)"
+   ],
    "engine_coverage": {
-    "llama.cpp": "not tried",
+    "llama.cpp": "measured on m1u, llama.cpp 7a7142b llama-bench Metal -ngl 99, MiniCPM5-15B-A2.5B-Q4_K_M.gguf (9.12 GB, minicpm5_moe): 134.01 tok/s decode, 2096.30 t/s prefill (pp512/tg129, 3 reps, quiet host)",
     "Strata": "not tried",
     "mlx-serve": "not tried",
     "mlx-dspark": "not tried",
@@ -6728,9 +6730,11 @@
      "amd395",
      "a2"
     ],
-    "m4mini": "unassessed: ~9.1 GB Q4_K_M plus KV cache against an 11.4 GB working set is tight"
+    "m4mini": "unassessed: ~9.1 GB Q4_K_M plus KV cache against an 11.4 GB working set is tight",
+    "measured_export": "openbmb/MiniCPM5-15B-A2.5B-GGUF Q4_K_M 9,115,883,936 B (9.12 GB), read 2026-12-17; fits m1u/m2max/gb10/amd395/a2; m4mini unassessed"
    },
-   "coverage_after_round39": "not covered"
+   "coverage_after_round39": "not covered",
+   "coverage_after_round40": "covered"
   },
   {
    "id": "XingChen-AGI/Xing4.1-Preview",
