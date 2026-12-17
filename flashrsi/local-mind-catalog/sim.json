@@ -1293,6 +1293,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the last uncovered candidate was read as fitting nowhere because its upstream repos are 184-572 GB, while a published 91.90 GB quantisation of the official weights exists and its deepseek32 GGUF is registered by the installed llama.cpp build",
+      "attempts": [
+        {
+          "action": "Wrote the round-41 fit_rule edit (a candidate's fit must consider published quantisations of its official weights, not only upstream repos; the smallest published pack is the object for placement). Read the zephel01/Xing4.1-Preview-32G96G-GGUF header by range request (general.architecture deepseek32, context_length 1048576, 46 blocks, 256 experts top-8+1 shared, 3 leading dense blocks) and confirmed llama.cpp-latest 7a7142b registers LLM_ARCH_DEEPSEEK32. Downloaded both shards (47.54+44.35=91.90 GB; size identity 2/2 pass) to /Volumes/Data/models/Xing4.1-Preview-32G96G. Paused inkling-2-mini 1M, acquired the ultrahub device lease, ran nanobench.py --profile llamabench --bin llama-bench --ngl 99 --prompt-tokens 512 --decode-tokens 129 --repeats 3 --external-ok, released the lease and restarted inkling. Measured: decode 23.54/23.57/23.58 median 23.57 tok/s (0.2%), prefill 187.26/190.41/190.45 median 190.41 t/s (1.7%), quiet host, swap growth 0.0 GB, gpu. Added m1u row Xing4.1-Preview with the official card's TB 2.1 80.8 / TB 4.0 28.7 / SWE-Bench Pro V2 Hard51 74.5 cells, rowmap entry, coverage_after_round41=covered and engine coverage. C = 60/61 = 0.984 -> 61/61 = 1.000; pareto.py 0 pick changes.",
+          "rationale": "Xing4.1-Preview's own repositories are 184.2 GB NVFP4 / 296.1 GB FP8 / 572.0 GB BF16, none of which fits a 128 GB box; reading only those left the candidate uncovered. The frozen coverage rule counts any quantisation of the same upstream weights, and zephel01 publishes a 91.90 GB two-shard IQ2_XS GGUF of the official FP8 checkpoint whose deepseek32 architecture llama.cpp 7a7142b already registers. Measuring it on m1u closes the last gap honestly: 85.58 GiB fits under the 103.08 GB wired limit, so the row is gpu, and the figures are quiet-host medians over 3 processes with the same gates as every other llama.cpp row. The row carries the upstream card's published scores, the quant pack's BETA/quality caveats and the untested tool-call probe. C reaches 61/61 = 1.000 with no pick change.",
+          "predicted": {
+            "direction": "up",
+            "from": 0.984,
+            "magnitude": "+0.016",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C rises 60/61 = 0.984 -> 61/61 = 1.000 (+0.016) because XingChen-AGI/Xing4.1-Preview gets a measured llama.cpp row on m1u from zephel01's official-weights 91.90 GB IQ2_XS deepseek32 GGUF, and all 61 candidates of the 2026-12-17 freeze are covered; confidence 0.7. SECONDARY: gpu at -ngl 99 if under 103.08 GB wired, else hyb at a measured knee, confidence 0.5. SECONDARY rate band, confidence 0.35: decode 3-40 tok/s, prefill 10-200 t/s. Prediction file prediction-round41.json."
+          },
+          "observed": {
+            "delta": "+0.016",
+            "metric": "C = covered/candidates",
+            "note": "C 60/61 = 0.984 -> 61/61 = 1.000, as predicted: all 61 candidates of the 2026-12-17 freeze are covered. zephel01/Xing4.1-Preview-32G96G-GGUF: two shards 47.54 + 44.35 = 91.90 GB (85.58 GiB, 286.55 B params, IQ2_XS 2.3125 bpw; base_model XingChen-AGI/Xing4.1-Preview; BETA card), GGUF size identity 2/2 pass, header general.architecture deepseek32 (context_length 1048576, 46 blocks, 256 experts top-8 + 1 shared, 3 leading dense blocks, rope original 32768), registered by llama.cpp-latest 7a7142b (LLM_ARCH_DEEPSEEK32). Measured on m1u via llamabench (llama.cpp 7a7142b20f012d06e9a351e3ab0bc9b6553b9475, llama-bench Metal -ngl 99, pp512/tg129, 3 processes, quiet host load/core 0.150 -> 0.128, swap growth 0.0 GB): decode 23.54/23.57/23.58 median 23.57 tok/s (spread 0.2%), prefill 187.26/190.41/190.45 median 190.41 t/s (spread 1.7%); gpu (85.58 GiB < 103.08 GB wired limit; rep1 load 721.9 s from USB, reps 2-3 16.8 s warm). P3 band realised (23.57 in 3-40, 190.41 in 10-200). New m1u row Xing4.1-Preview carries TB 2.1 80.8, TB 4.0 28.7, SWE-Bench Pro V2 Hard51 74.5; rowmap entry; candidate coverage_after_round41=covered; fit_rule round41_edit (fit considers published quantisations of official weights; smallest published pack is the right object: upstream 184.2-572 GB, this 91.90 GB pack fits 128 GB). Harness note: llama-bench rep1 loaded the 91.9 GB from the USB volume in 721.9 s, reps 2-3 from page cache in 16.8 s; only timed rates are published, load time noted. pareto.py reports 0 pick changes; internal-disk weights 46.9 GB unchanged. Device lease taken by pausing inkling-2-mini 1M, released, inkling restarted manually and verified n_ctx 1048576 + completion ok.",
+            "value": 1.0,
+            "verdict": "improved"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 41
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

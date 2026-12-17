@@ -1,0 +1,42 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 41,
+ "written": "2026-12-17T01:1x UTC, BEFORE the llama-bench measurement ran and BEFORE kpi.py/pareto.py ran on this round's result",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "The only remaining uncovered candidate is XingChen-AGI/Xing4.1-Preview. Its own repos are 184.2 GB NVFP4 / 296.1 GB FP8 / 572.0 GB BF16, but zephel01 publishes a 91.9 GB two-shard GGUF quantisation of the official FP8 checkpoint (Xing4.1-Preview-32G96G-GGUF, base_model XingChen-AGI/Xing4.1-Preview, general.architecture deepseek32). llama.cpp-latest 7a7142b registers LLM_ARCH_DEEPSEEK32; the GGUF header has deepseek32.context_length 1048576, 46 blocks, 256 experts top-8 + 1 shared, 3 leading dense blocks. Measure it on m1u.",
+ "established_before_this_round_begins": [
+  "zephel01/Xing4.1-Preview-32G96G-GGUF (apache-2.0, created 2026-12-01, 8080 downloads): Xing4.1-Preview-32G96G-00001-of-00002.gguf 47.5 GB + -00002-of-00002.gguf 44.4 GB = 91.9 GB, plus an imatrix file (0.9 GB, not needed for inference). Card: made from the official FP8 checkpoint (upcast to BF16, nothing else changed), all experts kept, sized for a 32 GB GPU + 96 GB RAM PC; BETA, measured on one PC; tool calls are not yet supported by the Abyss client (the model's <tool_call> form is not mapped to OpenAI/Anthropic calls).",
+  "Range read of the shard-1 GGUF header: general.architecture = deepseek32, general.name = Xing4.1-Preview, deepseek32.block_count = 46, deepseek32.context_length = 1048576, attention.head_count 128, head_count_kv 1, expert_count 256, expert_used_count 8, expert_shared_count 1, leading_dense_block_count 3, nextn_predict_layers 1; rope.scaling.original_context_length 32768.",
+  "llama.cpp-latest at /Volumes/Data/llama.cpp-latest is 7a7142b20f012d06e9a351e3ab0bc9b6553b9475 (2026-12-04) and registers LLM_ARCH_DEEPSEEK32 ('deepseek32') in src/llama-arch.cpp and llama-model.cpp.",
+  "Box fit: 91.9 GB fits m1u 128 GB; at f16 KV 32K for a MLA/DSA head_count_kv=1 model the KV is small; wired limit 103.08 GB leaves ~103 GB. If -ngl 99 does not fit, the knee will be found by varying -ngl and the row published hyb with the measured count, as for the 231.47 GB IQ1_M row.",
+  "Host order: mini memory-tight, m2max ssh refused, gb10 unreachable; m1u is the fitting host. The studio has no GUI LaunchAgent domain since the 21:53Z reboot; inkling-2-mini 1M and mind-router run as detached processes restarted manually."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "C rises from 60/61 = 0.984 to 61/61 = 1.000 (+0.016): XingChen-AGI/Xing4.1-Preview gets a measured llama.cpp row on m1u from the zephel01 official-weights deepseek32 GGUF, and all 61 candidates of the 2026-12-17 freeze are covered",
+   "why": "the 91.9 GB two-shard GGUF is a quantisation of the same upstream XingChen-AGI/Xing4.1-Preview weights and declares deepseek32, which llama.cpp-latest 7a7142b registers; the frozen rule counts a measured row of the same upstream model on a machine it fits.",
+   "confidence": 0.7,
+   "falsifier": "llama.cpp rejects the file/tensors or it cannot load within m1u memory in any -ngl configuration, leaving C at 60/61 = 0.984."
+  },
+  {
+   "id": "P2",
+   "claim": "The row is gpu at -ngl 99 if 91.9 GB + KV + buffers stays under 103.08 GB wired, otherwise hyb at a measured lower -ngl knee",
+   "why": "single-file split 47.5+44.4 GB, MLA head_count_kv=1; the m1u wired limit is 103.08 GB and the model is ~92 GB, so the margin is ~11 GB.",
+   "confidence": 0.5
+  },
+  {
+   "id": "P3",
+   "claim": "llama-bench pp512/tg129 on m1u gives decode 3-40 tok/s and prefill 10-200 t/s; quiet host, swap growth 0.0 GB",
+   "why": "285B MoE with ~17B active at a ~2.4 bpw-ish mixed quantisation; if hybrid, CPU expert work pulls both rates down.",
+   "confidence": 0.35,
+   "falsifier": "a rate outside the stated band."
+  }
+ ],
+ "harness_edit": {
+  "what": "fit_rule round41_edit in candidates-2026-12-17.json: a candidate's fit must consider published quantisations of its official weights (not only upstream-format repos), and the smallest published export is the right object for placement. Xing4.1-Preview's upstream repos are 184.2-572 GB and were read as 'fits nowhere on 128 GB boxes', but zephel01's 91.9 GB two-shard deepseek32 GGUF of the official FP8 checkpoint fits m1u 128 GB; the candidate's fit block is updated with it.",
+  "why": "the frozen discovery rule already counts any quantisation of the weights for coverage; the fit block was looking only at upstream repositories and would have left the candidate as a does-not-fit guess instead of a measurable row. The same correction pattern as round 33/34 (measured file beats estimate) applied to third-party quantisations."
+ },
+ "measurement_plan": "Download both zephel01 Xing4.1-Preview-32G96G shards (91.9 GB) to /Volumes/Data/models/Xing4.1-Preview-32G96G (weights stay on /Volumes/Data, --external-ok). Pause the detached inkling-2-mini 1M server for the device-lease window with the owner's session approval, acquire ultrahub slot 1, run nanobench.py --profile llamabench --bin /Volumes/Data/llama.cpp-latest/build/bin/llama-bench --checkpoint /Volumes/Data/models/Xing4.1-Preview-32G96G/Xing4.1-Preview-32G96G-00001-of-00002.gguf --ngl 99 --prompt-tokens 512 --decode-tokens 129 --repeats 3 --external-ok; if OOM, vary -ngl to find the measured knee and republish with the lower count; release the lease and restart inkling."
+}

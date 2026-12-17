@@ -1,0 +1,134 @@
+{
+ "date": "2026-12-17 02:01:54 +0000",
+ "command": "/Volumes/Data/llama.cpp-latest/build/bin/llama-bench -m /Volumes/Data/models/Xing4.1-Preview-32G96G/Xing4.1-Preview-32G96G-00001-of-00002.gguf -ngl 99 -p 512 -n 129 -r 1",
+ "repeats_requested": 3,
+ "decode": {
+  "n": 3,
+  "median": 23.57,
+  "min": 23.54,
+  "max": 23.58,
+  "spread_pct": 0.2,
+  "all": [
+   23.54,
+   23.57,
+   23.58
+  ]
+ },
+ "prefill": {
+  "n": 3,
+  "median": 190.41,
+  "min": 187.26,
+  "max": 190.45,
+  "spread_pct": 1.7,
+  "all": [
+   187.26,
+   190.41,
+   190.45
+  ]
+ },
+ "decode_tokens": 129,
+ "prompt_tokens": 512,
+ "ngl": 99,
+ "engine_token_counts": {
+  "prompt_tokens_reported": [
+   512
+  ],
+  "decode_tokens_reported": [
+   129
+  ]
+ },
+ "host_before": {
+  "load1": 3.01,
+  "ncpu": 20,
+  "load_per_core": 0.15,
+  "wired_gb": 2.0,
+  "swapusage_raw": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+  "swap_used_gb": 0.0
+ },
+ "host_after": {
+  "load1": 2.56,
+  "ncpu": 20,
+  "load_per_core": 0.128,
+  "wired_gb": 73.8,
+  "swapusage_raw": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+  "swap_used_gb": 0.0
+ },
+ "host_busy": false,
+ "swap_growth_gb": 0,
+ "label": "quiet host",
+ "verdict": "measured",
+ "reps": [
+  {
+   "cmd": "/Volumes/Data/llama.cpp-latest/build/bin/llama-bench -m /Volumes/Data/models/Xing4.1-Preview-32G96G/Xing4.1-Preview-32G96G-00001-of-00002.gguf -ngl 99 -p 512 -n 129 -r 1",
+   "seconds": 721.87,
+   "returncode": 0,
+   "stdout": "| model                          |       size |     params | backend    | threads |            test |                  t/s |\n| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |\n| deepseek32 ?B IQ2_XS - 2.3125 bpw |  85.58 GiB |   286.55 B | MTL,BLAS   |      16 |           pp512 |        187.26 \u00b1 0.00 |\n| deepseek32 ?B IQ2_XS - 2.3125 bpw |  85.58 GiB |   286.55 B | MTL,BLAS   |      16 |           tg129 |         23.54 \u00b1 0.00 |\n\nbuild: 7a7142b (1)\n",
+   "stderr": "ggml_metal_has_tensor: tensor API disabled for pre-M5 and pre-A19 devices\nggml_metal_library_init: using embedded metal library\nggml_metal_library_compile_all: compiled 'fa_aux' library in 0.003 sec\nggml_metal_library_compile_all: compiled 'fa_f16' library in 0.004 sec\nggml_metal_library_compile_all: compiled 'fa_f32' library in 0.003 sec\nggml_metal_library_compile_all: compiled 'fa_q4_0' library in 0.004 sec\nggml_metal_library_compile_all: compiled 'fa_q4_1' library in 0.004 sec\nggml_metal_library_compile_all: compiled 'fa_q5_0' library in 0.015 sec\nggml_metal_library_compile_all: compiled 'fa_q5_1' library in 0.015 sec\nggml_metal_library_compile_all: compiled 'fa_q8_0' library in 0.015 sec\nggml_metal_library_compile_all: compiled 'fa_tensor' library in 0.015 sec\nggml_metal_library_compile_all: compiled 'fa_vec_f16' library in 0.021 sec\nggml_metal_library_compile_all: compiled 'fa_vec_f32' library in 0.017 sec\nggml_metal_library_compile_all: compiled 'fa_vec_q4_0' library in 0.012 sec\nggml_metal_library_compile_all: compiled 'fa_vec_q4_1' library in 0.011 sec\nggml_metal_library_compile_all: compiled 'fa_vec_q5_0' library in 0.009 sec\nggml_metal_library_compile_all: compiled 'fa_vec_q5_1' library in 0.008 sec\nggml_metal_library_compile_all: compiled 'fa_vec_q8_0' library in 0.005 sec\nggml_metal_library_compile_all: compiled 'mul_mv' library in 0.006 sec\nggml_metal_library_compile_all: compiled 'mul_mv_mma' library in 0.017 sec\nggml_metal_library_compile_all: compiled 'mul_mm' library in 0.014 sec\nggml_metal_library_compile_all: compiled 'mul_mm_tensor' library in 0.015 sec\nggml_metal_library_compile_all: compiled 'quantize' library in 0.018 sec\nggml_metal_library_compile_all: compiled 'softmax' library in 0.007 sec\nggml_metal_library_compile_all: compiled 'norm' library in 0.006 sec\nggml_metal_library_compile_all: compiled 'unary' library in 0.005 sec\nggml_metal_library_compile_all: compiled 'binbcast' library in 0.015 sec\nggml_metal_library_compile_all: compiled 'reduce' library in 0.015 sec\nggml_metal_library_compile_all: compiled 'tri' library in 0.012 sec\nggml_metal_library_compile_all: compiled 'ssm' library in 0.012 sec\nggml_metal_library_compile_all: compiled 'wkv' library in 0.020 sec\nggml_metal_library_compile_all: compiled 'gated_delta_net' library in 0.008 sec\nggml_metal_library_compile_all: compiled 'solve_tri' library in 0.008 sec\nggml_metal_library_compile_all: compiled 'rope' library in 0.015 sec\nggml_metal_library_compile_all: compiled 'conv' library in 0.015 sec\nggml_metal_library_compile_all: compiled 'upscale' library in 0.017 sec\nggml_metal_library_compile_all: compiled 'argsort' library in 0.008 sec\nggml_metal_library_compile_all: compiled 'pool' library in 0.006 sec\nggml_metal_library_compile_all: compiled 'misc' library in 0.006 sec\nggml_metal_library_compile_all: loaded 37 libraries from embedded data in 0.021 sec (max single = 0.021 sec)\nggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)\nggml_metal_device_init: GPU name:   MTL0 (Apple M1 Ultra)\nggml_metal_device_init: GPU family: MTLGPUFamilyApple7  (1007)\nggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)\nggml_metal_device_init: simdgroup reduction   = true\nggml_metal_device_init: simdgroup matrix mul. = true\nggml_metal_device_init: has unified memory    = true\nggml_metal_device_init: has bfloat            = true\nggml_metal_device_init: has tensor            = false\nggml_metal_device_init: use residency sets    = true\nggml_metal_device_init: use shared buffers    = true\nggml_metal_device_init: recommendedMaxWorkingSetSize  = 115448.73 MB\n",
+   "rep": 1,
+   "host": {
+    "load1": 2.19,
+    "ncpu": 20,
+    "load_per_core": 0.11,
+    "wired_gb": 70.2,
+    "swapusage_raw": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+    "swap_used_gb": 0.0
+   },
+   "rates": {
+    "prefill": [
+     187.26
+    ],
+    "decode": [
+     23.54
+    ]
+   }
+  },
+  {
+   "cmd": "/Volumes/Data/llama.cpp-latest/build/bin/llama-bench -m /Volumes/Data/models/Xing4.1-Preview-32G96G/Xing4.1-Preview-32G96G-00001-of-00002.gguf -ngl 99 -p 512 -n 129 -r 1",
+   "seconds": 16.85,
+   "returncode": 0,
+   "stdout": "| model                          |       size |     params | backend    | threads |            test |                  t/s |\n| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |\n| deepseek32 ?B IQ2_XS - 2.3125 bpw |  85.58 GiB |   286.55 B | MTL,BLAS   |      16 |           pp512 |        190.41 \u00b1 0.00 |\n| deepseek32 ?B IQ2_XS - 2.3125 bpw |  85.58 GiB |   286.55 B | MTL,BLAS   |      16 |           tg129 |         23.57 \u00b1 0.00 |\n\nbuild: 7a7142b (1)\n",
+   "stderr": "ggml_metal_has_tensor: tensor API disabled for pre-M5 and pre-A19 devices\nggml_metal_library_init: using embedded metal library\nggml_metal_library_compile_all: compiled 'fa_aux' library in 0.003 sec\nggml_metal_library_compile_all: compiled 'fa_f16' library in 0.003 sec\nggml_metal_library_compile_all: compiled 'fa_f32' library in 0.003 sec\nggml_metal_library_compile_all: compiled 'fa_q4_0' library in 0.004 sec\nggml_metal_library_compile_all: compiled 'fa_q4_1' library in 0.004 sec\nggml_metal_library_compile_all: compiled 'fa_q5_0' library in 0.017 sec\nggml_metal_library_compile_all: compiled 'fa_q5_1' library in 0.017 sec\nggml_metal_library_compile_all: compiled 'fa_q8_0' library in 0.018 sec\nggml_metal_library_compile_all: compiled 'fa_tensor' library in 0.003 sec\nggml_metal_library_compile_all: compiled 'fa_vec_f16' library in 0.017 sec\nggml_metal_library_compile_all: compiled 'fa_vec_f32' library in 0.020 sec\nggml_metal_library_compile_all: compiled 'fa_vec_q4_0' library in 0.019 sec\nggml_metal_library_compile_all: compiled 'fa_vec_q4_1' library in 0.014 sec\nggml_metal_library_compile_all: compiled 'fa_vec_q5_0' library in 0.013 sec\nggml_metal_library_compile_all: compiled 'fa_vec_q5_1' library in 0.007 sec\nggml_metal_library_compile_all: compiled 'fa_vec_q8_0' library in 0.006 sec\nggml_metal_library_compile_all: compiled 'mul_mv' library in 0.005 sec\nggml_metal_library_compile_all: compiled 'mul_mv_mma' library in 0.012 sec\nggml_metal_library_compile_all: compiled 'mul_mm' library in 0.010 sec\nggml_metal_library_compile_all: compiled 'mul_mm_tensor' library in 0.017 sec\nggml_metal_library_compile_all: compiled 'quantize' library in 0.018 sec\nggml_metal_library_compile_all: compiled 'softmax' library in 0.005 sec\nggml_metal_library_compile_all: compiled 'norm' library in 0.007 sec\nggml_metal_library_compile_all: compiled 'unary' library in 0.014 sec\nggml_metal_library_compile_all: compiled 'binbcast' library in 0.005 sec\nggml_metal_library_compile_all: compiled 'reduce' library in 0.005 sec\nggml_metal_library_compile_all: compiled 'tri' library in 0.017 sec\nggml_metal_library_compile_all: compiled 'ssm' library in 0.017 sec\nggml_metal_library_compile_all: compiled 'wkv' library in 0.007 sec\nggml_metal_library_compile_all: compiled 'gated_delta_net' library in 0.007 sec\nggml_metal_library_compile_all: compiled 'solve_tri' library in 0.007 sec\nggml_metal_library_compile_all: compiled 'rope' library in 0.004 sec\nggml_metal_library_compile_all: compiled 'conv' library in 0.007 sec\nggml_metal_library_compile_all: compiled 'upscale' library in 0.004 sec\nggml_metal_library_compile_all: compiled 'argsort' library in 0.004 sec\nggml_metal_library_compile_all: compiled 'pool' library in 0.007 sec\nggml_metal_library_compile_all: compiled 'misc' library in 0.007 sec\nggml_metal_library_compile_all: loaded 37 libraries from embedded data in 0.020 sec (max single = 0.020 sec)\nggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)\nggml_metal_device_init: GPU name:   MTL0 (Apple M1 Ultra)\nggml_metal_device_init: GPU family: MTLGPUFamilyApple7  (1007)\nggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)\nggml_metal_device_init: simdgroup reduction   = true\nggml_metal_device_init: simdgroup matrix mul. = true\nggml_metal_device_init: has unified memory    = true\nggml_metal_device_init: has bfloat            = true\nggml_metal_device_init: has tensor            = false\nggml_metal_device_init: use residency sets    = true\nggml_metal_device_init: use shared buffers    = true\nggml_metal_device_init: recommendedMaxWorkingSetSize  = 115448.73 MB\n",
+   "rep": 2,
+   "host": {
+    "load1": 2.64,
+    "ncpu": 20,
+    "load_per_core": 0.132,
+    "wired_gb": 80.4,
+    "swapusage_raw": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+    "swap_used_gb": 0.0
+   },
+   "rates": {
+    "prefill": [
+     190.41
+    ],
+    "decode": [
+     23.57
+    ]
+   }
+  },
+  {
+   "cmd": "/Volumes/Data/llama.cpp-latest/build/bin/llama-bench -m /Volumes/Data/models/Xing4.1-Preview-32G96G/Xing4.1-Preview-32G96G-00001-of-00002.gguf -ngl 99 -p 512 -n 129 -r 1",
+   "seconds": 16.82,
+   "returncode": 0,
+   "stdout": "| model                          |       size |     params | backend    | threads |            test |                  t/s |\n| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |\n| deepseek32 ?B IQ2_XS - 2.3125 bpw |  85.58 GiB |   286.55 B | MTL,BLAS   |      16 |           pp512 |        190.45 \u00b1 0.00 |\n| deepseek32 ?B IQ2_XS - 2.3125 bpw |  85.58 GiB |   286.55 B | MTL,BLAS   |      16 |           tg129 |         23.58 \u00b1 0.00 |\n\nbuild: 7a7142b (1)\n",
+   "stderr": "ggml_metal_has_tensor: tensor API disabled for pre-M5 and pre-A19 devices\nggml_metal_library_init: using embedded metal library\nggml_metal_library_compile_all: compiled 'fa_aux' library in 0.002 sec\nggml_metal_library_compile_all: compiled 'fa_f16' library in 0.003 sec\nggml_metal_library_compile_all: compiled 'fa_f32' library in 0.003 sec\nggml_metal_library_compile_all: compiled 'fa_q4_0' library in 0.003 sec\nggml_metal_library_compile_all: compiled 'fa_q4_1' library in 0.004 sec\nggml_metal_library_compile_all: compiled 'fa_q5_0' library in 0.018 sec\nggml_metal_library_compile_all: compiled 'fa_q5_1' library in 0.018 sec\nggml_metal_library_compile_all: compiled 'fa_q8_0' library in 0.019 sec\nggml_metal_library_compile_all: compiled 'fa_tensor' library in 0.003 sec\nggml_metal_library_compile_all: compiled 'fa_vec_f16' library in 0.017 sec\nggml_metal_library_compile_all: compiled 'fa_vec_f32' library in 0.020 sec\nggml_metal_library_compile_all: compiled 'fa_vec_q4_0' library in 0.020 sec\nggml_metal_library_compile_all: compiled 'fa_vec_q4_1' library in 0.013 sec\nggml_metal_library_compile_all: compiled 'fa_vec_q5_0' library in 0.012 sec\nggml_metal_library_compile_all: compiled 'fa_vec_q5_1' library in 0.008 sec\nggml_metal_library_compile_all: compiled 'fa_vec_q8_0' library in 0.010 sec\nggml_metal_library_compile_all: compiled 'mul_mv' library in 0.005 sec\nggml_metal_library_compile_all: compiled 'mul_mv_mma' library in 0.014 sec\nggml_metal_library_compile_all: compiled 'mul_mm' library in 0.007 sec\nggml_metal_library_compile_all: compiled 'mul_mm_tensor' library in 0.018 sec\nggml_metal_library_compile_all: compiled 'quantize' library in 0.018 sec\nggml_metal_library_compile_all: compiled 'softmax' library in 0.008 sec\nggml_metal_library_compile_all: compiled 'norm' library in 0.007 sec\nggml_metal_library_compile_all: compiled 'unary' library in 0.010 sec\nggml_metal_library_compile_all: compiled 'binbcast' library in 0.007 sec\nggml_metal_library_compile_all: compiled 'reduce' library in 0.018 sec\nggml_metal_library_compile_all: compiled 'tri' library in 0.018 sec\nggml_metal_library_compile_all: compiled 'ssm' library in 0.010 sec\nggml_metal_library_compile_all: compiled 'wkv' library in 0.008 sec\nggml_metal_library_compile_all: compiled 'gated_delta_net' library in 0.008 sec\nggml_metal_library_compile_all: compiled 'solve_tri' library in 0.008 sec\nggml_metal_library_compile_all: compiled 'rope' library in 0.004 sec\nggml_metal_library_compile_all: compiled 'conv' library in 0.004 sec\nggml_metal_library_compile_all: compiled 'upscale' library in 0.008 sec\nggml_metal_library_compile_all: compiled 'argsort' library in 0.004 sec\nggml_metal_library_compile_all: compiled 'pool' library in 0.010 sec\nggml_metal_library_compile_all: compiled 'misc' library in 0.009 sec\nggml_metal_library_compile_all: loaded 37 libraries from embedded data in 0.020 sec (max single = 0.020 sec)\nggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)\nggml_metal_device_init: GPU name:   MTL0 (Apple M1 Ultra)\nggml_metal_device_init: GPU family: MTLGPUFamilyApple7  (1007)\nggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)\nggml_metal_device_init: simdgroup reduction   = true\nggml_metal_device_init: simdgroup matrix mul. = true\nggml_metal_device_init: has unified memory    = true\nggml_metal_device_init: has bfloat            = true\nggml_metal_device_init: has tensor            = false\nggml_metal_device_init: use residency sets    = true\nggml_metal_device_init: use shared buffers    = true\nggml_metal_device_init: recommendedMaxWorkingSetSize  = 115448.73 MB\n",
+   "rep": 3,
+   "host": {
+    "load1": 2.56,
+    "ncpu": 20,
+    "load_per_core": 0.128,
+    "wired_gb": 80.8,
+    "swapusage_raw": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+    "swap_used_gb": 0.0
+   },
+   "rates": {
+    "prefill": [
+     190.45
+    ],
+    "decode": [
+     23.58
+    ]
+   }
+  }
+ ]
+}

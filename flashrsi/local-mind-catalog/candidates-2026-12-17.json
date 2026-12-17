@@ -143,7 +143,8 @@
   "round8_edit": "Round 8, from the round-7 Nemotron-Super failure: box-memory headroom is necessary but not sufficient. Before loading a model whose weights exceed 64 GB or half the box memory, require the host's active plus wired memory to leave room for weights + KV + 20% headroom; if it does not, wait or use another host. The 10% box-memory rule alone let an 82.5 GB file reach 38.4 GB RSS and fill 11.1 of 12.3 GB of swap without running a test.",
   "round11_edit": "Round 11: a no-local-export verdict expires when a new GGUF or MLX export appears; re-read the Hugging Face tree before leaving a candidate uncovered. MiMo-V2.6-Flash-RL moved from no export on 2026-11-23 to a 126.37 GB Q2_K GGUF on 2026-12-02, still above the 128 GB boxes.",
   "round12_edit": "Round 12: engine failure is not a no-fit verdict. A candidate that installs and fits but whose engine cannot start stays uncovered, with the failure recorded in engine_coverage; do not mark it covered with a modes [] row. Hy4-Flash installed 130.5 GB and fits at 59.4 GiB resident, but the Strata hy4 0.1.66 engine failed to compile its MoE pipeline.",
-  "round37_edit": "Round 37: when a published split GGUF's actual shard sizes are read from the Hub, the measured file size replaces the params x bpw estimate for fit placement. Hy4-flash IQ1_S measured 70.90 GB in 2 shards (bartowski, read 2026-12-16) against the 52.3 GB estimate, so m2max is no longer listed as fitting IQ1_S (70.90 + 0.58 KV, x1.1 > 64 GB); m1u/gb10/amd395 still fit."
+  "round37_edit": "Round 37: when a published split GGUF's actual shard sizes are read from the Hub, the measured file size replaces the params x bpw estimate for fit placement. Hy4-flash IQ1_S measured 70.90 GB in 2 shards (bartowski, read 2026-12-16) against the 52.3 GB estimate, so m2max is no longer listed as fitting IQ1_S (70.90 + 0.58 KV, x1.1 > 64 GB); m1u/gb10/amd395 still fit.",
+  "round41_edit": "Round 41: a candidate's fit must consider published quantisations of its official weights, not only upstream-format repos; the smallest published pack is the object for placement. Xing4.1-Preview's upstream repos are 184.2 GB NVFP4 / 296.1 GB FP8 / 572.0 GB BF16 (fit nowhere on 128 GB boxes), but zephel01's 91.90 GB two-shard IQ2_XS GGUF of the official FP8 checkpoint (base_model XingChen-AGI/Xing4.1-Preview, deepseek32) fits m1u and gb10 128 GB and was measured on m1u (23.57 tok/s decode, 190.41 t/s prefill)."
  },
  "kpi": {
   "C_at_previous_freeze": {
@@ -6782,9 +6783,11 @@
     "collected": "2026-12-17 from the model card"
    },
    "coverage_baseline": "not covered",
-   "rows": [],
+   "rows": [
+    "m1u: Xing4.1-Preview (zephel01 IQ2_XS official-weights GGUF 91.90 GB, 2 shards, llama.cpp 7a7142b llama-bench Metal -ngl 99, 23.57 tok/s decode / 190.41 t/s prefill pp512/tg129)"
+   ],
    "engine_coverage": {
-    "llama.cpp": "not tried; no GGUF conversion found 2026-12-17",
+    "llama.cpp": "measured on m1u, llama.cpp 7a7142b llama-bench Metal -ngl 99, zephel01 Xing4.1-Preview-32G96G-GGUF (2 shards 91.90 GB, IQ2_XS, deepseek32): 23.57 tok/s decode, 190.41 t/s prefill (pp512/tg129, 3 reps, quiet host)",
     "Strata": "not tried",
     "mlx-serve": "not tried",
     "mlx-dspark": "not tried",
@@ -6802,9 +6805,11 @@
     "gb10": "no",
     "amd395": "no",
     "a2": "capacity yes (512 GB) but format gate only w8a8 via vLLM-Ascend or q4_0 via llama.cpp CANN; a FlagRelease W8A8-ascend repo exists (untested)",
-    "verdict": "no box can run it today; explicit does-not-fit row not yet written"
+    "verdict": "no box can run it today; explicit does-not-fit row not yet written",
+    "measured_export_gguf": "zephel01/Xing4.1-Preview-32G96G-GGUF: 47.54 + 44.35 = 91.90 GB (85.58 GiB IQ2_XS, 286.55 B params), read 2026-12-17; fits m1u 128 GB (gpu, measured), gb10 128 GB, amd395 128 GB untested; m2max 64 GB and m4mini no"
    },
-   "coverage_after_round39": "not covered"
+   "coverage_after_round39": "not covered",
+   "coverage_after_round41": "covered"
   }
  ],
  "engines_note": "General engines the catalogue tries first where a model fits: Strata, llama.cpp, ggml-rs, and mlx-serve on Apple hosts / MLX weights (added 2026-11-22 by user instruction). For candidates other than Inkling-2-Mini this field is derived from the existing machines.json rows; \"not tried\" means no row on that engine. 2026-11-23: mlx-dspark (DSpark/DFlash speculative decoding on MLX) added as a general engine for Apple hosts beside mlx-serve. 2026-12-15 (round 34): engine coverage is now also recorded for a candidate that FITS NOWHERE, because 'no engine was tried' and 'no engine could be tried' are different claims -- see the DeepSeek-V4.1-Flash-1214 entry, where mlx-serve and mlx-dspark are marked not-tried against a 512 GB pack on a 128 GB host. 2026-12-17 (round 39): three upstream candidates missed at the 2026-12-15 freeze added: Qwen/Qwen4-35B-A3B (already covered by existing m1u rows), openbmb/MiniCPM5-15B-A2.5B and XingChen-AGI/Xing4.1-Preview (both uncovered).",
