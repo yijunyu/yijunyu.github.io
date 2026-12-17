@@ -28,8 +28,21 @@ find ~/models /Volumes/Data/models -maxdepth 3 -iname "*qwen3-4b*" 2>/dev/null |
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--command")
+    ap.add_argument("--proc", type=int)
+    ap.add_argument("--find-qwen34b", action="store_true")
     ap.add_argument("--out")
     a = ap.parse_args()
+    if a.proc:
+        a.command = ("ps -ww -p %d -o pid,ppid,command=; echo ---PPID---; "
+                     "ps -ww -p $(ps -p %d -o ppid= | tr -d ' ') -o pid,ppid,command=; echo ---LAUNCHD---; "
+                     "launchctl list 2>/dev/null | grep -iE 'llama|inkling|ds4' || true") % (a.proc, a.proc)
+    if a.find_qwen34b:
+        a.command = ("ls -l ~/inkling2/bin/llama-server 2>/dev/null; "
+                     "for d in ~/models /Volumes/Data/models ~ /tmp; do "
+                     "find \"$d\" -maxdepth 4 \( -iname '*Qwen3-4B*' -o -iname '*qwen3-4b*' \) 2>/dev/null | head -30; done; "
+                     "for b in ~/llama.cpp*/build*/bin/llama-server ~/llama.cpp/build*/bin/llama-server "
+                     "~/inkling2/bin/llama-server /opt/homebrew/bin/llama-server /usr/local/bin/llama-server; do "
+                     "ls -l $b 2>/dev/null; done | head -20")
     cmd = ["ssh", "-o", "ConnectTimeout=4", "-o", "BatchMode=yes", HOST,
            a.command if a.command else REMOTE]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)

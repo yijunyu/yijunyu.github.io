@@ -1,0 +1,33 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 63,
+ "written": "2026-12-17T07:4x UTC, BEFORE pausing the m4mini resident service and probing Qwen3-4B and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Owner approved pausing the m4mini resident llama-server (PID 3471, RSS 8.17 GB, port 8030) for now. Capture its exact command line/parent/LaunchAgent so it can be restored, stop it gracefully, find the Qwen3-4B weights and llama.cpp/llama-server on m4mini, and run the bounded toolprobe checks for the m4mini Qwen3-4B row (17x23=391 and streaming get_weather {\"city\":\"Paris\"}); restore the resident service afterwards.",
+ "established_before_this_round_begins": [
+  "C = 61/61 = 1.000; pareto 0; internal-disk 31.0 GB; coverage, internal-disk and pick-probe-qwen38-strata exhausted; open other-host-probes and new-candidate-discovery.",
+  "Round 62 mini_probe.py: m4mini (Apple M4 16 GB, macOS 26.5.2) is reachable via ssh Yijuns-Mac-mini.local but 15G used / 145M unused, swap 4485.75M of 5120M used; resident llama-server PID 3471 RSS 8.17 GB listening *:8030; ds4-server :8898, node :18789, pip :8765; disk / 47% used.",
+  "Owner now says: pause m4mini service for now."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "Stopping the m4mini llama-server frees enough memory (roughly 8 GB RSS plus compressor) to start a bounded Qwen3-4B llama-server on m4mini; Qwen3-4B weights and a llama.cpp server binary are available on m4mini; both toolprobe checks pass (17x23 = 391; streaming get_weather {\"city\":\"Paris\"}), and the m4mini Qwen3-4B row gains probes with a note on engine/file/context. The resident service is restored after the probe.",
+   "why": "owner authorized pausing the resident service; Qwen3-4B is a small ~2.5 GB model whose cached 40k context fits in the freed memory; all other m1u/amd395 rows passed the same two checks.",
+   "confidence": 0.55,
+   "falsifier": "no Qwen3-4B weights or server binary on m4mini, start fails/OOM, or any check fails; then restore service and record exact obstacle."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 31.0 GB unchanged.",
+   "why": "only probes/checks on an existing pick row; no candidate/rate/internal-disk change.",
+   "confidence": 0.95
+  }
+ ],
+ "harness_edit": {
+  "what": "extend mini_probe.py with --proc (restart command capture), --model-find (bounded locator for Qwen3-4B GGUF and llama-server binaries), and --command for the pause/restart steps, so the m4mini service pause and Qwen3-4B probe are repeatable and the exact resident command is saved.",
+  "why": "the owner approved a pause; capturing the exact command/parent before stopping is needed to restore the service safely, and the locator avoids guessing model paths."
+ },
+ "measurement_plan": "Write prediction; extend mini_probe.py; ssh m4mini to capture PID 3471 command/parent/launchd label; stop PID 3471 gracefully (SIGTERM) and verify memory freed; locate Qwen3-4B weights/llama-server; start llama-server for Qwen3-4B on 127.0.0.1:8191 with small ctx; tunnel port and run toolprobe.py --url http://127.0.0.1:<local> --model ... --out toolprobe-round63-m4mini-qwen3-4b.json; attach probes/note to m4mini Qwen3-4B row; stop test server; restore resident service from captured command; verify its port 8030; kpi/pareto, sim record, commit."
+}

@@ -1,0 +1,63 @@
+{
+ "date": "2026-12-17 12:14:12 +0000",
+ "url": "http://127.0.0.1:18191",
+ "model": "qwen3-4b",
+ "seed": 42,
+ "check_17x23": {
+  "pass": true,
+  "answer": "391",
+  "reasoning_present": false,
+  "finish_reason": "stop",
+  "model": "qwen3-4b",
+  "id": "chatcmpl-dT6sKeHeLVlJBshSoTVs7uKOMzklZVTZ",
+  "system_fingerprint": "b1-225a534",
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 27,
+   "total_tokens": 31,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  }
+ },
+ "tool_call": {
+  "pass": true,
+  "calls": [
+   {
+    "name": "get_weather",
+    "arguments": "{\"city\": \"Paris\"}",
+    "parsed": {
+     "city": "Paris"
+    },
+    "valid": true
+   }
+  ],
+  "content": "",
+  "model": "qwen3-4b",
+  "finish_reason": "tool_calls",
+  "system_fingerprint": "b1-225a534",
+  "usage": null,
+  "raw_tail": [
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":null}}],\"created\":1797509652,\"id\":\"chatcmpl-TuQuXtMl7OB0BbYIZF2ougts3DJkgWW5\",\"model\":\"qwen3-4b\",\"system_fingerprint\":\"b1-225a534\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"Hq28KaO5VUk2AUoTlj4ntEmpBvrTpJgL\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"{\"}}]}}],\"created\":1797509652,\"id\":\"chatcmpl-TuQuXtMl7OB0BbYIZF2ougts3DJkgWW5\",\"model\":\"qwen3-4b\",\"system_finger",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"\"}}]}}],\"created\":1797509652,\"id\":\"chatcmpl-TuQuXtMl7OB0BbYIZF2ougts3DJkgWW5\",\"model\":\"qwen3-4b\",\"system_fingerprint\":\"b1-225a534\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"city\"}}]}}],\"created\":1797509652,\"id\":\"chatcmpl-TuQuXtMl7OB0BbYIZF2ougts3DJkgWW5\",\"model\":\"qwen3-4b\",\"system_fingerprint\":\"b1-225a534\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\":\"}}]}}],\"created\":1797509652,\"id\":\"chatcmpl-TuQuXtMl7OB0BbYIZF2ougts3DJkgWW5\",\"model\":\"qwen3-4b\",\"system_fingerprint\":\"b1-225a534\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\" \\\"\"}}]}}],\"created\":1797509652,\"id\":\"chatcmpl-TuQuXtMl7OB0BbYIZF2ougts3DJkgWW5\",\"model\":\"qwen3-4b\",\"system_fingerprint\":\"b1-225a534\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"Paris\"}}]}}],\"created\":1797509652,\"id\":\"chatcmpl-TuQuXtMl7OB0BbYIZF2ougts3DJkgWW5\",\"model\":\"qwen3-4b\",\"system_fingerprint\":\"b1-225a534\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"}\"}}]}}],\"created\":1797509652,\"id\":\"chatcmpl-TuQuXtMl7OB0BbYIZF2ougts3DJkgWW5\",\"model\":\"qwen3-4b\",\"system_fingerprint\":\"b1-225a534\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"delta\":{}}],\"created\":1797509652,\"id\":\"chatcmpl-TuQuXtMl7OB0BbYIZF2ougts3DJkgWW5\",\"model\":\"qwen3-4b\",\"system_fingerprint\":\"b1-225a534\",\"object\":\"chat.completion.chunk\",\"timings\":{\"cache_n\":1,\"prompt_n\":173,\"prompt_ms\":459.995,\"prompt_per_tok",
+   "data: [DONE]"
+  ]
+ },
+ "check_17x23_seconds": 0.3,
+ "tool_call_seconds": 0.98,
+ "seconds": 1.28,
+ "host_before": {
+  "load1": 3.9
+ },
+ "host_after": {
+  "load1": 3.9
+ },
+ "note": "m4mini (Apple M4 16GB, macOS 26.5.2), ssh Yijuns-Mac-mini.local; resident Inkling llama-server (launchd com.local.inkling2-mini on :8030) paused by owner approval; Qwen3-4B official Qwen/Qwen3-4B-GGUF@bc640142 Q4_K_M 2,497,280,256 bytes (sha256 7485fe6f11af...4fdf5), served by /Users/yijun/inkling2/bin/llama-server on 127.0.0.1:8191 via ssh tunnel, ctx 8192, -ngl 99 -fa on --jinja; row cites llama.cpp + ds4 kernels 36.2 tok/s @40k ctx"
+}
