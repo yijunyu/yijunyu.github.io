@@ -1,0 +1,34 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 66,
+ "written": "2026-12-17T08:4x UTC, BEFORE pausing m4mini services, downloading Inkling-2-Mini UD-IQ2_XXS and probing it, and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Use the owner's permission that m4mini may stop its existing services and close the last m4mini pick probe gap: the Inkling-2-Mini UD-IQ2_XXS row has check_17x23 pass but tool_call is missing. Pause the resident m4mini Inkling/other services, obtain unsloth's Inkling-2-Mini UD-IQ2_XXS GGUF (~8.49 GB) on m4mini (disk had ~14 GB free before Qwen3-4B, ~11.6 GB now), serve it with /Users/yijun/inkling2/bin/llama-server, run toolprobe.py checks (17x23=391 and streaming get_weather {\"city\":\"Paris\"}), record the exact result (pass or fail) on the row, then restore the resident services.",
+ "established_before_this_round_begins": [
+  "C = 61/61 = 1.000; pareto 0; internal-disk 31.0 GB; coverage, internal-disk and pick-probe-qwen38-strata exhausted; open cells other-host-probes and new-candidate-discovery.",
+  "Round 62/63: m4mini is reachable (ssh Yijuns-Mac-mini.local), 16 GB M4, services: launchd com.local.inkling2-mini llama-server *:8030 RSS ~8.2-9.0 GB, ds4-server :8898, node :18789, pip-serve :8765, plus Inkling Uncensored AD-IQ2_M weights and Qwen3-4B weights; round 63 owner approved pause and Qwen3-4B both checks passed, service restored PID 43623.",
+  "Owner now says m4mini could stop the existing services there; gb10 off, a2=910b out of scope; m2max=localhost:2333 probed for Qwen3-4B and MiniCPM-V 4.7 in round 65.",
+  "m4mini Inkling-2-Mini UD-IQ2_XXS row currently has probes {'check_17x23': 'pass', 'date': '2026-11-22'} and no tool_call."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "Stopping the m4mini services (at least launchd com.local.inkling2-mini; more if needed) frees enough memory and disk for unsloth Inkling-2-Mini UD-IQ2_XXS (~8.49 GB) to be downloaded and served on m4mini via /Users/yijun/inkling2/bin/llama-server; the 17x23 check passes (391). The tool_call check passes with valid get_weather {\"city\":\"Paris\"} if the model's chat template supports tools (confidence split: open-weight Inkling UD-IQ2_XXS tool calling may be unreliable; if it fails, the exact fail is recorded honestly). Resident services are restored afterwards.",
+   "why": "owner explicitly permits stopping m4mini services; Inkling-2-Mini UD-IQ2_XXS is the same family as the existing Inkling Uncensored model and the available llama-server is the inkling2 build; 17x23 already passed on this row earlier; tool calling is the unverified part.",
+   "confidence": 0.5,
+   "falsifier": "download/load fails or OOM, 17x23 fails, or tool_call fails (which is a recorded finding, not fabricated)."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, studio internal-disk 31.0 GB unchanged (the UD-IQ2_XXS download goes to m4mini's disk, not the studio internal paths kpi.py counts).",
+   "why": "only a remote m4mini probe/row update; no candidate, rate or studio internal weights change.",
+   "confidence": 0.95
+  }
+ ],
+ "harness_edit": {
+  "what": "extend mini_probe.py with --stop-inkling (capture pid/command then launchctl bootout gui/UID/com.local.inkling2-mini), --restore-inkling (bootstrap the plist and verify port 8030), and --list-services (ps/lsof snapshot) so m4mini pause/restore is repeatable with the owner's standing permission.",
+  "why": "the owner now permits stopping existing services on m4mini; the pause/restore sequence should be executable and recorded for repeatable probes rather than hand-run ssh commands."
+ },
+ "measurement_plan": "Write prediction; extend mini_probe.py; find unsloth Inkling-2-Mini UD-IQ2_XXS GGUF file/size/sha from HF; download to m4mini ~/models/inkling-2/ (check disk free / maybe remove unneeded qwen3-4b? keep), stop m4mini services via mini_probe --stop-inkling (and other services if memory requires), serve UD-IQ2_XXS with inkling2 llama-server on 127.0.0.1:8191 ctx 8192/4096, tunnel and run toolprobe.py --out toolprobe-round66-m4mini-inkling-udiq2xxs.json; attach exact probes (including tool_call pass/fail) and note to m4mini row; stop server, restore services, verify port 8030; kpi/pareto, sim record, commit."
+}

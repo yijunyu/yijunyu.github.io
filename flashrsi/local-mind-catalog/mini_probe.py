@@ -30,8 +30,20 @@ def main():
     ap.add_argument("--command")
     ap.add_argument("--proc", type=int)
     ap.add_argument("--find-qwen34b", action="store_true")
+    ap.add_argument("--stop-inkling", action="store_true")
+    ap.add_argument("--restore-inkling", action="store_true")
+    ap.add_argument("--list-services", action="store_true")
     ap.add_argument("--out")
     a = ap.parse_args()
+    if a.list_services:
+        a.command = "ps ax -o pid,rss,comm | sort -nrk 2 | head -12; echo ---; lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null | head -30"
+    if a.stop_inkling:
+        a.command = "launchctl bootout gui/$(id -u)/com.local.inkling2-mini 2>&1 || true; sleep 3; lsof -nP -iTCP:8030 -sTCP:LISTEN 2>/dev/null | tail -2; pgrep -fl llama-server || echo no-llama-server"
+    if a.restore_inkling:
+        a.command = ("launchctl bootstrap gui/$(id -u) /Users/yijun/Library/LaunchAgents/com.local.inkling2-mini.plist 2>&1 || true; sleep 6; "
+                     "launchctl print gui/$(id -u)/com.local.inkling2-mini 2>&1 | grep -E 'state =|pid =' | head -5; "
+                     "lsof -nP -iTCP:8030 -sTCP:LISTEN 2>/dev/null | tail -2; "
+                     "ps ax -o pid,rss,command | grep '[l]lama-server' | head -2 | cut -c1-140")
     if a.proc:
         a.command = ("ps -ww -p %d -o pid,ppid,command=; echo ---PPID---; "
                      "ps -ww -p $(ps -p %d -o ppid= | tr -d ' ') -o pid,ppid,command=; echo ---LAUNCHD---; "
@@ -39,7 +51,7 @@ def main():
     if a.find_qwen34b:
         a.command = ("ls -l ~/inkling2/bin/llama-server 2>/dev/null; "
                      "for d in ~/models /Volumes/Data/models ~ /tmp; do "
-                     "find \"$d\" -maxdepth 4 \( -iname '*Qwen3-4B*' -o -iname '*qwen3-4b*' \) 2>/dev/null | head -30; done; "
+                     "find \"$d\" -maxdepth 4 \\( -iname '*Qwen3-4B*' -o -iname '*qwen3-4b*' \) 2>/dev/null | head -30; done; "
                      "for b in ~/llama.cpp*/build*/bin/llama-server ~/llama.cpp/build*/bin/llama-server "
                      "~/inkling2/bin/llama-server /opt/homebrew/bin/llama-server /usr/local/bin/llama-server; do "
                      "ls -l $b 2>/dev/null; done | head -20")
