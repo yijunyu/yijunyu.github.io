@@ -31,6 +31,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8090)
     ap.add_argument("--seconds", type=int, default=45)
+    ap.add_argument("--family", default="qwen")
+    ap.add_argument("--model", default="IQ3_S")
+    ap.add_argument("--context", type=int, default=8192)
+    ap.add_argument("--model-path")
+    ap.add_argument("--preset")
     ap.add_argument("--out")
     a = ap.parse_args()
     if not os.path.exists(EXE):
@@ -38,10 +43,14 @@ def main():
         return 2
     data = "/Volumes/Data/models/hy4-flash"
     before = disk_used(data)
-    cmd = [EXE, "launch", "--family", "swift", "--model", "IQ3_S",
-           "--context", "8192", "--vision", "off", "--tune", "skip",
+    cmd = [EXE, "launch", "--family", a.family, "--model", a.model,
+           "--context", str(a.context), "--vision", "off", "--tune", "skip",
            "--access", "local", "--port", str(a.port), "--mtp", "off",
            "--no-tui", "--yes", "--output", "json"]
+    if a.model_path:
+        cmd += ["--model-path", a.model_path]
+    if a.preset:
+        cmd += ["--save-preset", a.preset]
     t0 = time.time()
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     timed_out = False

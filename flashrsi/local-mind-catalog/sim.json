@@ -1820,6 +1820,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the m1u Qwen3.8-Flash-Next Strata pick cannot be probed from the local UD-Q2_K_XL folder because Strata's native engine requires an untied output.weight and the local GGUF packs tied output embeddings; the official IQ3_S pack needs an 83.6 GB download",
+      "attempts": [
+        {
+          "action": "Extended strata_probe.py with family/model/model-path/context/preset options (round harness edit). Took ultrahub lease with inkling paused. Ran bounded Strata launch from /Volumes/Data/models/qwen38fn/UD-Q2_K_XL with --family qwen --model IQ3_S --model-path ... --plan (ok own_files=true download 0). First launch failed in iq_pack.py requiring BF16 for Q8_0 projections; ran iq_pack.py --compat-bf16 to /Volumes/Data/packs/iq3_s (2.9 GB, 19.6 s); relaunch failed at engine load after 56 s with `strata metal: the model has no tensor output.weight`. No server started, no probes attached; deleted the temporary preset; updated PLAN.md evidence; C 61/61, pareto 0, internal-disk 31.0 GB; released lease and restored inkling n_ctx 1048576.",
+          "rationale": "Round 57 established the correct family qwen and 83.6 GB IQ3_S download obstacle. Before spending that bandwidth, test the local Qwen3.8-Flash-Next UD-Q2_K_XL folder through Strata --model-path. The bounded test resolved it: setup can pack with --compat-bf16 but the Strata native engine then rejects the tied output head, so local substitution is not viable and the remaining options are the 83.6 GB official IQ3_S download or recording artifact-absence. No KPI input changed.",
+          "predicted": {
+            "direction": "flat",
+            "from": 1.0,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C flat 1.000, pareto 0, internal-disk 31.0 GB; SECONDARY local UD-Q2_K_XL via Strata --model-path launches and passes both probes; confidence 0.55. Prediction file prediction-round58.json."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C 61/61 = 1.000; pareto 0; internal-disk 31.0 GB. Bounded Strata launch from local UD-Q2_K_XL via --model-path: plan ok own_files=true download 0; first launch failed in iq_pack.py because Q8_0 projections need --compat-bf16; manual iq_pack.py --compat-bf16 succeeded (19.6 s, /Volumes/Data/packs/iq3_s 2.9 GB, 195 tensors 1.20 GiB compat-bf16); relaunch failed at engine 0.1.70 load (exit 1) `strata metal: the model has no tensor output.weight` (local GGUF lacks untied output head). No server, no probes; preset deleted; PLAN.md updated; pick row remains unprobed. Lease released, inkling n_ctx 1048576.",
+            "value": 1.0,
+            "verdict": "no-effect"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 58
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

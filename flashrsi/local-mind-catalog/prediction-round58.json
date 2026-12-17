@@ -1,0 +1,33 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 58,
+ "written": "2026-12-17T05:5x UTC, BEFORE the bounded Strata launch using the local Qwen3.8-Flash-Next UD-Q2_K_XL folder and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Resolve the last unprobed m1u pick without an 83.6 GB download: Strata launch --family qwen --model IQ3_S --model-path /Volumes/Data/models/qwen38fn/UD-Q2_K_XL --plan accepts the local folder with own_files=true and download.gb=0. Start Strata from that local folder on port 8090 (8192 ctx, mtp off, tune skip), resolve /v1/models, run toolprobe.py checks, then stop Strata and record the row probes with a note that the served quant/files (UD-Q2_K_XL, engine 0.1.70) differ from the Strata 0.2.9 pick row (GSQ-RCO-IQ3_S 88.8 GB).",
+ "established_before_this_round_begins": [
+  "C = 61/61 = 1.000; pareto 0 pick changes; internal-disk 31.0 GB; coverage and internal-disk cells exhausted; open cells pick-probe-qwen38-strata, other-host-probes, new-candidate-discovery.",
+  "Round 57 established: correct family is qwen; Strata IQ3_S package wants an 83.6 GB download; local UD-Q2_K_XL rejected as a model size unless passed via --model-path with a known size; plan with --model IQ3_S --model-path <local UD-Q2_K_XL folder> returns ok with own_files=true and download.gb=0.",
+  "All other m1u and amd395 picks are probed; this local-folder launch is the cheap way to exercise the Strata runtime on Qwen3.8-Flash-Next without downloading 83.6 GB."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "The bounded Strata launch from the local UD-Q2_K_XL folder starts a server on 127.0.0.1:8090 without downloading (disk delta ~0) and serves Qwen3.8-Flash-Next; both toolprobe checks pass (17x23 = 391; streaming get_weather {\"city\":\"Paris\"}). The m1u Qwen3.8-Flash-Next Strata pick row gains Our-checks probes with a note that the probe used local UD-Q2_K_XL files via --model-path with engine 0.1.70, differing from the pick row's 88.8 GB GSQ-RCO-IQ3_S / Strata 0.2.9 artifact; cell pick-probe-qwen38-strata can then be exhausted or narrowed.",
+   "why": "plan accepted --model-path IQ3_S with the local folder own_files=true, download.gb=0; the same model passed both checks on m1u llama.cpp in round 50; Strata engine 0.1.70 is installed and usable.",
+   "confidence": 0.55,
+   "falsifier": "Strata launch fails on local-folder layout/quant, or any check fails; then no probes are attached and the obstacle is recorded."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 31.0 GB unchanged.",
+   "why": "only probes on an existing pick row are added; no candidate, rate or disk change.",
+   "confidence": 0.95
+  }
+ ],
+ "harness_edit": {
+  "what": "extend flashrsi/local-mind-catalog/strata_probe.py with --family, --model, --model-path, --context, --preset and --seconds, so it can run the bounded local-folder launch (qwen / IQ3_S / path) instead of the hardcoded swift family.",
+  "why": "the inherited script hardcoded the wrong family; a parameterized bounded launcher records stdout/stderr, disk delta, and /v1/models for the actual probe workflow."
+ },
+ "measurement_plan": "Write prediction; edit strata_probe.py; pause inkling, acquire ultrahub lease, run strata_probe.py --family qwen --model IQ3_S --model-path /Volumes/Data/models/qwen38fn/UD-Q2_K_XL --port 8090 --seconds 120 --out /tmp/strata58.json; if /v1/models answers, run toolprobe.py --url http://127.0.0.1:8090 --model <id> --out toolprobe-round58-qwen38-strata.json and attach probes to the m1u Qwen3.8-Flash-Next Strata pick row with the differing-artifact note; stop Strata with strata launch --stop --preset qwen38-strata-probe; verify port closed; release lease; restart inkling and verify n_ctx 1048576; update PLAN/cell, kpi/pareto, sim record, commit."
+}
