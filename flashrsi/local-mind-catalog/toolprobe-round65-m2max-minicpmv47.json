@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-17 12:22:47 +0000",
+ "url": "http://127.0.0.1:18193",
+ "model": "minicpm-v-4.7",
+ "seed": 42,
+ "check_17x23": {
+  "pass": true,
+  "answer": "391",
+  "reasoning_present": false,
+  "finish_reason": "stop",
+  "model": "minicpm-v-4.7",
+  "id": "chatcmpl-FngvDNgAIvzVKmmGTCpYerTMNLAtMnT8",
+  "system_fingerprint": "b1-76f46ad",
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 27,
+   "total_tokens": 31,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  }
+ },
+ "tool_call": {
+  "pass": true,
+  "calls": [
+   {
+    "name": "get_weather",
+    "arguments": "{\"city\":\"Paris\"}",
+    "parsed": {
+     "city": "Paris"
+    },
+    "valid": true
+   }
+  ],
+  "content": "",
+  "model": "minicpm-v-4.7",
+  "finish_reason": "tool_calls",
+  "system_fingerprint": "b1-76f46ad",
+  "usage": null,
+  "raw_tail": [
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":null}}],\"created\":1797510166,\"id\":\"chatcmpl-vdt57n3HR2z8qwKwD0JFjagQJVpl0QJ4\",\"model\":\"minicpm-v-4.7\",\"system_fingerprint\":\"b1-76f46ad\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"fVog0SJIgaTZYRAtdNiWtY4eI54JAHmU\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"{\"}}]}}],\"created\":1797510166,\"id\":\"chatcmpl-vdt57n3HR2z8qwKwD0JFjagQJVpl0QJ4\",\"model\":\"minicpm-v-4.7\",\"system_f",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"city\\\":\\\"\"}}]}}],\"created\":1797510167,\"id\":\"chatcmpl-vdt57n3HR2z8qwKwD0JFjagQJVpl0QJ4\",\"model\":\"minicpm-v-4.7\",\"system_fingerprint\":\"b1-76f46ad\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"Paris\"}}]}}],\"created\":1797510167,\"id\":\"chatcmpl-vdt57n3HR2z8qwKwD0JFjagQJVpl0QJ4\",\"model\":\"minicpm-v-4.7\",\"system_fingerprint\":\"b1-76f46ad\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"\"}}]}}],\"created\":1797510167,\"id\":\"chatcmpl-vdt57n3HR2z8qwKwD0JFjagQJVpl0QJ4\",\"model\":\"minicpm-v-4.7\",\"system_fingerprint\":\"b1-76f46ad\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"}\"}}]}}],\"created\":1797510167,\"id\":\"chatcmpl-vdt57n3HR2z8qwKwD0JFjagQJVpl0QJ4\",\"model\":\"minicpm-v-4.7\",\"system_fingerprint\":\"b1-76f46ad\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"delta\":{}}],\"created\":1797510167,\"id\":\"chatcmpl-vdt57n3HR2z8qwKwD0JFjagQJVpl0QJ4\",\"model\":\"minicpm-v-4.7\",\"system_fingerprint\":\"b1-76f46ad\",\"object\":\"chat.completion.chunk\",\"timings\":{\"cache_n\":0,\"prompt_n\":293,\"prompt_ms\":672.504,\"prompt_pe",
+   "data: [DONE]"
+  ]
+ },
+ "check_17x23_seconds": 0.55,
+ "tool_call_seconds": 1.11,
+ "seconds": 1.66,
+ "host_before": {
+  "load1": 4.15
+ },
+ "host_after": {
+  "load1": 4.15
+ },
+ "note": "m2max (M2 Max 64GB, macOS 27.2.1, Yijuns-MacBook-Pro.local) via ssh localhost:2333 user yijunyu (mac-3); /Users/yijunyu/models/minicpm/MiniCPM-V-4_7-35B-A3B-Q4_K_M.gguf 21,166,255,008 bytes; llama-server /Users/yijunyu/llama.cpp/build/bin/llama-server, ctx 4096, -ngl 99 -fa on --jinja, text-only probe (no mmproj/vision), model loaded while host had ~4.5G unused and 59G used; row cites llama.cpp 66.4 tok/s"
+}

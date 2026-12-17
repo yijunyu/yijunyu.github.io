@@ -1,0 +1,40 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 65,
+ "written": "2026-12-17T08:2x UTC, BEFORE the corrected ssh mac-3 port-2333 probe, m2max readiness check, and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Owner corrections: `mac-3` is the m2max host at SSH port 2333 (not default 22); gb10 is off and a2=910b is not necessary for now; m4mini may stop its existing services there. Update obstacle_probe.py to probe `ssh -p 2333 mac-3` (and port 2333 for mac-3.ultrahub), collect m2max readiness (identity, memory, models, llama-server/binaries, resident services) and, if an unprobed m2max pick can be served/probed, run its toolprobe checks.",
+ "established_before_this_round_begins": [
+  "C = 61/61 = 1.000; pareto 0; internal-disk 31.0 GB; coverage, internal-disk and pick-probe-qwen38-strata exhausted; open cells other-host-probes and new-candidate-discovery.",
+  "Rounds 61/64: ssh mac-3 and mac-3.ultrahub default port 22 timed out; `Host mac` in ~/.ssh/config is localhost:2223, not m2max; m4mini reachable and its Qwen3-4B pick probed in round 63; discovery only derivative LoyalAI/loyal-6gb.",
+  "Owner now says mac-3 is at port 2333, gb10 is off, a2=910b not necessary now, and m4mini could stop its existing services."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "`ssh -p 2333 -o ConnectTimeout=4 -o BatchMode=yes mac-3 true` succeeds (rc 0) and identifies an Apple M2 Max 64 GB laptop; m2max is reachable via port 2333 while gb10/a2 remain out of scope.",
+   "why": "owner states mac-3 is at port 2333; earlier attempts used the default port 22, so the timeout was the wrong port.",
+   "confidence": 0.8,
+   "falsifier": "port 2333 ssh also fails or the host identity is not the M2 Max laptop."
+  },
+  {
+   "id": "P2",
+   "claim": "m2max readiness shows either existing model/llama-server assets or enough capacity to serve at least one unprobed m2max pick (MiniCPM-V 4.7, Muse Glimmer 30B, Laguna-S-2.1, or Qwen3-4B); if one can be served within the bounded round, its toolprobe passes both checks (17x23=391; streaming get_weather {\"city\":\"Paris\"}) and the m2max row gains probes with a condition note. If assets are missing/too heavy, the exact readiness obstacle is recorded instead.",
+   "why": "m2max is a 64 GB box with many measured rows; the probe checks are cheap once a server is reachable; model assets may or may not still be present on disk.",
+   "confidence": 0.5,
+   "falsifier": "no pick can be served (missing assets/too heavy/start failure) or any check fails; then no probes and obstacle recorded."
+  },
+  {
+   "id": "P3",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 31.0 GB unchanged.",
+   "why": "probe/readiness only; no candidate/rate/internal weights change.",
+   "confidence": 0.95
+  }
+ ],
+ "harness_edit": {
+  "what": "obstacle_probe.py: add ssh port support and check mac-3/mac-3.ultrahub at port 2333 (plus m2max readiness record: hostname, macOS, arm64, memory, cpu, model dirs, llama-server binaries); add new m2max_probe.py for repeatable ssh -p 2333 readiness/command records; note gb10 off and a2=910b out of scope.",
+  "why": "owner corrected the mac-3 SSH port to 2333; the previous check used default port 22 and gave a false unreachable result."
+ },
+ "measurement_plan": "Write prediction; update obstacle_probe.py / add m2max_probe.py; pause inkling, acquire ultrahub lease, run obstacle_probe.py and m2max_probe.py readiness against ssh -p 2333 mac-3; release lease/restart inkling if no GPU work follows; inspect readiness; if an unprobed m2max pick can be served, run llama-server + ssh tunnel + toolprobe.py and attach probes to its row; update PLAN/provenance/loops; kpi/pareto; sim record; commit."
+}

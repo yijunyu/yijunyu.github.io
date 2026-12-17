@@ -19,10 +19,15 @@ def m2max():
         return "unreachable: %s" % exc
 
 
-def ssh_check(host, remote="true"):
+def ssh_check(host, remote="true", port=None, user=None):
     try:
-        r = subprocess.run(["ssh", "-o", "ConnectTimeout=3", "-o", "BatchMode=yes", host, remote],
-                           capture_output=True, text=True, timeout=12)
+        cmd = ["ssh", "-o", "ConnectTimeout=3", "-o", "BatchMode=yes"]
+        if port:
+            cmd += ["-p", str(port)]
+        if user:
+            cmd += ["-o", "User=%s" % user]
+        cmd += [host, remote]
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=12)
         return {"host": host, "rc": r.returncode,
                 "stdout": (r.stdout or "").strip()[-300:],
                 "stderr": (r.stderr or "").strip()[-200:]}
@@ -98,8 +103,9 @@ def main():
     discovery_hits = discovery()
     rec = {"note_mac_alias": "~/.ssh/config Host mac = localhost:2223, not the M2 Max laptop",
            "m2max_tcp_2223": m2max(),
-           "m2max_ssh_mac3": ssh_check("mac-3", "hostname; sw_vers -productVersion; uname -m; sysctl -n hw.memsize; sysctl -n machdep.cpu.brand_string"),
-           "m2max_ssh_mac3_ultrahub": ssh_check("mac-3.ultrahub", "hostname; sw_vers -productVersion; uname -m; sysctl -n hw.memsize; sysctl -n machdep.cpu.brand_string"),
+           "m2max_ssh_mac3": ssh_check("127.0.0.1", "hostname; sw_vers -productVersion; uname -m; sysctl -n hw.memsize; sysctl -n machdep.cpu.brand_string", port=2333, user="yijunyu"),
+           "m2max_note": "mac-3 is the M2 Max laptop at localhost:2333 as user yijunyu (~/.ssh/config Host mac=localhost:2223 is a different alias)",
+           "m2max_hostname": ssh_check("127.0.0.1", "hostname", port=2333, user="yijunyu"),
            "m4mini_ssh": ssh_check("Yijuns-Mac-mini.local"),
            "m4mini_service": ssh_check("Yijuns-Mac-mini.local", "lsof -nP -iTCP:8030 -sTCP:LISTEN 2>/dev/null | tail -2; ps ax -o pid,rss,command | grep '[l]lama-server' | head -2 | cut -c1-140"),
            "new_qualifying_upstream_count": len(discovery_hits) if isinstance(discovery_hits, list) else None,
