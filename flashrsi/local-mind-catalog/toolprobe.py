@@ -47,6 +47,7 @@ def check_17x23(base, model, key, timeout, max_tokens=128, extra=None):
         "messages": [{"role": "user", "content": "What is 17*23? Reply with only the number."}],
         "max_tokens": max_tokens,
         "temperature": 0,
+        "seed": 42,
         "chat_template_kwargs": {"enable_thinking": False},
     }
     if extra:
@@ -74,6 +75,7 @@ def check_tool_stream(base, model, key, timeout, tool_choice="auto", extra=None)
         "stream": True,
         "max_tokens": 256,
         "temperature": 0,
+        "seed": 42,
         "messages": [{"role": "user",
                       "content": "You must call the get_weather tool. What is the weather in Paris? Call get_weather with city Paris."}],
         "tool_choice": tool_choice,
@@ -203,6 +205,7 @@ def main():
         "date": time.strftime("%Y-%m-%d %H:%M:%S %z"),
         "url": base,
         "model": a.model,
+        "seed": 42,
         "check_17x23": r1,
         "tool_call": r2,
         "check_17x23_seconds": round(t2 - t1, 2),

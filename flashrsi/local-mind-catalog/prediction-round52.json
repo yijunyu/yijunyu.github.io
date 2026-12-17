@@ -1,0 +1,34 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 52,
+ "written": "2026-12-17T04:4x UTC, BEFORE the amd395 Nanbeige4.3-33B probe server ran and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "The amd395 Nanbeige4.3-33B pick row (llama.cpp Vulkan gfx1151, 19.4 GB, 10.33 tok/s) has no Our-checks probe. amd is quiet and has /data/gguf/Nanbeige4.3-33B-Q4_K_M.gguf (20,788,825,216 B) and a Vulkan llama-server. Probe it through an ssh tunnel.",
+ "established_before_this_round_begins": [
+  "machines.json amd395 row Nanbeige4.3-33B: pick true, 19.4 GB, engine llama.cpp Vulkan (gfx1151), 10.33 tok/s, no probes. The m1u Nanbeige4.3-3B row is a different model and probed in round 36 measurement (llama-bench only), not this 33B pick.",
+  "amd host quiet (load 0.18, 84 GB free, no model server running); /data/gguf/Nanbeige4.3-33B-Q4_K_M.gguf 20,788,825,216 B; Vulkan llama-server at /home/yijun/llama.cpp/build-vulkan/bin/llama-server.",
+  "Nanbeige4.3-33B is not in candidates-2026-12-17; probe updates the amd395 row only.",
+  "Ultrahub device lease is taken briefly with an inkling pause and released; the probe runs on amd."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "amd395 Nanbeige4.3-33B passes both catalogue checks on Vulkan llama-server: greedy 17x23 answers 391 and a streaming get_weather request returns a parsed tool_calls delta with valid JSON city Paris",
+   "why": "Nanbeige4.3-33B is a coding-agent pick with Qwen-style tool template; llama-server 3173a56 Vulkan parsed tool_calls for MiniCPM-V 4.7 on the same host in round 51.",
+   "confidence": 0.7,
+   "falsifier": "17x23 not 391, no parsed tool_calls delta, or Vulkan server fails to load the 20.8 GB file."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 31.6 GB unchanged; amd395 Nanbeige4.3-33B row gains probes",
+   "why": "no coverage/rate/pick input changes; probe only.",
+   "confidence": 0.9
+  }
+ ],
+ "harness_edit": {
+  "what": "toolprobe.py sends seed 42 in both requests and records seed in the result, making the greedy probes deterministic and comparable across runs.",
+  "why": "probe requests previously omitted seed; fixing seed 42 matches the catalogue's deterministic sampling convention and makes reruns reproducible."
+ },
+ "measurement_plan": "Take ultrahub lease briefly (pause/restart inkling). On amd start a temporary Vulkan llama-server on 127.0.0.1:8031 with /data/gguf/Nanbeige4.3-33B-Q4_K_M.gguf --alias Nanbeige4.3-33B -ngl 99 -c 8192 --jinja -np 1, tunnel local 18096 -> amd 8031, wait /health 200, run toolprobe.py --url http://127.0.0.1:18096 --model Nanbeige4.3-33B --out toolprobe-round52-nanbeige33b-amd.json, stop server and tunnel, release lease, update row/provenance/sim, kpi/pareto."
+}

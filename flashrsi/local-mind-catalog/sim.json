@@ -1634,6 +1634,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "another amd395 pick row (Nanbeige4.3-33B) had no Our-checks probe recorded even though its 20.8 GB GGUF and a Vulkan llama-server were on the quiet amd host, and probes lacked a fixed seed",
+      "attempts": [
+        {
+          "action": "Added seed 42 to both toolprobe.py request payloads and recorded it. Took ultrahub lease briefly (pause/restart inkling); on amd started temporary Vulkan llama-server with /data/gguf/Nanbeige4.3-33B-Q4_K_M.gguf on 127.0.0.1:8031 -ngl 99 -c 8192 --jinja, forwarded local 18096 -> amd 8031, ran toolprobe.py --model Nanbeige4.3-33B --out toolprobe-round52-nanbeige33b-amd.json: 17x23 pass (391, 4 completion tokens, finish stop), tool_call pass (get_weather {\"city\":\"Paris\"}, finish tool_calls), fingerprint b1-3173a56. Added probes to amd395 Nanbeige4.3-33B row; C 61/61, 0 pick changes, internal-disk 31.6 GB; stopped amd server/tunnel, released lease.",
+          "rationale": "Duty 6 probe coverage for picks; amd395 was quiet and already holds the Nanbeige4.3-33B GGUF and Vulkan llama-server. Both checks pass; fixing seed 42 matches the catalogue's deterministic sampling convention and makes reruns reproducible.",
+          "predicted": {
+            "direction": "flat",
+            "from": 1.0,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C stays 1.000, pareto 0, internal-disk 31.6 GB; SECONDARY: amd395 Nanbeige4.3-33B passes 17x23 (391) and streaming get_weather tool call on Vulkan llama-server; confidence 0.7. Prediction file prediction-round52.json."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C 61/61 = 1.000; pareto 0 pick changes; internal-disk 31.6 GB. amd395 quiet; temporary Vulkan llama-server (fingerprint b1-3173a56) serving /data/gguf/Nanbeige4.3-33B-Q4_K_M.gguf (20,788,825,216 B) on :8031 probed through ssh tunnel with seed 42: 17x23 = 391 (4 completion tokens, finish stop, no reasoning), streaming get_weather {\"city\":\"Paris\"} valid JSON, empty content, finish tool_calls; both pass, amd395 Nanbeige4.3-33B row probes set. toolprobe.py harness edit adds seed 42 in both payloads and records it. Ultrahub lease taken briefly with inkling pause, released; amd server/tunnel stopped; inkling restarted (n_ctx 1048576).",
+            "value": 1.0,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 52
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
