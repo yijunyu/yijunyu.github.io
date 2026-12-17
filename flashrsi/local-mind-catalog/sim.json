@@ -1572,6 +1572,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the m1u Qwen3.8-Flash-Next llama.cpp row had no Our-checks probes although its 78.9 GB shards were already on /Volumes/Data, and probe records did not show which served model answered",
+      "attempts": [
+        {
+          "action": "Added model-id and streaming finish_reason recording to toolprobe.py. Paused inkling-2-mini 1M, acquired ultrahub lease, served /Volumes/Data/models/qwen38fn/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00003.gguf (3 shards 78.87 GB) via llama-server pinned 527b67126 on 127.0.0.1:8028 -ngl 99 -c 8192 --jinja (health 200 after ~3 min), ran toolprobe.py --model Qwen3.8-Flash-Next --out toolprobe-round50-qwen38fn-llamacpp.json: 17x23 pass (391, 4 completion tokens, finish stop), tool_call pass (get_weather {\"city\":\"Paris\"}, valid JSON, empty content, finish tool_calls). Added probes to the llama.cpp row; C 61/61, 0 pick changes, internal-disk 31.6 GB. Stopped server, released lease, restarted inkling.",
+          "rationale": "Duty 6 probe coverage; the llama.cpp row for Qwen3.8-Flash-Next had its local shards available and both checks pass through llama-server. The Strata pick row is a different engine/file and stays unprobed. Recording returned model and finish_reason strengthens the probe record.",
+          "predicted": {
+            "direction": "flat",
+            "from": 1.0,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C stays 1.000, pareto 0, internal-disk 31.6 GB; SECONDARY: Qwen3.8-Flash-Next llama.cpp row passes 17x23 (391) and streaming get_weather tool call; confidence 0.6. Prediction file prediction-round50.json."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C 61/61 = 1.000; pareto 0 pick changes; internal-disk 31.6 GB. llama-server from pinned llama.cpp 527b67126 serving the local UD-Q2_K_XL 78.87 GB shards on :8028: 17x23 = 391 (4 completion tokens, finish stop, no reasoning), streaming get_weather {\"city\":\"Paris\"} valid JSON, empty content, finish tool_calls, returned model Qwen3.8-Flash-Next; both pass. probes added to the m1u Qwen3.8-Flash-Next llama.cpp row; the Strata pick row remains unprobed. toolprobe.py harness edit records returned model id and streaming finish_reason. Device lease taken with brief inkling pause, released, inkling restarted.",
+            "value": 1.0,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 50
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

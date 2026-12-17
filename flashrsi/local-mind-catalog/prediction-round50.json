@@ -1,0 +1,34 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 50,
+ "written": "2026-12-17T04:2x UTC, BEFORE the Qwen3.8-Flash-Next llama.cpp server probe ran and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "The m1u Qwen3.8-Flash-Next llama.cpp row (78.9 GB UD-Q2_K_XL shards, 30.8 tok/s, non-pick) has no Our-checks probes, and its shards are already local at /Volumes/Data/models/qwen38fn/UD-Q2_K_XL. Serve them with the pinned llama-server and run toolprobe.py.",
+ "established_before_this_round_begins": [
+  "machines.json m1u has rows: Qwen3.8-Flash-Next llama.cpp 78.9 GB 30.8 tok/s (no pick, no probes; ctx_src Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00003.gguf), Qwen3.8-Flash-Next Strata 88.8 GB 51.0 tok/s (pick, no probes), Qwen3.8-Flash-Next MTP ds4 147 GB 43.7 tok/s (no probes), Looped not run.",
+  "Local files: /Volumes/Data/models/qwen38fn/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00003.gguf 10.9 MB header + -00002 49,979,779,296 B + -00003 28,878,402,944 B = 78.87 GB, matching the llama.cpp row.",
+  "Qwen3.8-Flash-Next is already a covered candidate; the probe updates the llama.cpp row only, not C.",
+  "Host order: m1u is the fitting host; inkling-2-mini 1M is paused for the device-lease window with the owner's session approval and restarted afterwards."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "Qwen3.8-Flash-Next passes both catalogue checks on llama-server (pinned llama.cpp 527b67126) from the UD-Q2_K_XL shards: greedy 17x23 answers 391 and a streaming get_weather request returns a parsed tool_calls delta with valid JSON city Paris",
+   "why": "Qwen3.8 uses the Qwen4Exp template with tool calls; llama.cpp 527b67126 supports qwen4exp/qwen4_moe and llama-server parses tool_calls; the 78.9 GB shards fit m1u 128 GB.",
+   "confidence": 0.6,
+   "falsifier": "missing shard/tensor load error, 17x23 not 391, or no parsed tool_calls delta with valid JSON."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 31.6 GB unchanged; the m1u Qwen3.8-Flash-Next llama.cpp row gains probes while the Strata pick row remains unprobed",
+   "why": "no candidate/rate changes; only the llama.cpp row is probed with the local shards.",
+   "confidence": 0.85
+  }
+ ],
+ "harness_edit": {
+  "what": "toolprobe.py now records the server-reported model id in each result and the streaming finish_reason, from the response JSON/SSE chunks.",
+  "why": "servers alias model names (deepseek-v4-flash, Inkling-2-Mini-release, ...); recording the returned model id and finish_reason makes each probe record say which served model answered and whether it stopped naturally."
+ },
+ "measurement_plan": "Pause inkling-2-mini 1M, acquire ultrahub slot 1, start /Users/yijun/llama.cpp-photon/build/bin/llama-server with Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00003.gguf --alias Qwen3.8-Flash-Next --host 127.0.0.1 --port 8028 -ngl 99 -c 8192 -fa on --jinja -np 1, wait for /health 200 (78.9 GB load from /Volumes/Data), run toolprobe.py --url http://127.0.0.1:8028 --model Qwen3.8-Flash-Next --out toolprobe-round50-qwen38fn-llamacpp.json, stop the server, release the lease, restart inkling, update llama.cpp row probes/provenance/sim, kpi/pareto."
+}
