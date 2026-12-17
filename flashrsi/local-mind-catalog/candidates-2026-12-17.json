@@ -3850,7 +3850,8 @@
     "mlx-serve": "not tried",
     "ggml-rs": "not tried: not installed on any reachable host (install not authorised in round 0)",
     "other": [],
-    "mlx-dspark": "not tried (added 2026-11-23; Apple hosts / MLX weights only)"
+    "mlx-dspark": "not tried (added 2026-11-23; Apple hosts / MLX weights only)",
+    "solospec": "not tried: SoloSpec (NVlabs, MIT, 2026-12-03) has a Qwen3.8-27B checkpoint (nvidia/Qwen3.8-27B-SoloSpec, 402,830,215 bytes; BF16 base 55,586,107,015 bytes) and PyTorch/SGLang/vLLM recipes. On the amd395 host (Ubuntu 26.04 x86_64, Radeon 8060S gfx1151, 89.69 GiB VRAM, no NVIDIA GPU) AMDA 261217.64 is healthy (`amda doctor` HEALTHY, `amda demo` passes vector_add/saxpy+CUDA Graph) and `amda python-setup` overlays the CUDA wheel libs, but the pinned torch 2.9.0+cu130 import fails with `libc10_cuda.so: undefined symbol: cudaGraphAddEmptyNode, version libcudart.so.13`; no gfx1151 PyTorch/Triton validation exists (AMDA validated torch 2.16 dev/Triton 3.9/vLLM 0.35 on 1x MI300X gfx942). The official SGLang/vLLM recipes require Linux arm64 GB200/GB300 + NVIDIA Docker + NVFP4/FlashInfer. No measurement here; see inference-engines.html#solospec."
    }
   },
   {
