@@ -1,0 +1,33 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 68,
+ "written": "2026-12-17T09:3x UTC, BEFORE the round-68 HF discovery gate run and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Campaign is at the fixed point (C=1.000, P=0, B=31.0 GB) with only new-candidate-discovery open. Add an executable discovery_gate.py that scans the HF lists for a new qualifying upstream model (not a derivative, not already a candidate, created on/after the 2026-12-17 freeze window), run it to confirm whether any qualifying candidate exists, acknowledge the meta signal from round 67 (exhausted-cell attempt recorded after exhausting other-host-probes), and leave the campaign in WAIT on a new qualifying upstream model.",
+ "established_before_this_round_begins": [
+  "C = 61/61 = 1.000; pareto 0; studio internal-disk 31.0 GB; coverage, internal-disk, pick-probe-qwen38-strata and other-host-probes exhausted; new-candidate-discovery open.",
+  "Rounds 56/60/61/64/67 discovery scans returned only LoyalAI/loyal-6gb (created 2026-12-16, likes 333-334, 1856 downloads, derivative of Qwen/Qwen3.8-27B), already excluded; no other qualifying upstream model.",
+  "crsi wait was set to `a qualifying new upstream model appears` checked by `python3 flashrsi/local-mind-catalog/discovery_gate.py`; the gate file did not exist yet and must be created before relying on the WAIT state."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "discovery_gate.py exits 1 (no qualifying upstream model) and prints only LoyalAI/loyal-6gb as the derivative hit; no new dated freeze is opened, the campaign remains in WAIT, and meta signal 15 is acknowledged.",
+   "why": "same-day scans in rounds 56-67 found only that derivative; no new qualifying upstream model has appeared since the 2026-12-17 freeze.",
+   "confidence": 0.9,
+   "falsifier": "gate finds a non-derivative qualifying upstream model or the wait check exits 0."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 31.0 GB unchanged.",
+   "why": "discovery-only round; no row/rate/disk change.",
+   "confidence": 0.95
+  }
+ ],
+ "harness_edit": {
+  "what": "new flashrsi/local-mind-catalog/discovery_gate.py: scans HF text-generation trending/likes/created and image-text-to-text trending lists, filters to models created on/after 2026-12-16 with likes>=150 or downloads>=100000, skips known candidate ids and derivatives (cardData.base_model / known derivative basenames), prints qualifying hits, exits 0 when at least one qualifying hit exists and 1 otherwise; meant to be used by `crsi wait --check`.",
+  "why": "the fixed-point WAIT state needs an executable gate that wakes the campaign only when a genuinely new qualifying upstream model appears, rather than re-running manual discovery rounds forever."
+ },
+ "measurement_plan": "Write prediction; create discovery_gate.py; run `python3 discovery_gate.py` and capture exit code/hits; run `crsi meta ack local-mind-catalog` (reviewed signal 15); run kpi.py/pareto.py/prediction_check.py; sim record round 68; commit/push; verify `crsi wait --status` (or live state) shows WAITING on the gate."
+}
