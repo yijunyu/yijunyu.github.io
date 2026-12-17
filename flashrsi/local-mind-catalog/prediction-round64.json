@@ -1,0 +1,33 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 64,
+ "written": "2026-12-17T08:0x UTC, BEFORE the m2max=mac-3 ssh retry and HF discovery scan and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Continue PLAN.md's batch: retry the corrected m2max target `ssh mac-3` (and `mac-3.ultrahub` fallback), re-run HF discovery for a new qualifying upstream model, and confirm the reachable m4mini picks state (Qwen3-4B now probed in round 63; Inkling-2-Mini UD-IQ2_XXS has check_17x23 pass but tool_call missing; no other m4mini pick is unprobed).",
+ "established_before_this_round_begins": [
+  "C = 61/61 = 1.000; pareto 0; internal-disk 31.0 GB; coverage, internal-disk and pick-probe-qwen38-strata exhausted; open cells other-host-probes and new-candidate-discovery.",
+  "Round 63: m4mini Qwen3-4B probe passed both checks (1.28 s) with owner-approved pause of resident Inkling launchd service, then service restored (PID 43623, 9.10 GB RSS, *:8030).",
+  "Round 61: mac-3 host down/timed out, mac-3.ultrahub resolves 192.168.1.132 but host down; m4mini reachable; discovery only derivative LoyalAI/loyal-6gb."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "m2max `ssh mac-3` and `mac-3.ultrahub` still time out/host down, so no m2max picks are probed this round; HF discovery over the four lists again returns only derivative LoyalAI/loyal-6gb and no new qualifying upstream model; other-host-probes and new-candidate-discovery stay open with refreshed evidence; m4mini picks are accounted for (Qwen3-4B probed; Inkling-2-Mini UD-IQ2_XXS 17x23 pass with tool_call missing).",
+   "why": "mac-3 was down minutes ago and was last seen host-down; no new qualifying upstream models appeared in the previous same-day scans; m4mini picks are covered after round 63.",
+   "confidence": 0.75,
+   "falsifier": "mac-3 answers, or discovery finds a non-derivative qualifying upstream model, or a m4mini pick is found unprobed."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 31.0 GB unchanged.",
+   "why": "re-probe/check round; no candidate/row rate/internal weights change.",
+   "confidence": 0.95
+  }
+ ],
+ "harness_edit": {
+  "what": "extend obstacle_probe.py: add `mac-3.ultrahub` ssh fallback alongside `mac-3` and record m4mini resident service state (`ssh Yijuns-Mac-mini.local` port 8030 / llama-server presence) in the same JSON, so the batch probe shows reachability of all three targets at once.",
+  "why": "m2max owner-corrected hostname mac-3 plus mDNS mac-3.ultrahub were checked separately; the other-host-probes evidence should come from one executable record, including that the restored m4mini service is still up."
+ },
+ "measurement_plan": "Write prediction; extend obstacle_probe.py; pause inkling, acquire ultrahub lease, run obstacle_probe.py to /tmp/obstacle64.json; release lease, restart inkling; update PLAN.md cells; run kpi.py/pareto.py/prediction_check.py; sim record round 64; commit/push."
+}
