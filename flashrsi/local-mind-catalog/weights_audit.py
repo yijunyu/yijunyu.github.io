@@ -50,7 +50,33 @@ def main():
                             "open_by": pids, "resolved": resolved})
             total += size
     entries.sort(key=lambda e: -e["size_gb"])
-    print(json.dumps({"files": entries, "total_gb": round(total / 1e9, 1)}, indent=1))
+    linked = []
+    for base0 in PATHS:
+        base0 = os.path.expanduser(base0)
+        if not os.path.exists(base0):
+            continue
+        try:
+            out = subprocess.run(["find", base0, "-type", "l"], capture_output=True,
+                                 text=True, check=True).stdout.split()
+        except Exception:
+            continue
+        for link in out:
+            try:
+                target = os.path.realpath(link)
+                if not target.startswith("/Volumes/Data/"):
+                    continue
+                if not os.path.exists(target) or os.path.islink(target):
+                    continue
+                size = os.path.getsize(target)
+                if size <= 100 * 1024 * 1024:
+                    continue
+                linked.append({"link": link, "target": target,
+                               "size_gb": round(size / 1e9, 2)})
+            except OSError:
+                continue
+    linked.sort(key=lambda e: -e["size_gb"])
+    print(json.dumps({"files": entries, "total_gb": round(total / 1e9, 1),
+                      "external_symlinks": linked}, indent=1))
     return 0
 
 

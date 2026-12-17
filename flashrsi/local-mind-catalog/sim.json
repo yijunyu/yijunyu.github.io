@@ -1541,6 +1541,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the internal-disk secondary KPI still counted non-pick editor GGUFs and an ollama blob on / after the round-42 move, with no record of externalised symlinks",
+      "attempts": [
+        {
+          "action": "Extended weights_audit.py to list >100 MB symlinks resolving to /Volumes/Data separately from the internal-disk total. Acquired ultrahub lease with a brief inkling pause; copied ~/models/editors/Phi-3.5-mini-instruct-Q4_0.gguf (2.18 GB), qwen2.5-coder-1.5b-instruct-q4_0.gguf (1.07 GB), SmolLM2-1.7B-Instruct-Q4_K_M.gguf (1.06 GB) to /Volumes/Data/models/editors/ and ~/.ollama/models/blobs/sha256-60e05f... (4.68 GB) to /Volumes/Data/models/ollama/; verified sha256 of each copy, deleted internal source and left symlink at original path. kpi.py internal-disk weights 40.6 GB -> 31.6 GB; audit shows 7 internal files / 31.6 GB and 9 >100 MB external symlinks. C 61/61, pareto 0. Released lease; inkling restarted.",
+          "rationale": "Duty 4's internal-disk KPI counts every >100 MB file under the four paths; the remaining non-pick non-production regular files were three editor GGUFs and one ollama blob. Moving them to /Volumes/Data with cp, sha256 verification and left-behind symlinks preserves any consumer opening the original path while freeing 9.0 GB of internal disk. The audit extension makes linked-out weights visible rather than silently missing from the total.",
+          "predicted": {
+            "direction": "flat",
+            "from": 1.0,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C stays 1.000, pareto 0; SECONDARY: internal-disk weights fall 40.6 GB -> about 31.6 GB (-9.0 GB) by moving 3 editor GGUFs (4.31 GB) and ollama blob (4.68 GB) to /Volumes/Data with verified copies plus symlinks; confidence 0.85. Prediction file prediction-round49.json."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C 61/61 = 1.000; pareto 0 pick changes. Moved 3 editor GGUFs (2.18+1.07+1.06 GB) to /Volumes/Data/models/editors and ollama blob (4.68 GB) to /Volumes/Data/models/ollama with sha256-verified cp then source replaced by symlink; weights_audit.py extended to list >100 MB symlinks resolving to /Volumes/Data (now 9 external links). Internal-disk weights 40.6 GB -> 31.6 GB (-9.0 GB); 7 internal files remain (production Inkling GGUF, Inkling MLX 4-bit pick, Qwen3-8B pick, qwen38 mmproj, etc.). Device lease taken with brief inkling pause, released; inkling restarted (n_ctx 1048576 verified).",
+            "value": 1.0,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 49
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

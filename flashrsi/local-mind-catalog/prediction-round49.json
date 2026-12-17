@@ -1,0 +1,27 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 49,
+ "written": "2026-12-17T04:1x UTC, BEFORE any move and BEFORE kpi.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "The internal-disk secondary KPI stands at 40.6 GB after round 42, of which 4.31 GB is ~/models/editors (three editor GGUFs) and 4.68 GB is one ollama blob; neither is a catalogue pick weight or held by a running process. Duty 4 says leave nothing on the internal disk that lives on /Volumes/Data; move them with verified copies and keep the original paths working via symlinks, and make weights_audit.py report symlinked-out files separately.",
+ "established_before_this_round_begins": [
+  "kpi.py: C 61/61 = 1.000; internal-disk weights 40.6 GB (11 files > 100 MB: production Inkling GGUF 8.67 GB, Inkling MLX 4-bit 17.3 GB pick, Qwen3-8B 5.03 GB pick, qwen38 mmproj 0.62 GB, editors 2.18+1.07+1.06 GB, ollama blob 4.68 GB).",
+  "weights_audit.py shows only the production Inkling GGUF open in lsof; no LaunchAgent/config references editors or the ollama blob; ollama server is not running.",
+  "Moving the three editor GGUFs and the single ollama blob (8.99 GB) to /Volumes/Data/models/{editors,ollama} and leaving symlinks at the original paths preserves any consumer that opens the original path while the bytes live on /Volumes/Data; kpi.py's find -type f excludes symlinks."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes; internal-disk weights fall from 40.6 GB to about 31.6 GB (-9.0 GB) after moving 3 editor GGUFs (4.31 GB) and the ollama blob (4.68 GB) with verified copies and symlinks",
+   "why": "8.99 GB of >100 MB regular files leave the counted paths; symlinks are not counted by find -type f.",
+   "confidence": 0.85,
+   "falsifier": "a file turns out to be open or referenced by a running service, or kpi.py still counts it."
+  }
+ ],
+ "harness_edit": {
+  "what": "weights_audit.py now also lists symlinks under the four paths that resolve to >100 MB files outside the count (e.g. on /Volumes/Data), with size, target and target existence, so linked-out weights remain visible in the audit without inflating the internal-disk total.",
+  "why": "after a verified move with a symlink the audit would otherwise silently lose the file; recording the externalised links keeps the storage tiering auditable."
+ },
+ "measurement_plan": "Acquire the ultrahub lease with a brief inkling pause and restart inkling. Run weights_audit.py; cp the three editor files to /Volumes/Data/models/editors and the ollama blob to /Volumes/Data/models/ollama, sha256+size verify, replace each source with a symlink; rerun weights_audit.py and kpi.py/pareto.py, record, release lease."
+}
