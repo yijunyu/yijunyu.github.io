@@ -34,9 +34,11 @@
       ]
     },
     "reachable-evidence": {
-      "status": "open",
-      "attempts": 0,
-      "evidence": []
+      "status": "exhausted",
+      "attempts": 1,
+      "evidence": [
+        "2026-12-17 Round 69: probed m4mini resident Inkling-2-Mini-Uncensored IQ2_M (launchd com.local.inkling2-mini PID 50439 *:8030) via ssh tunnel+API key without pause; 17x23=391 (3.41s) and streaming get_weather {\"city\":\"Paris\"} (4.57s, finish tool_calls) both pass; service unchanged. All remaining reachable-host rows lack local weights (m2max Laguna-S-2.1 owner-memory-blocked; gb10 off/a2 out of scope); reopen if new weights arrive."
+      ]
     }
   }
 }

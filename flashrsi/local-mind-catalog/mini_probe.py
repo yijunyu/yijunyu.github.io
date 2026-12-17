@@ -33,10 +33,15 @@ def main():
     ap.add_argument("--stop-inkling", action="store_true")
     ap.add_argument("--restore-inkling", action="store_true")
     ap.add_argument("--list-services", action="store_true")
+    ap.add_argument("--resident-service", action="store_true")
     ap.add_argument("--out")
     a = ap.parse_args()
     if a.list_services:
         a.command = "ps ax -o pid,rss,comm | sort -nrk 2 | head -12; echo ---; lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null | head -30"
+    if a.resident_service:
+        a.command = ("ps ax -o pid,rss,etime,command | grep '[l]lama-server' | head -4; "
+                     "echo ---PORTS; lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null | grep -E '8030|8191' || true; "
+                     "echo ---HEALTH; curl -s --max-time 4 http://127.0.0.1:8030/v1/models | head -c 500")
     if a.stop_inkling:
         a.command = "launchctl bootout gui/$(id -u)/com.local.inkling2-mini 2>&1 || true; sleep 3; lsof -nP -iTCP:8030 -sTCP:LISTEN 2>/dev/null | tail -2; pgrep -fl llama-server || echo no-llama-server"
     if a.restore_inkling:

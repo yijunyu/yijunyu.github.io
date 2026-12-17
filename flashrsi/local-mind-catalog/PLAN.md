@@ -43,3 +43,9 @@ The primary KPI remains at its fixed point (C=1.000, P=0, B=31.0 GB). The previo
 Next action for `crsi go`: take a round for `reachable-evidence` starting with the m4mini resident Inkling Uncensored IQ2_M probe, with a prediction that primary KPI is flat and the row gains checks.
 
 **Owner confirmed 2026-12-17:** keep the auxiliary evidence queue (current plan); primary KPI stays fixed and unchanged; proceed with the m4mini resident Inkling-2-Mini-Uncensored IQ2_M probe next.
+
+## Round 69 completion — reachable-evidence exhausted
+
+- Probed m4mini resident `Inkling-2-Mini-Uncensored IQ2_M` (launchd `com.local.inkling2-mini`, PID 50439, `*:8030`) via ssh tunnel + API key without pausing: 17x23 = 391 (3.41 s, reasoning present); streaming get_weather {"city":"Paris"} (4.57 s, finish tool_calls); total 7.98 s; service unchanged. Row updated.
+- `reachable-evidence` exhausted: remaining reachable-host rows lack local weights; m2max Laguna-S-2.1 stays owner-memory-blocked (closing user apps not authorized); gb10 off/a2 out of scope.
+- Restored `crsi wait` on `discovery_gate.py`; only open cell is `new-candidate-discovery`; primary KPI fixed at C 61/61 = 1.000, P=0, B=31.0 GB.

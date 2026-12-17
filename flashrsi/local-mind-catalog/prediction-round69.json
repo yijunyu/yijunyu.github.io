@@ -1,0 +1,33 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 69,
+ "written": "2026-12-17T10:2x UTC, BEFORE probing m4mini resident Inkling-2-Mini-Uncensored IQ2_M and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Auxiliary reachable-evidence track (owner-confirmed): probe the m4mini resident Inkling-2-Mini-Uncensored IQ2_M row currently served by launchd com.local.inkling2-mini on *:8030 (no pause needed) through an ssh tunnel using its API key, run toolprobe.py for 17x23 and streaming get_weather, and record the exact result on that m4mini row.",
+ "established_before_this_round_begins": [
+  "Primary KPI fixed at C=61/61=1.000, Pareto pick changes 0, studio internal-disk 31.0 GB; cells coverage/internal-disk/pick-probe-qwen38-strata/other-host-probes exhausted; new-candidate-discovery open; reachable-evidence open (owner-confirmed auxiliary track).",
+  "m4mini (Apple M4 16 GB, macOS 26.5.2) is reachable via ssh Yijuns-Mac-mini.local; launchd com.local.inkling2-mini is running llama-server *:8030 (restored round66 PID 50439) serving /Users/yijun/models/inkling-2/Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf with alias inkling-2-mini, -ngl 99 -c 24576 -np 1 -fa on -ub 512 -ctk q8_0 -ctv q8_0 --jinja and API key lm-f4e361db38ea8a0e209f3f6803cb19c9.",
+  "m4mini row Inkling-2-Mini-Uncensored IQ2_M currently has probes None; round66 UD-IQ2_XXS on same host passed both checks, so this resident AA-IQ2_M row is the immediate auxiliary target without stopping the service."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "The m4mini resident Inkling-2-Mini-Uncensored IQ2_M service answers through the ssh tunnel with its API key; toolprobe 17x23 returns 391 and streaming get_weather {\"city\":\"Paris\"} parses as a valid tool_calls delta (both pass), so the row gains check_17x23/tool_call probes with a note on resident service/args/API key/tunnel. If either check fails, the exact failure is recorded honestly on the row.",
+   "why": "same Inkling-2-Mini architecture and llama-server build as round66's passing UD-IQ2_XXS probe; resident service uses --jinja and c=24576; toolprobe request is small.",
+   "confidence": 0.7,
+   "falsifier": "service unreachable/API auth fails, or either check fails/OOMs; then record exact outcome without a fake pass."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, studio internal-disk 31.0 GB unchanged; m4mini resident service stays running (we do not stop it).",
+   "why": "auxiliary probe against an existing service; no candidate/rate/studio weights change.",
+   "confidence": 0.95
+  }
+ ],
+ "harness_edit": {
+  "what": "extend mini_probe.py with --resident-service to capture the running llama-server command/RSS/port on m4mini and with --tunnel-check? (keep ssh read-only); this gives a repeatable snapshot of the resident service probed in this round.",
+  "why": "the auxiliary evidence track probes resident services without stopping them; capturing the exact resident command and lifetime state makes the evidence condition reproducible."
+ },
+ "measurement_plan": "Write prediction; extend mini_probe.py with --resident-service; confirm crsi go READY; snapshot m4mini resident service; start ssh tunnel from studio to m4mini:8030; GET /v1/models with API key; run toolprobe.py --url tunnel --api-key ... --model inkling-2-mini --out toolprobe-round69-m4mini-inkling-uncensored-iq2m.json; update m4mini Inkling-2-Mini-Uncensored IQ2_M row probes/note/detail; verify service still running unchanged; kpi/pareto/prediction_check; sim record round 69; commit/push."
+}
