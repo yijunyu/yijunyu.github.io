@@ -36,6 +36,7 @@ def main():
     ap.add_argument("--context", type=int, default=8192)
     ap.add_argument("--model-path")
     ap.add_argument("--preset")
+    ap.add_argument("--install", action="store_true")
     ap.add_argument("--out")
     a = ap.parse_args()
     if not os.path.exists(EXE):
@@ -43,6 +44,26 @@ def main():
         return 2
     data = "/Volumes/Data/models/hy4-flash"
     before = disk_used(data)
+    install_rec = None
+    if a.install:
+        icmd = [EXE, "install", "--family", a.family, "--model", a.model,
+                "--context", str(a.context), "--vision", "no", "--no-start", "--yes"]
+        it0 = time.time()
+        ir = subprocess.run(icmd, capture_output=True, text=True, timeout=7200)
+        install_rec = {
+            "cmd": " ".join(icmd),
+            "returncode": ir.returncode,
+            "seconds": round(time.time() - it0, 1),
+            "stdout_tail": (ir.stdout or "")[-2000:],
+            "stderr_tail": (ir.stderr or "")[-1000:],
+        }
+        if ir.returncode != 0:
+            rec = {"install": install_rec, "launch_skipped": True}
+            if a.out:
+                with open(a.out, "w") as fh:
+                    json.dump(rec, fh, indent=1)
+            print(json.dumps(rec, indent=1))
+            return 1
     cmd = [EXE, "launch", "--family", a.family, "--model", a.model,
            "--context", str(a.context), "--vision", "off", "--tune", "skip",
            "--access", "local", "--port", str(a.port), "--mtp", "off",
@@ -69,6 +90,7 @@ def main():
     time.sleep(2)
     m = models(a.port)
     rec = {
+        "install": install_rec,
         "cmd": " ".join(cmd),
         "returncode": rc,
         "timed_out": timed_out,

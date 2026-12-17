@@ -1,0 +1,33 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 59,
+ "written": "2026-12-17T06:1x UTC, BEFORE downloading the official Qwen3.8-Flash-Next IQ3_S pack and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Spend the bandwidth to obtain the official Strata-served Qwen3.8-Flash-Next IQ3_S pack (83.6 GB) and probe the last unprobed m1u pick. The pinned source in Strata setup is ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF at revision 99bb8f7f95c7aa7b24a36a7786a4f657b30f5d3d, size IQ3_S = 83.6 GB (two shards, untied output head). Use `strata install --family qwen --model IQ3_S --context 8192 --vision no --no-start --yes` (downloads/installs/prepares without starting a GPU service), then pause inkling, acquire the ultrahub lease, launch Strata on port 8090 with --mtp off --tune skip, resolve /v1/models, run toolprobe.py checks, stop Strata, restore inkling, attach probes to the m1u Qwen3.8-Flash-Next Strata pick row with a note that this probe uses the official IQ3_S pack with Strata engine 0.1.70 / CLI 0.2.24 vs the pick row's GSQ-RCO-IQ3_S 88.8 GB / Strata 0.2.9.",
+ "established_before_this_round_begins": [
+  "C = 61/61 = 1.000; pareto 0 pick changes; internal-disk 31.0 GB; coverage and internal-disk exhausted; open cells pick-probe-qwen38-strata, other-host-probes, new-candidate-discovery.",
+  "Round 57-58 established: correct family qwen; official IQ3_S needs 83.6 GB download; local UD-Q2_K_XL cannot be substituted because its tied output head fails Strata engine 0.1.70 with `the model has no tensor output.weight`.",
+  "/Volumes/Data has ~1411 GB free; download goes to /Volumes/Data/models/IQ3_S (external, not internal disk); Strata setup pins the HF repo/revision and is resumable."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "The official IQ3_S pack downloads and prepares successfully (83.6 GB, two shards, untied output head), Strata engine 0.1.70 serves Qwen3.8-Flash-Next on 127.0.0.1:8090, and both toolprobe checks pass (17x23 = 391; streaming get_weather {\"city\":\"Paris\"}). The m1u Qwen3.8-Flash-Next Strata pick row gains Our-checks probes with a note on the official IQ3_S pack / engine 0.1.70 vs the 0.2.9 pick row; cell pick-probe-qwen38-strata can be exhausted afterward.",
+   "why": "Strata setup pins the exact HF repo/revision and size; the same upstream model passed both checks on m1u llama.cpp in round 50; local failure in round 58 was specifically the tied output head, which the official untied IQ3_S pack should not have.",
+   "confidence": 0.65,
+   "falsifier": "download/prep fails, engine load fails for another reason, or any probe check fails; then no probes and obstacle evidence recorded."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 31.0 GB unchanged (the 83.6 GB pack lands on /Volumes/Data, not internal).",
+   "why": "only an existing pick row gains probes; no candidate/rate/pick-input or internal-disk change.",
+   "confidence": 0.95
+  }
+ ],
+ "harness_edit": {
+  "what": "extend flashrsi/local-mind-catalog/strata_probe.py with --install: before launching, run `strata install --family <family> --model <model> --context <ctx> --vision no --no-start --yes`, capture its output and elapsed time (download/prepare without starting a server), then run the bounded launch.",
+  "why": "round 59 needs a repeatable way to fetch/prepare the official pack while inkling stays up, before taking the device lease and launching Strata."
+ },
+ "measurement_plan": "Write prediction; edit strata_probe.py; run install (--no-start) with inkling still up, monitor download; pause inkling, acquire lease; launch Strata with official IQ3_S pack (port 8090, ctx 8192, mtp off, tune skip) via strata_probe.py; if /v1/models answers, run toolprobe.py --url http://127.0.0.1:8090 --model <id> --out toolprobe-round59-qwen38-strata-official.json; attach probes to m1u Qwen3.8-Flash-Next Strata pick row with note; stop Strata, release lease, restart inkling n_ctx 1048576; update PLAN/cell, kpi/pareto, sim record, commit."
+}

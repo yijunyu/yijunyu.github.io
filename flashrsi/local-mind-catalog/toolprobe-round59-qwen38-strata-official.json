@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-17 12:02:23 +0000",
+ "url": "http://127.0.0.1:8090",
+ "model": "qwen3.8-flash-next-iq3_s",
+ "seed": 42,
+ "check_17x23": {
+  "pass": true,
+  "answer": "391",
+  "reasoning_present": false,
+  "finish_reason": "stop",
+  "model": "qwen3.8-flash-next-iq3_s",
+  "id": "chatcmpl-174290f57271451689e55345",
+  "system_fingerprint": null,
+  "usage": {
+   "prompt_tokens": 27,
+   "completion_tokens": 4,
+   "total_tokens": 31,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  }
+ },
+ "tool_call": {
+  "pass": true,
+  "calls": [
+   {
+    "name": "get_weather",
+    "arguments": "{\"city\":\"Paris\"}",
+    "parsed": {
+     "city": "Paris"
+    },
+    "valid": true
+   }
+  ],
+  "content": "",
+  "model": "qwen3.8-flash-next-iq3_s",
+  "finish_reason": "tool_calls",
+  "system_fingerprint": null,
+  "usage": {
+   "prompt_tokens": 284,
+   "completion_tokens": 26,
+   "total_tokens": 310,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "raw_tail": [
+   ": keep-alive",
+   ": keep-alive",
+   ": keep-alive",
+   ": keep-alive",
+   "data: {\"id\": \"chatcmpl-20292ffc7b7946b1a75382cb\", \"object\": \"chat.completion.chunk\", \"created\": 1797508921, \"model\": \"qwen3.8-flash-next-iq3_s\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"finish_reason\": null}]}",
+   "data: {\"id\": \"chatcmpl-20292ffc7b7946b1a75382cb\", \"object\": \"chat.completion.chunk\", \"created\": 1797508921, \"model\": \"qwen3.8-flash-next-iq3_s\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_10642abb0360498ab25f5204\", \"type\": \"function\", \"function\": {\"name\": \"get_weather",
+   "data: {\"id\": \"chatcmpl-20292ffc7b7946b1a75382cb\", \"object\": \"chat.completion.chunk\", \"created\": 1797508921, \"model\": \"qwen3.8-flash-next-iq3_s\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\"}}]}, \"finish_reason\": null}]}",
+   "data: {\"id\": \"chatcmpl-20292ffc7b7946b1a75382cb\", \"object\": \"chat.completion.chunk\", \"created\": 1797508921, \"model\": \"qwen3.8-flash-next-iq3_s\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"\\\"city\\\":\\\"\"}}]}, \"finish_reason\": null}]}",
+   "data: {\"id\": \"chatcmpl-20292ffc7b7946b1a75382cb\", \"object\": \"chat.completion.chunk\", \"created\": 1797508921, \"model\": \"qwen3.8-flash-next-iq3_s\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"Paris\"}}]}, \"finish_reason\": null}]}",
+   "data: {\"id\": \"chatcmpl-20292ffc7b7946b1a75382cb\", \"object\": \"chat.completion.chunk\", \"created\": 1797508921, \"model\": \"qwen3.8-flash-next-iq3_s\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"\\\"\"}}]}, \"finish_reason\": null}]}",
+   "data: {\"id\": \"chatcmpl-20292ffc7b7946b1a75382cb\", \"object\": \"chat.completion.chunk\", \"created\": 1797508921, \"model\": \"qwen3.8-flash-next-iq3_s\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"}\"}}]}, \"finish_reason\": null}]}",
+   "data: {\"id\": \"chatcmpl-20292ffc7b7946b1a75382cb\", \"object\": \"chat.completion.chunk\", \"created\": 1797508921, \"model\": \"qwen3.8-flash-next-iq3_s\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"tool_calls\"}], \"usage\": {\"prompt_tokens\": 284, \"completion_tokens\": 26, \"total_tokens\": 310, \"promp",
+   "data: [DONE]"
+  ]
+ },
+ "check_17x23_seconds": 1.04,
+ "tool_call_seconds": 22.61,
+ "seconds": 23.65,
+ "host_before": {
+  "load1": 2.72
+ },
+ "host_after": {
+  "load1": 2.62
+ },
+ "note": "m1u Strata launch 0.2.24 CLI / engine 0.1.70; official IQ3_S pack (ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF @ 99bb8f7f, 2 shards, 83.6 GB, untied Q6_K output head), ctx 8192, mtp off, tune skip; pick row cites Strata 0.2.9 / GSQ-RCO-IQ3_S 88.8 GB"
+}
