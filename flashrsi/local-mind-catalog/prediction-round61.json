@@ -1,0 +1,33 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 61,
+ "written": "2026-12-17T07:0x UTC, BEFORE the mac-3 ssh re-probe and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Owner correction: m2max is the `mac-3` laptop host reachable over ssh; the earlier probe used ssh alias `mac`, which ~/.ssh/config maps to localhost:2223, so its refusal was not evidence about the M2 Max laptop. Re-probe with `ssh -o ConnectTimeout=3 -o BatchMode=yes mac-3 true`, record the remote host identity/memory, update obstacle_probe.py to use mac-3 (and record that `mac` is the localhost:2223 alias), and refresh the other-host-probes cell evidence. Next action after this: probe unprobed picks on m2max (MiniCPM-V 4.7, Muse Glimmer 30B, Qwen3-4B, Qwen3.6-35B-A3B, Laguna-S-2.1, DeepSeek-V4-Flash, Qwen3.8-Flash-Next MTP, DeepSeek-V4.1-Flash etc.).",
+ "established_before_this_round_begins": [
+  "C = 61/61 = 1.000; pareto 0; internal-disk 31.0 GB; coverage, internal-disk and pick-probe-qwen38-strata exhausted; open cells other-host-probes and new-candidate-discovery.",
+  "Round 60 obstacle_probe.py: m2max TCP localhost:2223 refused and ssh mac rc 255; m4mini ssh rc 0; HF discovery only derivative LoyalAI/loyal-6gb.",
+  "~/.ssh/config: Host mac -> HostName localhost, Port 2223. The owner says the M2 Max laptop is host `mac-3` reachable over ssh."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "`ssh -o ConnectTimeout=3 -o BatchMode=yes mac-3 true` succeeds (rc 0) and `mac-3` reports an Apple M2 Max laptop / macOS with its memory total; the m2max box in machines.json has many unprobed rows, so other-host-probes stays open with corrected evidence and the next action targets m2max picks.",
+   "why": "owner correction; the alias `mac` is localhost:2223 per ~/.ssh/config, so the previous refusal was the wrong target.",
+   "confidence": 0.9,
+   "falsifier": "mac-3 ssh fails or resolves to a non-M2-Max host."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 31.0 GB unchanged.",
+   "why": "only obstacle evidence and harness alias are corrected; no candidate/row rate/disk change.",
+   "confidence": 0.95
+  }
+ ],
+ "harness_edit": {
+  "what": "obstacle_probe.py: change the m2max ssh check from alias `mac` to `mac-3`; keep `m2max_tcp_2223` as a note that `mac` maps to localhost:2223; rename field to m2max_ssh_mac3 and record hostname/uname/memory in the probe output if reachable.",
+  "why": "the previous probe checked the wrong ssh target (localhost:2223), so the obstacle evidence was wrong about the M2 Max laptop."
+ },
+ "measurement_plan": "Write prediction; edit obstacle_probe.py; pause inkling, acquire ultrahub lease, run obstacle_probe.py; release lease, restart inkling; verify mac-3 identity (hostname/sw_vers/sysctl hw.memsize) via the probe; update PLAN.md and provenance; run kpi/pareto; sim record round 61; commit/push."
+}

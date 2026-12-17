@@ -19,13 +19,15 @@ def m2max():
         return "unreachable: %s" % exc
 
 
-def ssh_check(host):
+def ssh_check(host, remote="true"):
     try:
-        r = subprocess.run(["ssh", "-o", "ConnectTimeout=3", "-o", "BatchMode=yes", host, "true"],
-                           capture_output=True, text=True, timeout=8)
-        return {"rc": r.returncode, "stderr": (r.stderr or "").strip()[-200:]}
+        r = subprocess.run(["ssh", "-o", "ConnectTimeout=3", "-o", "BatchMode=yes", host, remote],
+                           capture_output=True, text=True, timeout=12)
+        return {"host": host, "rc": r.returncode,
+                "stdout": (r.stdout or "").strip()[-300:],
+                "stderr": (r.stderr or "").strip()[-200:]}
     except Exception as exc:
-        return {"error": str(exc)}
+        return {"host": host, "error": str(exc)}
 
 
 def discovery():
@@ -94,8 +96,9 @@ def strata_plan():
 
 def main():
     discovery_hits = discovery()
-    rec = {"m2max_tcp_2223": m2max(),
-           "m2max_ssh": ssh_check("mac"),
+    rec = {"note_mac_alias": "~/.ssh/config Host mac = localhost:2223, not the M2 Max laptop",
+           "m2max_tcp_2223": m2max(),
+           "m2max_ssh_mac3": ssh_check("mac-3", "hostname; sw_vers -productVersion; uname -m; sysctl -n hw.memsize; sysctl -n machdep.cpu.brand_string"),
            "m4mini_ssh": ssh_check("Yijuns-Mac-mini.local"),
            "new_qualifying_upstream_count": len(discovery_hits) if isinstance(discovery_hits, list) else None,
            "new_qualifying_upstream": discovery_hits,
