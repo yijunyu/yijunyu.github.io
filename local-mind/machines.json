@@ -3439,6 +3439,29 @@
      "short": "Inkling2 4-bit"
     },
     {
+     "name": "Inkling-2-Mini-Unlock PHOTON HierGen (Metal)",
+     "params": "26.07B looped MoE (Inkling-2-Mini, isichan-ai 'Unlock' uncensored finetune) + 13.3 MB PHOTON hierarchy sidecar (step-112, chunk 512, 16 prefix tokens, 32 retrieval tokens)",
+     "size": "17.64 GB",
+     "modes": [
+      "gpu"
+     ],
+     "decode": "24.92 tok/s",
+     "prefill": "4,204.8 t/s (HierGen, chunk-compressed; see engine)",
+     "engine": "Shino (PHOTON Rebuilt α1.4.1, 2d16b855, Metal worker, 16 CPU threads)",
+     "ctx": "1M",
+     "ctx_tokens": 1048576,
+     "ctx_src": "base.gguf (extracted from the 17.64 GB bundle) inkling2_loop.context_length = 1048576; HierGen was run on m2max at --context 65536 (max-tokens 129 or 1), not at 1M",
+     "detail": "<b>Model:</b> Inkling-2-Mini-Unlock PHOTON HierGen (Metal), 17.64&nbsp;GB .photon bundle (base.gguf 17.63&nbsp;GB + hierarchy.gguf 13.3&nbsp;MB)<br><br><b>Engine:</b> Shino (PHOTON Rebuilt α1.4.1, 2d16b855, Metal worker, 16 CPU threads), PHOTON Rebuilt &alpha;1.4.1 (repo commit 2d16b855, 2026-12-14), llama.cpp pinned 527b67126<br><br><b>Weights:</b> Kiyo1130/Inkling2-mini-unlock-PHOTON, base isichan-ai Inkling-2-Mini-Unlock UD-Q4_K_XL; PHOTON HierGen chunk-compressed path, not full-attention KV. Bundle copied from the m1u copy, SHA-256 verified c22cad7d2218b2842ac0fda60468b59d281d0527fe50f9e3ffcd63bec9eef2f3.<br><br><b>m2max measurement (2026-12-17):</b> published lower medians over independent runs: decode <b>24.92 tok/s</b> (three-process medians 25.23, 25.22, 24.92; per-run spread 6.7%, 2.1%, 0.9%; default short prompt ended at 55 generated tokens), prefill <b>4,204.8 t/s</b> over 6,668 tokens (two-process medians 4,204.8 and 4,258.8; spread 25.7% and 4.1%; median first token 1.71 and 1.69 s). This HierGen prefill is NOT a full-attention prefill and is not comparable with llama.cpp pp figures. For reference the m1u Metal row is 26.77 tok/s decode and 5,930.9 t/s prefill.",
+     "short": "Inkling2-PHOTON-Metal",
+     "note": "Measured on m2max (M2 Max 64 GB, macOS 27.2.1) on 2026-12-17 in the catalog PHOTON run. FILE: Kiyo1130/Inkling2-mini-unlock-PHOTON.photon, 17,643,048,960 B (17.64 GB, SHA256SUMS verified: c22cad7d2218b2842ac0fda60468b59d281d0527fe50f9e3ffcd63bec9eef2f3), copied to m2max ~/models/inkling2-photon/ and unpacked to a cache for the worker. BUILD: PHOTON Rebuilt repo 2d16b855d0014078958f16018d235e25da0e4c27 (v1.4.1-alpha, 2026-12-14), pinned llama.cpp 527b67126edabbaec810786ef4ffa98046f6e7b0; .build/photon-core-metal (Metal worker) built on m2max with 'python3 build.py --metal --llama-source ~/photon-baseline/llama.cpp --output .build/photon-core-metal'. Python: m2max ~/.venvs/photon (Python 3.12.11, gguf 0.19.0, Jinja2, PyYAML, numpy, requests, tqdm). INSTRUMENT: flashrsi/local-mind-catalog/photon_bench.py (speaks the worker's serve-internal JSON Lines protocol with the GGUF's own chat template and render_request, greedy temperature 0 top_p 1 seed 42, records prompt_tokens / prefill_seconds / first_seconds / decode_seconds from the worker's own result JSON); one worker process per invocation for 3 repetitions; worker ready flags compact_kv/fast_prefill/header_first all true, framed_tools false. Metal runs (worker .build/photon-core-metal, --device gpu --threads 16; context 65536; device reported by the worker as Metal/gpu): (1) photon-m2max-metal-129.json: default short prompt, 3 reps generated 55 tokens (EOS), decode 23.80 / 25.23 / 25.49 tok/s median 25.23 (spread 6.7%); short prefill 32.1 / 64.8 / 64.5 t/s; worker load 6.9 s. (2) photon-m2max-metal-long.json: short decode 25.21 / 25.22 / 25.73 median 25.22 (spread 2.1%); long prompt 6,668 tokens: prefill 3172.2 / 4254.8 / 4204.8 t/s median 4204.8 (spread 25.7%), first token 2.23 / 1.69 / 1.71 s median 1.71 s; worker load 1.1 s. (3) photon-m2max-metal-long2.json: short decode 25.09 / 24.92 / 24.87 median 24.92 (spread 0.9%); long prompt 6,668 tokens: prefill 4086.2 / 4258.8 / 4259.6 t/s median 4258.8 (spread 4.1%), first token 1.76 / 1.69 / 1.69 s median 1.69 s; worker load 1.1 s. PUBLISHED LOWER MEDIANS: decode 24.92 tok/s, prefill 4204.8 t/s, first token 1.71 s. Host: m2max 12 CPU cores, load1 2.71 -> 2.51 (129 run), 2.31 -> 2.14 (long run), 1.95 -> 1.73 (long2), load/core 0.14-0.23; swap used 0.143 GB before and after all runs, swap growth 0.0 GB. CAVEATS: the prefill figure is NOT a full-attention prefill - HierGen encodes the prompt into 512-token coarse chunk states and never builds a full-length KV cache, so it is not comparable with llama.cpp pp figures on this page; PHOTON Rebuilt is experimental, its README states conversion can reduce answer quality and long-document reading can lose accuracy; the public CLI renders tools=[] and the worker reports framed_tools false, so this is NOT a coding-agent pick (no tool-call interface, no OpenAI-compatible server), and the base is an uncensored derivative with no published coding score of its own; code licence is PHOTON Rebuilt Noncommercial No-Fee License 1.2 (noncommercial), base weights card says Apache-2.0 under Thinking Machines acceptable-use policy. No local prompt-lookup speculation patch was applied on m2max. Files: photon-m2max-metal-{129,long,long2}.json in flashrsi/local-mind-catalog/.",
+     "source_url": "https://github.com/kiyo2010/Fujitsu-Kozuchi-PHOTON-Rebuilt-Ver",
+     "source_date": "2026-12-17",
+     "reported_by": "this site",
+     "source_class": "primary",
+     "family": "Inkling",
+     "derivative_of": "Inkling-2-Mini"
+    },
+    {
      "name": "Inkling-2-Mini SQ-10",
      "params": "26.4B looped MoE (24 blocks, a 12-block core run 3 times = 48 layer visits)…",
      "size": "10.47 GB",
