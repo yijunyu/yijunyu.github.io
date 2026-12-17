@@ -199,6 +199,27 @@
      "short": "Qwen4-35B MTP Q4"
     },
     {
+     "name": "Qwen4-35B-A3B mlx.fast",
+     "short": "Qwen4-35B mlx.fast",
+     "params": "35B-A3B MoE, qwen4_moe 56.38 B total / ~3.8 B active; oQ4e + embedded 1-layer native MTP drafter; mlx.fast Qwen4 trunk",
+     "size": "32.80 GiB",
+     "modes": [
+      "gpu"
+     ],
+     "decode": "122.5 tok/s",
+     "prefill": "1240 tok/s",
+     "engine": "mlx.fast",
+     "ctx": "1M",
+     "ctx_tokens": 1048576,
+     "ctx_src": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp config.json text_config.max_position_embeddings = 1048576; read from the transformed weights on 2026-12-17",
+     "note": "Measured 2026-12-17 on m1u (M1 Ultra 128 GB) with the mlx.fast Qwen4 trunk repo at e54b60b3 and transformed pinned checkpoint mlx-community/Qwen4-35B-A3B-oQ4e-mtp@1818a053 (35,216,050,447 B), benchd local-iterate, MTP depth 3. Two runs: prefill 1240.0-1240.3 tok/s, decode 122.5-139.3 tok/s (lower 122.5 shown). PROVISIONAL: loaded-box/hot-start with host load >2 and MLXFAST_LOCAL_COOL_GATE=0, local unscored (score=null); not comparable to gated or ranked runs. The stock M5-authored golden diverged at decode index 69 (golden token 248068 vs M1 token 1919; 59/128 positions differ) although the teacher-forced correctness gate passed, so the timing used an M1-authored golden for the same prompt. No tool-call probe; the engine is not installable. See inference-engines.html#mlxfast-qwen4.",
+     "source_url": "https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine",
+     "source_date": "2026-12-17",
+     "reported_by": "this site",
+     "source_class": "primary",
+     "detail": "<b>Model:</b> Qwen4-35B-A3B oQ4e + embedded 1-layer native MTP drafter (mlx-community/Qwen4-35B-A3B-oQ4e-mtp@1818a053; 35,216,050,447 B transformed weights)<br><br><b>Engine:</b> mlx.fast Qwen4 trunk e54b60b3 (local-iterate, MTP depth 3)<br><br><b>m1u result (2026-12-17):</b> two <code>benchmark.sh --local-iterate</code> runs passed correctness and timing: prefill 1240.0-1240.3 tok/s (0.000806 s/token), decode 122.5-139.3 tok/s (lower 122.5; 0.008161-0.007181 s/token), against the M5 Max public record of 5,651.2 t/s prefill and 388.3 tok/s decode. The local Inkling service was stopped. The stock M5-authored public-local-iterate golden matched the first 69 decode tokens and diverged at decode index 69 (the 70th token): golden 248068 vs M1 1919, with 59 of 128 decode positions differing (cross-silicon argmax near-tie; teacher-forced correctness still passed). The exact free-run timing gate therefore required an M1-authored golden for the same prompt, same weights, engine and contract. The host still carried background load above benchd's gate and GPU cool/quiescence gates were disabled with <code>MLXFAST_LOCAL_COOL_GATE=0</code>: these are loaded-box, hot-start, unscored local-mode numbers (score=null, no speedup baseline or rank), not comparable to gated or ranked runs. No tool-call probe was run; the engine is not distributable."
+    },
+    {
      "name": "Looped-Qwen4-35B-A3B",
      "params": "Qwen4-35B-A3B MoE (35B total, 3B active) unchanged + a 23",
      "size": "61.0 GB",
