@@ -6674,7 +6674,8 @@
     "ggml-rs": "not tried: not installed on any reachable host",
     "other": [
      "nanoattn row on m1u (29.95 GiB, decode null) exists in machines.json"
-    ]
+    ],
+    "flact": "not tried: FLACT (v0.1.0, MIT, 2026-12-15) targets Qwen4-35B-A3B but requires Linux x86_64 + NVIDIA CUDA SM 8.0+ (and x86_64 AVX-VNNI for cold experts); no reachable Local Mind box has x86_64 NVIDIA CUDA (m1u/m2max/m4mini arm64 macOS, amd395 has no NVIDIA GPU, gb10 is aarch64 and unreachable, a2 is Ascend). Publisher figures on RTX 4060 Laptop 8GB: 106.1-117.5 tok/s decode, up to 1472.9 tok/s prefill at 128K; not measured here."
    },
    "fit": {
     "method": "measured exports: 32.76 GiB class 4-bit unsloth GGUF measured on m1u; 35B-A3B MoE",
