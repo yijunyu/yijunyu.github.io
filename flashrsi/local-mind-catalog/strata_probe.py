@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Round 57 harness edit: bounded Strata launch attempt for swift IQ3_S."""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+
+EXE = os.path.expanduser("~/.local/bin/strata")
+
+
+def disk_used(path):
+    try:
+        return shutil.disk_usage(path).used
+    except OSError:
+        return None
+
+
+def models(port):
+    try:
+        with urllib.request.urlopen("http://127.0.0.1:%d/v1/models" % port, timeout=2) as r:
+            return json.load(r)
+    except Exception as exc:
+        return {"error": str(exc)}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--port", type=int, default=8090)
+    ap.add_argument("--seconds", type=int, default=45)
+    ap.add_argument("--out")
+    a = ap.parse_args()
+    if not os.path.exists(EXE):
+        print("strata_probe: strata CLI not found", file=sys.stderr)
+        return 2
+    data = "/Volumes/Data/models/hy4-flash"
+    before = disk_used(data)
+    cmd = [EXE, "launch", "--family", "swift", "--model", "IQ3_S",
+           "--context", "8192", "--vision", "off", "--tune", "skip",
+           "--access", "local", "--port", str(a.port), "--mtp", "off",
+           "--no-tui", "--yes", "--output", "json"]
+    t0 = time.time()
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    timed_out = False
+    try:
+        out, err = proc.communicate(timeout=a.seconds)
+        rc = proc.returncode
+    except subprocess.TimeoutExpired:
+        timed_out = True
+        proc.kill()
+        try:
+            out, err = proc.communicate(timeout=5)
+        except Exception:
+            out, err = "", ""
+        rc = -9
+    after = disk_used(data)
+    time.sleep(2)
+    m = models(a.port)
+    rec = {
+        "cmd": " ".join(cmd),
+        "returncode": rc,
+        "timed_out": timed_out,
+        "seconds": round(time.time() - t0, 2),
+        "stdout_tail": (out or "")[-2000:],
+        "stderr_tail": (err or "")[-2000:],
+        "disk_delta_gb": None if before is None or after is None else round((after - before) / 1e9, 2),
+        "models": m,
+    }
+    if a.out:
+        with open(a.out, "w") as fh:
+            json.dump(rec, fh, indent=1)
+    print(json.dumps(rec, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

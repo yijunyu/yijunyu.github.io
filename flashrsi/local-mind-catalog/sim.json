@@ -1789,6 +1789,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the m1u Qwen3.8-Flash-Next Strata pick row cannot be probed from local artifacts because the correct Strata family is qwen (not swift), its IQ3_S pack requires an 83.6 GB download, and local UD-Q2_K_XL/Q2 files are not accepted sizes",
+      "attempts": [
+        {
+          "action": "Wrote strata_probe.py (bounded strata launch wrapper with watchdog, disk-delta and /v1/models poll). Took ultrahub lease with brief inkling pause/restart; ran bounded launch --family swift --model IQ3_S --mtp off --tune skip --no-tui --port 8090 for 45 s: exited code 6 in 13.6 s, disk delta 0, no listener; error says swift is not a model family, choose Qwen3.8-Flash-Next. Verified default family qwen plan: Qwen3.8-Flash-Next IQ3_S, 83.6 GB download, engine usable 0.1.70; UD-Q2_K_XL rejected as not an offered size. Updated PLAN.md evidence; no probes, row unchanged; C 61/61, pareto 0, internal-disk 31.0 GB; released lease.",
+          "rationale": "PLAN.md next action required a bounded launch attempt to resolve the Strata plan/explain contradiction without risking an unintended large download. The attempt failed fast with zero disk growth and identified the real obstacle: wrong family in prior plan and a required 83.6 GB IQ3_S download; choosing whether to spend that bandwidth is a decision for the next round. No KPI input changed.",
+          "predicted": {
+            "direction": "flat",
+            "from": 1.0,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C stays 1.000, pareto 0, internal-disk 31.0 GB; SECONDARY bounded Strata swift IQ3_S attempt resolves plan contradiction or starts server/probes; confidence 0.45. Prediction file prediction-round57.json."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C 61/61 = 1.000; pareto 0; internal-disk 31.0 GB. Bounded strata_probe.py launch --family swift --model IQ3_S --mtp off --tune skip --no-tui --port 8090 exited code 6 in 13.6 s, disk delta -0.0 GB, no server: 'The model could not be installed... choose Qwen3.8-Flash-Next; swift is not one of them.' Correct family is qwen; launch --plan --family qwen --model IQ3_S reports 83.6 GB model download needed (title Qwen3.8-Flash-Next IQ3_S, engine usable 0.1.70); local UD-Q2_K_XL rejected ('Qwen3.8-Flash-Next has no size UD-Q2_K_XL. It offers: Q2_0, IQ2_XS, IQ3_XXS, IQ3_S'). No server started, no probes; PLAN.md updated; m1u Strata pick row stays unprobed. Lease released, inkling verified n_ctx 1048576.",
+            "value": 1.0,
+            "verdict": "no-effect"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 57
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
