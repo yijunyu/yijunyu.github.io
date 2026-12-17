@@ -1,0 +1,33 @@
+{
+  "cells": {
+    "coverage": {
+      "status": "exhausted",
+      "attempts": 0,
+      "evidence": [
+        "2026-12-17 C=61/61=1.000 on candidates-2026-12-17; all 61 upstream candidates covered; reopening needs a new dated freeze with a new qualifying upstream model"
+      ]
+    },
+    "internal-disk": {
+      "status": "exhausted",
+      "attempts": 0,
+      "evidence": [
+        "2026-12-17 internal disk 31.0 GB across 6 files = production Inkling GGUF, Inkling MLX 4-bit pick, Qwen3-8B pick (+ pick shards); all remaining >100 MB files are duty-4 production/pick weights; editors, ollama blob, Qwen3-4B, mmproj externalised to /Volumes/Data with symlinks"
+      ]
+    },
+    "new-candidate-discovery": {
+      "status": "open",
+      "attempts": 0,
+      "evidence": []
+    },
+    "other-host-probes": {
+      "status": "open",
+      "attempts": 0,
+      "evidence": []
+    },
+    "pick-probe-qwen38-strata": {
+      "status": "open",
+      "attempts": 0,
+      "evidence": []
+    }
+  }
+}
