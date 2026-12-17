@@ -3462,6 +3462,27 @@
      "derivative_of": "Inkling-2-Mini"
     },
     {
+     "name": "Qwen4-35B-A3B mlx.fast",
+     "short": "Qwen4-35B mlx.fast",
+     "params": "35B-A3B MoE, qwen4_moe 56.38 B total / ~3.8 B active; oQ4e + embedded 1-layer native MTP drafter; mlx.fast Qwen4 trunk",
+     "size": "32.80 GiB",
+     "modes": [
+      "gpu"
+     ],
+     "decode": "85.5 tok/s",
+     "prefill": "646.8 tok/s",
+     "engine": "mlx.fast",
+     "ctx": "1M",
+     "ctx_tokens": 1048576,
+     "ctx_src": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp config.json text_config.max_position_embeddings = 1048576; read from the transformed weights on 2026-12-17",
+     "note": "Measured 2026-12-17 on m2max (M2 Max 64 GB, 12 CPU cores, macOS 27.2.1) with the mlx.fast Qwen4 trunk repo at e54b60b3 and transformed pinned checkpoint mlx-community/Qwen4-35B-A3B-oQ4e-mtp@1818a053 (35,216,050,447 B), benchd local-iterate, MTP depth 3. Two runs: prefill 691.4 and 646.8 tok/s (lower 646.8 shown; 0.001546 s/token), decode 88.5 and 85.5 tok/s (lower 85.5 shown; 0.011693 s/token); both passed correctness and timing. PROVISIONAL: loaded-box/hot-start with MLXFAST_LOCAL_COOL_GATE=0 and host load about 1.5 before to 2.4 after; host swap used grew from 0.143 GB to 3.264 GB across the two runs on the 64 GB host (weights 32.80 GiB); local unscored (score=null), not comparable to gated or ranked runs. The M2 Max greedy token stream was identical to the m1u stream; the stock M5-authored golden diverged at decode index 69 (golden token 248068 vs 1919; 59/128 positions differ) although the teacher-forced correctness gate passed, so the timing used the M1-authored golden for the same prompt. Compare m1u: prefill 1240.0 tok/s, decode 122.5 tok/s (m2max about 52% prefill, 70% decode). No tool-call probe; the engine is not installable. See inference-engines.html#mlxfast-qwen4 and flashrsi/local-mind-catalog/mlxfast-qwen4-m2max-iter{1,2}.json.",
+     "source_url": "https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine",
+     "source_date": "2026-12-17",
+     "reported_by": "this site",
+     "source_class": "primary",
+     "detail": "<b>Model:</b> Qwen4-35B-A3B oQ4e + embedded 1-layer native MTP drafter (mlx-community/Qwen4-35B-A3B-oQ4e-mtp@1818a053; 35,216,050,447 B transformed weights)<br><br><b>Engine:</b> mlx.fast Qwen4 trunk e54b60b3 (local-iterate, MTP depth 3)<br><br><b>m2max result (2026-12-17):</b> two <code>benchmark.sh --local-iterate</code> runs passed correctness and timing: prefill 691.4 and 646.8 tok/s (lower 646.8; 0.001446 and 0.001546 s/token), decode 88.5 and 85.5 tok/s (lower 85.5; 0.011300 and 0.011693 s/token). The M2 Max greedy token stream was identical to the m1u stream; the stock M5-authored public-local-iterate golden diverged at decode index 69 (the 70th token; golden 248068 vs M1/M2 1919; 59 of 128 decode positions differ), so the timing used the same M1-authored golden for the same prompt, weights, engine and contract. The host is 64 GB with 12 CPU cores; the host had background load (about 1.5 before, 2.4 after) and GPU cool/quiescence gates were disabled with <code>MLXFAST_LOCAL_COOL_GATE=0</code>; swap used grew from 0.143 GB to 3.264 GB across the two runs. These are loaded-box, hot-start, unscored local-mode numbers (score=null, no speedup baseline or rank), not comparable to gated or ranked runs. For comparison the m1u local-iterate result is prefill 1240.0 tok/s, decode 122.5 tok/s. No tool-call probe was run; the engine is not distributable. Records: mlxfast-qwen4-m2max-iter1.json, mlxfast-qwen4-m2max-iter2.json."
+    },
+    {
      "name": "Inkling-2-Mini SQ-10",
      "params": "26.4B looped MoE (24 blocks, a 12-block core run 3 times = 48 layer visits)…",
      "size": "10.47 GB",
