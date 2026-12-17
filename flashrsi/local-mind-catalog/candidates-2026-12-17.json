@@ -22,6 +22,10 @@
   },
   "excluded": [
    {
+    "what": "Maincode/Matilda-Quokka-1-40B",
+    "why": "below latest-rule popularity threshold at 2026-12-17 check: 92 likes (<150) and 18 downloads (<100k); created 2026-12-14, 39.1B dense retrofit transformer (Qwen3.8-27B front + Qwen3.6-27B rear layers + F32 Relay), Apache-2.0, user-nominated for catalog; measured row added on amd395 (CPU, patched llama.cpp Q4_K_M, checks pass); may qualify at the next freeze if likes/downloads cross threshold"
+   },
+   {
     "what": "DeepSeek-V4.1-Flash (0910)",
     "why": "superseded by DeepSeek-V4.1-Flash-1017 (same family and size)"
    },

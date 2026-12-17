@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-17 17:33:09 +0000",
+ "url": "http://127.0.0.1:18199",
+ "model": "Matilda-Quokka-1-40B",
+ "seed": 42,
+ "check_17x23": {
+  "pass": true,
+  "answer": "391",
+  "reasoning_present": false,
+  "finish_reason": "stop",
+  "model": "Matilda-Quokka-1-40B",
+  "id": "chatcmpl-MtkcmIGNZAcH19Yeo9Ngz990jKMGxVhD",
+  "system_fingerprint": "b1-aa16847",
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 27,
+   "total_tokens": 31,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  }
+ },
+ "tool_call": {
+  "pass": true,
+  "calls": [
+   {
+    "name": "get_weather",
+    "arguments": "{\"city\":\"Paris\"}",
+    "parsed": {
+     "city": "Paris"
+    },
+    "valid": true
+   }
+  ],
+  "content": "",
+  "model": "Matilda-Quokka-1-40B",
+  "finish_reason": "tool_calls",
+  "system_fingerprint": "b1-aa16847",
+  "usage": null,
+  "raw_tail": [
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":null}}],\"created\":1797528784,\"id\":\"chatcmpl-EuOkwyK8J9svUOZq5pUBMi2XOERzFnbq\",\"model\":\"Matilda-Quokka-1-40B\",\"system_fingerprint\":\"b1-aa16847\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"CZOXHOfOW688SGOIV7mFCdQHeKTiTA8q\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"{\"}}]}}],\"created\":1797528785,\"id\":\"chatcmpl-EuOkwyK8J9svUOZq5pUBMi2XOERzFnbq\",\"model\":\"Matilda-Quokka-1-40B\",\"s",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"city\\\":\"}}]}}],\"created\":1797528786,\"id\":\"chatcmpl-EuOkwyK8J9svUOZq5pUBMi2XOERzFnbq\",\"model\":\"Matilda-Quokka-1-40B\",\"system_fingerprint\":\"b1-aa16847\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"Paris\"}}]}}],\"created\":1797528787,\"id\":\"chatcmpl-EuOkwyK8J9svUOZq5pUBMi2XOERzFnbq\",\"model\":\"Matilda-Quokka-1-40B\",\"system_fingerprint\":\"b1-aa16847\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"\"}}]}}],\"created\":1797528788,\"id\":\"chatcmpl-EuOkwyK8J9svUOZq5pUBMi2XOERzFnbq\",\"model\":\"Matilda-Quokka-1-40B\",\"system_fingerprint\":\"b1-aa16847\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"}\"}}]}}],\"created\":1797528789,\"id\":\"chatcmpl-EuOkwyK8J9svUOZq5pUBMi2XOERzFnbq\",\"model\":\"Matilda-Quokka-1-40B\",\"system_fingerprint\":\"b1-aa16847\",\"object\":\"chat.completion.chunk\"}",
+   "data: {\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"delta\":{}}],\"created\":1797528789,\"id\":\"chatcmpl-EuOkwyK8J9svUOZq5pUBMi2XOERzFnbq\",\"model\":\"Matilda-Quokka-1-40B\",\"system_fingerprint\":\"b1-aa16847\",\"object\":\"chat.completion.chunk\",\"timings\":{\"cache_n\":0,\"prompt_n\":293,\"prompt_ms\":6505.579,\"p",
+   "data: [DONE]"
+  ]
+ },
+ "check_17x23_seconds": 1.71,
+ "tool_call_seconds": 12.3,
+ "seconds": 14.01,
+ "host_before": {
+  "load1": 2.93
+ },
+ "host_after": {
+  "load1": 3.25
+ },
+ "note": "amd395 (Ryzen AI Max+ 395, 16 threads CPU only) Ubuntu 26.04; patched llama.cpp b13085+quokka patch aa16847, Matilda-Quokka-1-40B-Q4_K_M.gguf 24,333,398,304 bytes, -ngl 0 -c 8192 --jinja --temp 1.0 --top-p 0.95 --top-k 20; enable_thinking false in probe; model card weights BF16 78.3GB, context 262144"
+}
