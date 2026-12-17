@@ -1,0 +1,33 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 60,
+ "written": "2026-12-17T06:5x UTC, BEFORE the m2max/m4mini ssh re-probes and HF discovery scan and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Execute PLAN.md's next action: batch the remaining open-cell re-probes — m2max ssh reachability, m4mini ssh reachability, and HF discovery for a new qualifying upstream model since the 2026-12-17 freeze. Also acknowledge the 14th meta signal (exhausted_cell_attempt from round 59) after reviewing it: the attempt was real new evidence that exhausted pick-probe-qwen38-strata, recorded after exhausting the cell; no change to cell state or KPI.",
+ "established_before_this_round_begins": [
+  "C = 61/61 = 1.000; pareto 0 pick changes; internal-disk 31.0 GB; coverage, internal-disk and pick-probe-qwen38-strata cells exhausted; open cells other-host-probes and new-candidate-discovery.",
+  "Round 56 obstacle_probe.py: m2max 127.0.0.1:2223 connection refused; HF discovery found only LoyalAI/loyal-6gb (created 2026-12-16, 326 likes, derivative of Qwen3.8-27B); round 59 added probes to the last unprobed m1u pick.",
+  "m2max ssh alias `mac`; m4mini ssh host Yijuns-Mac-mini.local; gb10 unreachable since 2026-12-08; a2 is another lane's Ascend host."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "m2max (`ssh -o ConnectTimeout=3 -o BatchMode=yes mac true`) remains unreachable; m4mini ssh may or may not answer but no m4mini GPU probe is taken in this round; HF discovery over trending/likes/created/image-text lists finds only derivative LoyalAI/loyal-6gb and no new qualifying upstream model, so both open obstacle cells stay open with refreshed evidence; meta signal 14 acknowledged.",
+   "why": "the prior probes on 2026-12-17 failed for m2max and found only the derivative; no new releases are expected within hours; mini remains a tight-memory host.",
+   "confidence": 0.85,
+   "falsifier": "m2max answers, a new qualifying upstream model appears, or discovery returns a non-derivative candidate."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 31.0 GB unchanged.",
+   "why": "re-probe/ack round; no candidate, row rate or internal weights change.",
+   "confidence": 0.95
+  }
+ ],
+ "harness_edit": {
+  "what": "extend flashrsi/local-mind-catalog/obstacle_probe.py: add exact `ssh -o ConnectTimeout=3 -o BatchMode=yes mac true` and `ssh -o ConnectTimeout=3 -o BatchMode=yes Yijuns-Mac-mini.local true` records with return codes/stderr tails, plus the count of qualifying upstream hits in the JSON.",
+  "why": "the PLAN.md batch re-probe needs the ssh results in the executable record, not just a TCP check; m4mini reachability was evidence carried by hand."
+ },
+ "measurement_plan": "Write prediction; edit obstacle_probe.py; pause inkling, acquire ultrahub lease, run obstacle_probe.py to /tmp/obstacle60.json; release lease and restart inkling; update PLAN.md evidence for other-host-probes and new-candidate-discovery; crsi meta ack local-mind-catalog; run kpi.py/pareto.py/prediction_check.py; sim record round 60; commit/push."
+}

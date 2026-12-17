@@ -19,6 +19,15 @@ def m2max():
         return "unreachable: %s" % exc
 
 
+def ssh_check(host):
+    try:
+        r = subprocess.run(["ssh", "-o", "ConnectTimeout=3", "-o", "BatchMode=yes", host, "true"],
+                           capture_output=True, text=True, timeout=8)
+        return {"rc": r.returncode, "stderr": (r.stderr or "").strip()[-200:]}
+    except Exception as exc:
+        return {"error": str(exc)}
+
+
 def discovery():
     known = set()
     try:
@@ -84,8 +93,12 @@ def strata_plan():
 
 
 def main():
+    discovery_hits = discovery()
     rec = {"m2max_tcp_2223": m2max(),
-           "new_qualifying_upstream": discovery(),
+           "m2max_ssh": ssh_check("mac"),
+           "m4mini_ssh": ssh_check("Yijuns-Mac-mini.local"),
+           "new_qualifying_upstream_count": len(discovery_hits) if isinstance(discovery_hits, list) else None,
+           "new_qualifying_upstream": discovery_hits,
            "qwen38_gsq_rco_iq3s_local": artifact(),
            "strata_swift_iq3_s_plan": strata_plan()}
     print(json.dumps(rec, indent=1))
