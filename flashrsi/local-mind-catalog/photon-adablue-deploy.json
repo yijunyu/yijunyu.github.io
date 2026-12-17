@@ -26,5 +26,17 @@
   "decode_tok_s": 1.62,
   "prefill_tok_s": 11.2,
   "note": "deployment smoke only; not a catalogue rate"
- }
+ },
+ "thread_sweep_cpu_decode_tok_s": {
+  "4": 3.87,
+  "6": 4.86,
+  "8": 5.45,
+  "10": 5.52,
+  "12": 5.68,
+  "16": 5.27,
+  "24": 2.22,
+  "48": 1.79
+ },
+ "recommended_cpu_threads": "8-12",
+ "thread_sweep_note": "25-token smoke prompt, context 4096, CPU worker; 24+ threads cross the second NUMA socket/HT siblings and are slower; smoke record used 48 threads (1.62 tok/s), not the fast configuration."
 }
