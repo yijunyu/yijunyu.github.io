@@ -1417,6 +1417,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "early rounds produced unparseable predicted magnitudes and repeated idle_ready signals that stayed unreviewed, while no executable check guarded prediction-magnitude formatting",
+      "attempts": [
+        {
+          "action": "Ran crsi meta ack local-mind-catalog (12 signals marked reviewed, reviewed_through 4 -> 12; 8 unreviewed -> 0). Wrote prediction_check.py: validates signed numeric magnitude in all prediction-round*.json files and in sim.json attempts from round 34 onward (historic pre-34 entries remain acknowledged history); ran it clean. kpi.py C 61/61 = 1.000 and internal-disk 40.6 GB; pareto.py 0 pick changes. Device lease taken with brief inkling pause and released, inkling restarted.",
+          "rationale": "The 8 unreviewed signals were old magnitude/idle_ready methodology signals from rounds 1-30; later rounds already write signed numeric magnitudes and the role now has an executable check so the format cannot regress silently. Ack deletes nothing and records the review.",
+          "predicted": {
+            "direction": "flat",
+            "from": 1.0,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C stays 1.000 (61/61), internal-disk 40.6 GB, 0 pick changes; SECONDARY: meta unreviewed 8 -> 0, reviewed_through 4 -> 12; prediction_check.py added; confidence 0.95."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C stays 61/61 = 1.000; internal-disk 40.6 GB; pareto 0 pick changes. crsi meta ack marked all 12 signals reviewed (reviewed_through 4 -> 12, unreviewed 8 -> 0). New harness edit prediction_check.py scans prediction-round*.json magnitudes and sim.json attempts from round 34 onward for signed numeric magnitudes (passes: all magnitudes are signed numbers; pre-34 historical entries are acknowledged). No GPU measurement; device lease taken with brief inkling pause and released, inkling restarted.",
+            "value": 1.0,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 45
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }

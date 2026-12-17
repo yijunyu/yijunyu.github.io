@@ -1,0 +1,25 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 45,
+ "written": "2026-12-17T03:2x UTC, BEFORE crsi meta ack and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "The campaign carries 8 unreviewed methodology signals from rounds before the magnitude formatting rule was fixed; primary KPI C is 1.000 and secondary internal-disk is 40.6 GB. Review and acknowledge the signals and add an executable check so unparseable prediction magnitudes cannot recur.",
+ "established_before_this_round_begins": [
+  "crsi meta show: 12 signals, 4 reviewed; the 8 unreviewed are from 2026-12-02..2026-12-09: idle_ready x3, magnitude_miss x2, unparseable_magnitude x3. Later rounds write signed numeric magnitudes ('+0.017' etc.) and no new signal has been raised since 2026-12-09.",
+  "kpi.py: C 61/61 = 1.000; weights on internal disk 40.6 GB. pareto.py: 0 pick changes."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "Acknowledging the 8 signals changes no KPI: C stays 1.000 (61/61), internal-disk weights stay 40.6 GB, Pareto pick changes 0; meta unreviewed falls 8 -> 0 and reviewed_through goes 4 -> 12.",
+   "why": "meta ack only marks signals reviewed; it deletes nothing and touches no candidate, row or pick.",
+   "confidence": 0.95
+  }
+ ],
+ "harness_edit": {
+  "what": "new flashrsi/local-mind-catalog/prediction_check.py: scans all prediction-round*.json files and every predicted.magnitude in sim.json, requiring a signed numeric string (e.g. '+0.017', '-0.033', '+0') and flagging anything else with the file and value. Exits 1 on findings.",
+  "why": "three unreviewed meta signals are unparseable_magnitude from early rounds; an executable check on the prediction files and SIM keeps that class of signal from recurring quietly."
+ },
+ "measurement_plan": "No GPU measurement. Pause inkling briefly for the device lease, acquire ultrahub slot 1, run prediction_check.py, crsi meta ack local-mind-catalog, kpi.py and pareto.py, record, release the lease and restart inkling."
+}
