@@ -41,3 +41,5 @@ The primary KPI remains at its fixed point (C=1.000, P=0, B=31.0 GB). The previo
 - **ultrahub**: no default lease; only if an m1u-only experiment is approved, pause Inkling and acquire `--host ultrahub --slots 1`.
 
 Next action for `crsi go`: take a round for `reachable-evidence` starting with the m4mini resident Inkling Uncensored IQ2_M probe, with a prediction that primary KPI is flat and the row gains checks.
+
+**Owner confirmed 2026-12-17:** keep the auxiliary evidence queue (current plan); primary KPI stays fixed and unchanged; proceed with the m4mini resident Inkling-2-Mini-Uncensored IQ2_M probe next.
