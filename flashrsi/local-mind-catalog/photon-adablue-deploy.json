@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-17",
+ "host": "adablue",
+ "os": "Linux x86_64 Ubuntu 5.15.0-173-generic",
+ "cpu": "Intel Xeon E5-2690 v3 @ 2.60GHz (48 logical CPUs)",
+ "ram_gb": 62,
+ "photon_rebuilt_commit": "2d16b855d0014078958f16018d235e25da0e4c27",
+ "llama_cpp_commit": "527b67126edabbaec810786ef4ffa98046f6e7b0",
+ "worker": "/home/y00577373/PHOTON-Rebuilt/.build/photon-core",
+ "worker_build": "python build.py --llama-source ~/llama.cpp --llama-lib ~/llama.cpp/build/bin (CPU, GGML_NATIVE=OFF, GGML_OPENMP=OFF)",
+ "bundle": "/home/y00577373/models/inkling2-photon/Inkling2-mini-unlock-PHOTON.photon",
+ "bundle_bytes": 17643048960,
+ "bundle_sha256": "c22cad7d2218b2842ac0fda60468b59d281d0527fe50f9e3ffcd63bec9eef2f3",
+ "venv": "/home/y00577373/.venvs/photon (Python 3.10.12; gguf, numpy, jinja2, pyyaml, requests, tqdm)",
+ "launcher": "/home/y00577373/.local/bin/shino-engine",
+ "deploy_notes": "/home/y00577373/PHOTON-DEPLOY.md",
+ "smoke": {
+  "record": "photon-adablue-cpu-smoke.json",
+  "rc": 0,
+  "device": "cpu",
+  "threads": 48,
+  "context": 4096,
+  "max_tokens": 33,
+  "runs": 1,
+  "load_seconds": 30.7,
+  "decode_tok_s": 1.62,
+  "prefill_tok_s": 11.2,
+  "note": "deployment smoke only; not a catalogue rate"
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "date": "2026-12-17 21:54:39 +0000",
+ "bundle": "/home/y00577373/models/inkling2-photon/Inkling2-mini-unlock-PHOTON.photon",
+ "worker": "/home/y00577373/PHOTON-Rebuilt/.build/photon-core",
+ "device": "cpu",
+ "threads": 48,
+ "context": 4096,
+ "load_seconds": 30.7,
+ "ready": {
+  "compact_kv": true,
+  "device": "cpu",
+  "fast_prefill": true,
+  "framed_tools": false,
+  "header_first": true,
+  "ready": true
+ },
+ "short_prompt": {
+  "max_tokens": 33,
+  "reps": [
+   {
+    "rep": 1,
+    "prompt_tokens": 25,
+    "generated_tokens": 33,
+    "prefill_seconds": 2.229,
+    "first_seconds": 2.622,
+    "decode_seconds": 19.73,
+    "total_seconds": 22.352,
+    "wall_seconds": 22.389,
+    "prefill_tps": 11.2,
+    "decode_tps": 1.62,
+    "token_ids": [
+     371,
+     158808,
+     156090,
+     152778,
+     150301,
+     151483,
+     1638,
+     11,
+     149984,
+     152068,
+     149971,
+     160200,
+     11,
+     149884,
+     159486,
+     302,
+     149910,
+     149876,
+     161777,
+     149881,
+     155425,
+     6,
+     82,
+     167124,
+     13,
+     220,
+     62582,
+     329,
+     152778,
+     166386,
+     82,
+     149914,
+     159486
+    ]
+   }
+  ],
+  "decode": {
+   "n": 1,
+   "median": 1.62,
+   "min": 1.62,
+   "max": 1.62,
+   "spread_pct": 0.0,
+   "all": [
+    1.62
+   ]
+  },
+  "prefill": {
+   "n": 1,
+   "median": 11.2,
+   "min": 11.2,
+   "max": 11.2,
+   "spread_pct": 0.0,
+   "all": [
+    11.2
+   ]
+  }
+ },
+ "long_prompt": null,
+ "host_before": {
+  "load_error": "Command '['sysctl', '-n', 'hw.ncpu']' returned non-zero exit status 255.",
+  "swap_error": "Command '['sysctl', 'vm.swapusage']' returned non-zero exit status 255."
+ },
+ "host_after": {
+  "load_error": "Command '['sysctl', '-n', 'hw.ncpu']' returned non-zero exit status 255.",
+  "swap_error": "Command '['sysctl', 'vm.swapusage']' returned non-zero exit status 255."
+ },
+ "swap_growth_gb": 0
+}
