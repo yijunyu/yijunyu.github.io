@@ -797,7 +797,8 @@ sh install --key DS4-… --email you@example.com</div>
   }
   function rateNum(v) {
     if (!v) return null;                       // null decode = NOT MEASURED
-    const m = String(v).match(/[\d.]+/);
+    // Strip thousands separators first: "5,930.9 t/s" sorts as 5930.9, not 5.
+    const m = String(v).replace(/,/g, "").match(/[\d.]+/);
     return m ? parseFloat(m[0]) : null;
   }
   // "Runs as" ranks by the BEST mode available, so fully resident sorts above
@@ -1101,7 +1102,18 @@ sh install --key DS4-… --email you@example.com</div>
       // measured on THIS machine through the SAME engine as the decode beside it.
       // Borrowing a figure from another engine or another box would make the two
       // numbers in a row describe different runs.
-      const pf = r.prefill ? r.prefill : `<span class="na">not measured</span>`;
+      // Hide a trailing parenthetical from the cell (it breaks the visible rate and is
+      // engine detail), and keep the full original string as its tooltip.
+      let pf;
+      if (r.prefill) {
+        const full = String(r.prefill);
+        const cut = full.indexOf(" (");
+        pf = cut > 0
+          ? `<span title="${esc(full)}">${esc(full.slice(0, cut).trim())}</span>`
+          : esc(full);
+      } else {
+        pf = `<span class="na">not measured</span>`;
+      }
       // Context is what the WEIGHTS declare in their own metadata, not a window
       // every engine here can serve and not the length the decode was measured
       // at. Where the file reaches that length by RoPE scaling, the trained
