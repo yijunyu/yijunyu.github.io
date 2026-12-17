@@ -1,0 +1,32 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 56,
+ "written": "2026-12-17T05:2x UTC, BEFORE the obstacle probes and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Execute the NEXT ACTION of PLAN.md: batch the cheap obstacle re-probes in one round — m2max ssh reachability, HF discovery for new qualifying upstream candidates since 2026-12-17, and availability of the missing Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S (88.8 GB) artifact / Strata swift IQ3_S size on m1u or HF. Add an executable obstacle_probe.py so these checks are repeatable rather than hand-run.",
+ "established_before_this_round_begins": [
+  "PLAN.md cells: coverage exhausted (C 61/61 = 1.000); internal-disk exhausted (31.0 GB / 6 files, all production/pick weights); open: pick-probe-qwen38-strata (missing 88.8 GB GSQ-RCO-IQ3_S file; Strata launch --plan rejects UD-Q2_K_XL for family swift, offers IQ2_XS/IQ3_XXS/IQ3_S), other-host-probes (m2max ssh refused earlier; gb10 unreachable; a2 other lane; m4mini memory tight), new-candidate-discovery (2026-12-17 scan found only derivative loyal-6gb).",
+  "No weights or rows change in this round unless a qualifying candidate appears or the Strata artifact is found locally."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 31.0 GB unchanged; no uncovered candidate created.",
+   "why": "the probe only inspects reachability/discovery/artifact availability; no row or candidate change is expected.",
+   "confidence": 0.9
+  },
+  {
+   "id": "P2",
+   "claim": "m2max remains unreachable over ssh, no new qualifying upstream model exists since 2026-12-17 (only derivatives), and the Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S 88.8 GB file is absent from local disks while Strata's swift family still offers IQ3_S as a downloadable size.",
+   "why": "m2max ssh refused earlier today; last HF scan found only LoyalAI/loyal-6gb (base Qwen3.8-27B derivative); find on /Volumes/Data found no GSQ-RCO-IQ3_S file; strata launch --plan said Swift 1.5 offers IQ2_XS/IQ3_XXS/IQ3_S.",
+   "confidence": 0.75,
+   "falsifier": "m2max answers, a new upstream model qualifies, or the IQ3_S file appears locally."
+  }
+ ],
+ "harness_edit": {
+  "what": "new flashrsi/local-mind-catalog/obstacle_probe.py: runs the PLAN.md cheap probes and prints JSON — TCP reachability of m2max localhost:2223, HF discovery over text-generation/image-text-to-text trending/likes/created lists for unseen upstream models created after the last freeze with likes>=150 or downloads>=100k, local find for the Qwen3.8-Flash-Next GSQ-RCO-IQ3_S files, and `strata launch --plan --family swift --model IQ3_S` output (if strata exists).",
+  "why": "the obstacle plan named three open cells whose evidence was hand-collected; an executable probe makes the next round's re-check one command and records the exact outputs."
+ },
+ "measurement_plan": "Take the ultrahub device lease briefly (pause/restart inkling), run obstacle_probe.py to /tmp/obstacle56.json, update the open cells' evidence if the probe confirms them, run kpi.py and pareto.py, record the round, release the lease."
+}
