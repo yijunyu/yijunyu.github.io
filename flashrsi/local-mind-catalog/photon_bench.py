@@ -58,20 +58,45 @@ def host_state():
     return out
 
 
+def to_int(value):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return 0
+
+
+def to_float(value):
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def parse_json_line(raw):
+    try:
+        if not raw:
+            return {}
+        if isinstance(raw, bytes):
+            raw = raw.decode("utf-8", "replace")
+        result = json.loads(raw)
+        return result if isinstance(result, dict) else {}
+    except (TypeError, ValueError):
+        return {}
+
+
 class Worker:
     def __init__(self, worker, config, context, threads, device):
         cmd = [str(worker), "serve-internal", str(context), str(threads), device]
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                stderr=subprocess.DEVNULL, text=True, encoding="utf-8")
+                                stderr=subprocess.DEVNULL)
         if proc.stdin is None or proc.stdout is None:
             raise RuntimeError("worker pipes unavailable")
         self.proc = proc
         self.stdin = proc.stdin
         self.stdout = proc.stdout
-        self.stdin.write(json.dumps(config, ensure_ascii=False) + "\n")
+        self.stdin.write((json.dumps(config, ensure_ascii=False) + "\n").encode("utf-8"))
         self.stdin.flush()
-        line = self.stdout.readline()
-        ready = json.loads(line) if line else {}
+        ready = parse_json_line(self.stdout.readline())
         if not ready.get("ready"):
             raise RuntimeError("Shino worker did not become ready: %r" % (ready,))
         self.ready = ready
@@ -79,12 +104,12 @@ class Worker:
     def generate(self, document, max_tokens):
         req = {**document, "budget": max_tokens, "stream": True,
                "temperature": 0, "top_p": 1, "seed": 42}
-        self.stdin.write(json.dumps(req, ensure_ascii=False) + "\n")
+        self.stdin.write((json.dumps(req, ensure_ascii=False) + "\n").encode("utf-8"))
         self.stdin.flush()
-        for line in self.stdout:
-            result = json.loads(line)
+        for raw in self.stdout:
+            result = parse_json_line(raw)
             if "piece" in result:
-                self.stdin.write("continue\n")
+                self.stdin.write(b"continue\n")
                 self.stdin.flush()
             elif "error" in result:
                 raise RuntimeError(str(result.get("error")))
@@ -116,18 +141,18 @@ def measure(worker, photon_mod, render, text, max_tokens, runs):
         t0 = time.time()
         r = worker.generate(document, max_tokens)
         wall = time.time() - t0
-        pt = int(r.get("prompt_tokens", 0))
+        pt = to_int(r.get("prompt_tokens", 0))
         gen = len(r.get("tokens", []))
-        pre = float(r.get("prefill_seconds", 0.0))
-        dec = float(r.get("decode_seconds", 0.0))
+        pre = to_float(r.get("prefill_seconds", 0.0))
+        dec = to_float(r.get("decode_seconds", 0.0))
         rep = {
             "rep": i + 1,
             "prompt_tokens": pt,
             "generated_tokens": gen,
             "prefill_seconds": round(pre, 3),
-            "first_seconds": round(float(r.get("first_seconds", 0.0)), 3),
+            "first_seconds": round(to_float(r.get("first_seconds", 0.0)), 3),
             "decode_seconds": round(dec, 3),
-            "total_seconds": round(float(r.get("total_seconds", 0.0)), 3),
+            "total_seconds": round(to_float(r.get("total_seconds", 0.0)), 3),
             "wall_seconds": round(wall, 3),
             "prefill_tps": round(pt / pre, 1) if pre > 0 else None,
             "decode_tps": round((gen - 1) / dec, 2) if gen > 1 and dec > 0 else None,
