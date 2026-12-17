@@ -105,6 +105,7 @@ def check_tool_stream(base, model, key, timeout, tool_choice="auto", extra=None)
     model_id = None
     finish = None
     fingerprint = None
+    usage = None
     try:
         while True:
             line = resp.readline()
@@ -128,6 +129,8 @@ def check_tool_stream(base, model, key, timeout, tool_choice="auto", extra=None)
                 model_id = obj.get("model")
             if obj.get("system_fingerprint"):
                 fingerprint = obj.get("system_fingerprint")
+            if obj.get("usage"):
+                usage = obj.get("usage")
             for ch in obj.get("choices", []):
                 if ch.get("finish_reason"):
                     finish = ch.get("finish_reason")
@@ -160,7 +163,7 @@ def check_tool_stream(base, model, key, timeout, tool_choice="auto", extra=None)
         parsed.append({"name": c["name"], "arguments": c["arguments"][:300], "parsed": args, "valid": valid})
     return {"pass": ok, "calls": parsed, "content": "".join(content_parts)[:300],
             "model": model_id, "finish_reason": finish,
-            "system_fingerprint": fingerprint, "raw_tail": raw_lines}
+            "system_fingerprint": fingerprint, "usage": usage, "raw_tail": raw_lines}
 
 
 def host_state():

@@ -1,0 +1,34 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 53,
+ "written": "2026-12-17T04:5x UTC, BEFORE the Qwen3-8B transfer/probe and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "The amd395 Qwen3-8B pick row (llama.cpp Vulkan gfx1151, 4.7 GB, 38.2 tok/s) has no Our-checks probe and amd has no Qwen3-8B GGUF. Copy the local Qwen3-8B-Q4_K_M.gguf (5.03 GB, same weights probed on m1u in round 43) to amd, serve with Vulkan llama-server, and run toolprobe.py.",
+ "established_before_this_round_begins": [
+  "machines.json amd395 row Qwen3-8B: pick true, 4.7 GB, engine llama.cpp Vulkan (gfx1151), 38.2 tok/s, no probes. The m1u Qwen3-8B pick was probed in round 43 (llama-server 527b67126): 17x23 = 391, streaming get_weather {\"city\":\"Paris\"}, both pass.",
+  "Local file /Volumes/Data/models/Qwen3-8B-Q4_K_M.gguf (5,027,783,488 B) exists; amd has no Qwen3-8B GGUF under /data or /home. Vulkan llama-server paths on amd known (/home/yijun/llama.cpp/build-vulkan/bin/llama-server).",
+  "Qwen3-8B is not a candidate in candidates-2026-12-17.json; probe updates the amd395 row only.",
+  "Ultrahub device lease is taken briefly with an inkling pause and released; the probe runs on amd."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "amd395 Qwen3-8B passes both catalogue checks on Vulkan llama-server: greedy 17x23 answers 391 and a streaming get_weather request returns a parsed tool_calls delta with valid JSON city Paris",
+   "why": "the same Qwen3-8B-Q4_K_M weights passed both checks on m1u llama-server in round 43; amd Vulkan llama-server parsed tool_calls for MiniCPM-V 4.7 and Nanbeige4.3-33B in rounds 51-52.",
+   "confidence": 0.85,
+   "falsifier": "17x23 not 391, no parsed tool_calls delta, or Vulkan server fails to load the 5 GB file."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, internal-disk 31.6 GB unchanged; amd395 Qwen3-8B row gains probes",
+   "why": "no coverage/rate/pick input changes; probe only; file goes to /data on amd not studio internal disk.",
+   "confidence": 0.9
+  }
+ ],
+ "harness_edit": {
+  "what": "toolprobe.py's streaming tool-call check captures any usage statistics in the SSE chunks into the record (usage field), in line with the existing usage capture in the 17x23 check.",
+  "why": "some OpenAI-compatible servers report stream usage only in the final chunk; recording it keeps token counts beside the tool-call result."
+ },
+ "measurement_plan": "Take ultrahub lease briefly (pause/restart inkling). scp /Volumes/Data/models/Qwen3-8B-Q4_K_M.gguf to amd:/data/gguf/Qwen3-8B-Q4_K_M.gguf; start temporary Vulkan llama-server on amd 127.0.0.1:8032 --alias Qwen3-8B -ngl 99 -c 8192 --jinja -np 1; tunnel local 18097 -> amd 8032; wait health 200; run toolprobe.py --url http://127.0.0.1:18097 --model Qwen3-8B --out toolprobe-round53-qwen3-8b-amd.json; stop server/tunnel; release lease; update row/provenance/sim; kpi/pareto."
+}

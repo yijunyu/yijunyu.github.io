@@ -1665,6 +1665,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "another amd395 pick row (Qwen3-8B) had no Our-checks probe recorded; its weights were on the studio but not on amd, and the probe did not capture stream usage",
+      "attempts": [
+        {
+          "action": "Added stream usage capture to toolprobe.py. Copied /Volumes/Data/models/Qwen3-8B-Q4_K_M.gguf (5,027,783,488 B) to amd:/data/gguf/Qwen3-8B-Q4_K_M.gguf. Took ultrahub lease briefly; on amd started temporary Vulkan llama-server on 127.0.0.1:8032 --alias Qwen3-8B -ngl 99 -c 8192 --jinja, forwarded local 18097 -> amd 8032, ran toolprobe.py --model Qwen3-8B --out toolprobe-round53-qwen3-8b-amd.json: 17x23 pass (391, 4 completion tokens, finish stop), tool_call pass (get_weather {\"city\":\"Paris\"}, finish tool_calls), fingerprint b1-3173a56. Added probes to amd395 Qwen3-8B row; C 61/61, 0 pick changes, internal-disk 31.6 GB; stopped server/tunnel, released lease.",
+          "rationale": "Duty 6 probe coverage for picks; Qwen3-8B is an amd395 pick whose file existed locally and had passed both checks on m1u in round 43. Transferring the file to amd and probing the Vulkan server closes the same gap for that host; stream usage capture records token counts when the server supplies them.",
+          "predicted": {
+            "direction": "flat",
+            "from": 1.0,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C stays 1.000, pareto 0, internal-disk 31.6 GB; SECONDARY: amd395 Qwen3-8B passes 17x23 (391) and streaming get_weather tool call on Vulkan llama-server; confidence 0.85. Prediction file prediction-round53.json."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C 61/61 = 1.000; pareto 0 pick changes; internal-disk 31.6 GB. Copied Qwen3-8B-Q4_K_M.gguf (5,027,783,488 B) to amd:/data/gguf; temporary Vulkan llama-server (fingerprint b1-3173a56) on :8032 probed through ssh tunnel with seed 42: 17x23 = 391 (4 completion tokens, finish stop), streaming get_weather {\"city\":\"Paris\"} valid JSON, empty content, finish tool_calls; both pass, amd395 Qwen3-8B row probes set. toolprobe.py harness edit captures stream usage when present. Ultrahub lease taken briefly with inkling pause, released; amd server/tunnel stopped; inkling restarted (n_ctx 1048576).",
+            "value": 1.0,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 53
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
