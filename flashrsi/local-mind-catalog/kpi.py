@@ -22,6 +22,37 @@ def status(c):
 
 covered = [c["id"] for c in cands if status(c) == "covered"]
 print(f"frozen list: {os.path.basename(files[-1])} ({len(cands)} candidates)")
+
+# Primary KPI: probe-verified picks / picks. A pick is a row with pick=true in
+# machines.json; verified means both catalogue checks passed on that row
+# (greedy 17x23 = 391 and streaming tool call).
+machines_path = os.path.join(here, "..", "..", "local-mind", "machines.json")
+machines = json.load(open(machines_path))
+# Scope: boxes this campaign can actually run on. gb10 is off and a2=910b is out
+# of scope per owner decision 2026-12-17; their picks are reported separately and
+# are not in the primary denominator.
+REACHABLE_BOXES = {"m1u", "m2max", "m4mini", "amd395"}
+pick_rows = []
+excluded_picks = []
+for box in machines.get("boxes", []):
+    bid = box.get("id")
+    for row in box.get("rows", []):
+        if row.get("pick"):
+            probes = row.get("probes") or {}
+            ok = probes.get("check_17x23") == "pass" and probes.get("tool_call") == "pass"
+            if bid in REACHABLE_BOXES:
+                pick_rows.append((bid, row.get("name"), ok))
+            else:
+                excluded_picks.append((bid, row.get("name"), ok))
+verified = [(bid, name) for bid, name, ok in pick_rows if ok]
+unverified = [(bid, name) for bid, name, ok in pick_rows if not ok]
+V = len(verified) / len(pick_rows) if pick_rows else 0.0
+print(f"V = probe-verified picks / reachable-scope picks = {len(verified)}/{len(pick_rows)} = {V:.3f}")
+if unverified:
+    print("unverified picks (reachable scope): " + "; ".join(f"{bid}: {name}" for bid, name in unverified))
+if excluded_picks:
+    print("excluded out-of-scope picks (gb10/a2): " + "; ".join(f"{bid}: {name}" for bid, name, _ in excluded_picks))
+
 print(f"C = {len(covered)}/{len(cands)} = {len(covered)/len(cands):.3f}")
 
 paths = ["~/models", "~/.cache/huggingface", "~/.cache/tqllm", "~/.ollama/models"]

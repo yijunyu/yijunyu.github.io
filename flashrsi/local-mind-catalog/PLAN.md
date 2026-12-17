@@ -1,7 +1,7 @@
 # local-mind-catalog obstacle plan — 2026-12-17
 
 KPI contract: `flashrsi/local-mind-catalog/spec.json` (source-only, benchmark candidates-2026-12-17).
-Current KPI: C = 61/61 = 1.000; Pareto pick changes 0; internal-disk weights 31.0 GB.
+KPI definition (2026-12-17 revised): primary **V = probe-verified picks / picks** on reachable-scope boxes (m1u, m2max, m4mini, amd395; gb10/a2 excluded per owner), where a pick is a row with `pick=true` and verified means `probes.check_17x23 == pass` and `probes.tool_call == pass`. Secondary: **C** = covered/candidates (61/61 = 1.000); **B** = internal-disk weights (31.0 GB, floor 31.0). Current V = 22/23 = 0.957; the one unverified reachable-scope pick is m2max Laguna-S-2.1 (owner-memory-blocked); unverified out-of-scope picks are gb10 Inkling-2-Mini, gb10 DeepSeek-V4-Flash, a2 DeepSeek-V4-Flash.
 
 ## Obstacle classification (check against artifacts, never re-label to unblock)
 

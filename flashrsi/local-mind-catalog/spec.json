@@ -1,7 +1,7 @@
 {
   "campaign": "local-mind-catalog",
   "source_policy": "claude-opus-5",
-  "created": "2026-12-17T10:22:12Z",
+  "created": "2026-12-17T18:38:07Z",
   "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs: the 58 of 2026-12-15 plus Qwen/Qwen4-35B-A3B, openbmb/MiniCPM5-15B-A2.5B and XingChen-AGI/Xing4.1-Preview)",
   "harness": [
     "flashrsi/local-mind-catalog/candidates-2026-12-17.json",
@@ -11,8 +11,9 @@
     "flashrsi/local-mind-catalog/weights_audit.py",
     "flashrsi/local-mind-catalog/prediction_check.py"
   ],
-  "kpi": "C = covered / candidates over the newest frozen candidates file; covered = a measured row of the same upstream model on a box it fits, or an explicit does-not-fit row. Secondary: share of picks on the Pareto front (decode, memory, context, coding capability), GB of benchmark weights on the internal disk",
+  "kpi": "V = probe-verified picks / picks on reachable-scope boxes (m1u, m2max, m4mini, amd395; gb10/a2 excluded per owner): pick = row with pick=true; verified = probes.check_17x23 == pass AND probes.tool_call == pass. Secondary: C = covered / candidates over newest frozen candidates file (covered = a measured row of the same upstream model on a box it fits, or an explicit does-not-fit row); B = GB of benchmark weights on the internal disk (floor 31.0 GB).",
   "kpi_reader": "python3 flashrsi/local-mind-catalog/kpi.py",
+  "target_value": 1.0,
   "conditions": [
     "cold-start",
     "harness-transfer",
