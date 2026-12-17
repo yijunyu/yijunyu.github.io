@@ -18,3 +18,12 @@ Current KPI: C = 61/61 = 1.000; Pareto pick changes 0; internal-disk weights 31.
 Campaign is at its fixed point (C=1.000, P=0, B=31.0 GB); only new-candidate-discovery remains open and is under `crsi wait` with `discovery_gate.py`. Do not take probe/disk rounds without an exogenous trigger: a qualifying new upstream model (gate exit 0) -> new dated freeze and coverage prediction; or an owner decision (m2max apps closed for Laguna-S-2.1, duty-4 weight set changed).
 
 Exhausted cells with evidence: coverage, internal-disk, pick-probe-qwen38-strata, other-host-probes.
+
+## Reachable experiment hosts (owner decision 2026-12-17)
+
+Focus experiments on reachable hosts; do not let the blocked ultrahub slot gate idle work:
+
+- **m2max** (`ssh -p 2333 -o User=yijunyu 127.0.0.1`, Yijuns-MacBook-Pro.local, M2 Max 64 GB, macOS 27.2.1): reachable; llama.cpp photon 527b671 copied to `~/llama-photon/bin`; Qwen3-4B, MiniCPM-V 4.7, Muse Glimmer 30B probed; Laguna-S-2.1 blocked by user-app memory unless apps are closed with owner approval. Keep user apps untouched by default.
+- **m4mini** (`ssh Yijuns-Mac-mini.local`, Apple M4 16 GB, macOS 26.5.2): reachable; owner permits stopping existing services for probes; all picks probed (Qwen3-4B, Inkling-2-Mini UD-IQ2_XXS); resident Inkling launchd `com.local.inkling2-mini` restored on `*:8030` (PID 50439).
+- **ultrahub / m1u**: only when an experiment truly needs the M1 Ultra; requires pausing the 1M Inkling production (`:8022`) before `crsi device acquire --host ultrahub --slots 1`. Do not acquire just to satisfy a round while waiting at the fixed point.
+- **gb10**: off. **a2 = 910b**: out of scope for now per owner.

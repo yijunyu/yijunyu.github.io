@@ -130,3 +130,8 @@ The only events that can break the fixed point are exogenous:
 Therefore continuing CRSI without one of these events is polling, not progress;
 the honest next state is `WAIT` on an exogenous trigger (new qualifying release
 or mac-3 reachability/owner decision), not repeated probe rounds.
+
+## 7. Host-routing rule (owner decision 2026-12-17)
+
+When an experiment is actually needed (new candidate, new probe, or owner decision), route it to a reachable host without stopping m1u production when possible:
+`m2max` (localhost:2333 user yijunyu) and `m4mini` (Yijuns-Mac-mini.local) first; `ultrahub` only for m1u-only work after pausing the 1M Inkling service and acquiring the slot; `gb10` off and `a2=910b` out of scope. This does not change the fixed point `(C, P, B) = (1.000, 0, 31.0 GB)`, but removes the ultrahub lease gate as a reason to block reachable-host experiments.
