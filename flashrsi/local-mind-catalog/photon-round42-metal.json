@@ -1,0 +1,163 @@
+{
+ "date": "2026-12-17 02:04:18 +0000",
+ "bundle": "/Volumes/Data/models/Inkling2-mini-unlock-PHOTON/Inkling2-mini-unlock-PHOTON.photon",
+ "worker": "/Users/yijun/PHOTON-Rebuilt/.build/photon-core-metal",
+ "device": "gpu",
+ "threads": 16,
+ "context": 65536,
+ "load_seconds": 7.0,
+ "ready": {
+  "compact_kv": true,
+  "device": "gpu",
+  "fast_prefill": true,
+  "framed_tools": false,
+  "header_first": true,
+  "ready": true
+ },
+ "short_prompt": {
+  "max_tokens": 129,
+  "reps": [
+   {
+    "rep": 1,
+    "prompt_tokens": 25,
+    "generated_tokens": 55,
+    "prefill_seconds": 0.617,
+    "first_seconds": 0.797,
+    "decode_seconds": 2.007,
+    "total_seconds": 2.804,
+    "wall_seconds": 2.809,
+    "prefill_tps": 40.5,
+    "decode_tps": 26.9
+   },
+   {
+    "rep": 2,
+    "prompt_tokens": 25,
+    "generated_tokens": 55,
+    "prefill_seconds": 0.259,
+    "first_seconds": 0.44,
+    "decode_seconds": 1.998,
+    "total_seconds": 2.438,
+    "wall_seconds": 2.441,
+    "prefill_tps": 96.5,
+    "decode_tps": 27.03
+   },
+   {
+    "rep": 3,
+    "prompt_tokens": 25,
+    "generated_tokens": 55,
+    "prefill_seconds": 0.256,
+    "first_seconds": 0.434,
+    "decode_seconds": 1.997,
+    "total_seconds": 2.431,
+    "wall_seconds": 2.434,
+    "prefill_tps": 97.7,
+    "decode_tps": 27.04
+   }
+  ],
+  "decode": {
+   "n": 3,
+   "median": 27.03,
+   "min": 26.9,
+   "max": 27.04,
+   "spread_pct": 0.5,
+   "all": [
+    26.9,
+    27.03,
+    27.04
+   ]
+  },
+  "prefill": {
+   "n": 3,
+   "median": 96.5,
+   "min": 40.5,
+   "max": 97.7,
+   "spread_pct": 59.3,
+   "all": [
+    40.5,
+    96.5,
+    97.7
+   ]
+  }
+ },
+ "long_prompt": {
+  "max_tokens": 1,
+  "chars": 22000,
+  "reps": [
+   {
+    "rep": 1,
+    "prompt_tokens": 6668,
+    "generated_tokens": 1,
+    "prefill_seconds": 1.444,
+    "first_seconds": 1.621,
+    "decode_seconds": 0.0,
+    "total_seconds": 1.621,
+    "wall_seconds": 1.656,
+    "prefill_tps": 4616.3,
+    "decode_tps": null
+   },
+   {
+    "rep": 2,
+    "prompt_tokens": 6668,
+    "generated_tokens": 1,
+    "prefill_seconds": 1.115,
+    "first_seconds": 1.282,
+    "decode_seconds": 0.0,
+    "total_seconds": 1.282,
+    "wall_seconds": 1.318,
+    "prefill_tps": 5977.8,
+    "decode_tps": null
+   },
+   {
+    "rep": 3,
+    "prompt_tokens": 6668,
+    "generated_tokens": 1,
+    "prefill_seconds": 1.124,
+    "first_seconds": 1.297,
+    "decode_seconds": 0.0,
+    "total_seconds": 1.297,
+    "wall_seconds": 1.333,
+    "prefill_tps": 5930.9,
+    "decode_tps": null
+   }
+  ],
+  "prefill": {
+   "n": 3,
+   "median": 5930.9,
+   "min": 4616.3,
+   "max": 5977.8,
+   "spread_pct": 23.0,
+   "all": [
+    4616.3,
+    5977.8,
+    5930.9
+   ]
+  },
+  "first_seconds": {
+   "n": 3,
+   "median": 1.3,
+   "min": 1.28,
+   "max": 1.62,
+   "spread_pct": 26.1,
+   "all": [
+    1.62,
+    1.28,
+    1.3
+   ]
+  }
+ },
+ "host_before": {
+  "load1": 7.06,
+  "ncpu": 20,
+  "load_per_core": 0.353,
+  "swapusage_raw": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+  "swap_used_gb": 0.0
+ },
+ "host_after": {
+  "load1": 5.42,
+  "ncpu": 20,
+  "load_per_core": 0.271,
+  "swapusage_raw": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+  "swap_used_gb": 0.0
+ },
+ "swap_growth_gb": 0
+}
