@@ -1,0 +1,40 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 42,
+ "written": "2026-12-17T02:3x UTC, BEFORE any move and BEFORE kpi.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Primary KPI C is 61/61 = 1.000 and pareto.py reports 0 pick changes. The secondary KPI 'GB of benchmark weights on the internal disk' stands at 46.9 GB. Duty 4 says benchmark weights live on /Volumes/Data after experiments, except a pick's weights on the box that serves it. Audit the internal-disk weight set and move what is provably movable (not open by any process, not a production file, not a pick served on this box) to /Volumes/Data/models, preserving access paths.",
+ "established_before_this_round_begins": [
+  "kpi.py on 2026-12-17: C = 61/61 = 1.000; weights on internal disk under ~/models, ~/.cache/huggingface, ~/.cache/tqllm, ~/.ollama/models = 46.9 GB.",
+  "~/.cache/huggingface is a symlink to /Volumes/Data/home-cache/huggingface (not internal); ~/.cache/tqllm contributes 0. The internal-disk figure is ~/models 42.2 GB + ~/.ollama/models 4.68 GB.",
+  "Files >100 MB under ~/models (12 files, 42.2 GB): inkling-2/Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf 8.67 GB (production llama-server on :8022, open in lsof), inkling-2/Inkling-2-Mini-MLX-4bit/*.safetensors 17.3 GB (m1u/m2max pick 'Inkling-2-Mini 4-bit'), qwen/Qwen3-8B-Q4_K_M 5.03 GB (m1u 32K pick), Qwen3-4B-Q4_K_M.gguf 2.50 GB (pick only on m2max and m4mini, not on m1u; has symlink ~/models/fallback.gguf -> it), DeepSeek-V4-Flash-MTP-Q4K-Q8_0-F32.gguf 3.81 GB (no lsof holder, no plist reference, no machines.json row reference, m1u DeepSeek-V4-Flash row retired), editors/Phi-3.5-mini 2.18 GB + editors/qwen2.5-coder-1.5b 1.07 GB + editors/SmolLM2-1.7B 1.06 GB (not catalogue rows; left in place as application assets, not benchmark weights), qwen38/mmproj-Qwen3.8-Flash-Next-Q8_0.gguf 0.62 GB (pick-related vision encoder, kept). ~/.ollama/models blob 4.68 GB is the ollama qwen2.5-coder model, not a catalogue weight; left in place.",
+  "No LaunchAgent plist or config file under ~/Library/LaunchAgents matches Qwen3-4B-Q4_K_M, DeepSeek-V4-Flash-MTP-Q4K, editors or mmproj; only the Inkling production GGUF appears in an lsof holder (the detached llama-server on :8022)."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "C stays 1.000 (61/61) and pareto.py reports 0 pick changes; no machines.json row or pick moves",
+   "why": "this is a duty-4 weight-move round: no candidate coverage, row rate or pick input changes.",
+   "confidence": 0.95
+  },
+  {
+   "id": "P2",
+   "claim": "The internal-disk secondary KPI falls from 46.9 GB to about 40.6 GB (-6.3 GB) by moving Qwen3-4B-Q4_K_M.gguf (2.50 GB) and DeepSeek-V4-Flash-MTP-Q4K-Q8_0-F32.gguf (3.81 GB) to /Volumes/Data/models, updating the ~/models/fallback.gguf symlink to the new Qwen path",
+   "why": "both are >100 MB files not held by any process, not referenced by plists, and not picks served on m1u; the two files sum to 6.31 GB. editor models and the ollama blob are left because they are not catalogue benchmark weights.",
+   "confidence": 0.85,
+   "falsifier": "a file turns out to be open or referenced by a service, or kpi.py does not count it."
+  },
+  {
+   "id": "P3",
+   "claim": "Copies verify before deleting sources: sha256 and GGUF size identity match on both files after cp to /Volumes/Data/models",
+   "why": "duty 4's rule: cp by default, verify with the format's own identity, never delete weights outright without a verified copy.",
+   "confidence": 0.9
+  }
+ ],
+ "harness_edit": {
+  "what": "new flashrsi/local-mind-catalog/weights_audit.py: scans the kpi.py internal-disk paths for files over 100 MB, reports size, whether open in lsof, symlink target if any, and a keep/move hint, and totals the set. It is the audit step the role's duty 4 describes ('check the launchd plists ... lsof on the file ... only then move it').",
+  "why": "the internal-disk KPI was a single number with no per-file audit; a mechanical listing of holder status and size for each file is what makes a weight move verifiable rather than a guess."
+ },
+ "measurement_plan": "No GPU measurement. Pause the detached inkling-2-mini 1M server for the crsi device-lease window with the owner's session approval, acquire ultrahub slot 1, restart inkling, run weights_audit.py, cp the two movable GGUFs to /Volumes/Data/models/{qwen,deepseek4}, verify sha256 and GGUF size identity, delete the internal copies, repoint ~/models/fallback.gguf to the new Qwen3-4B path, rerun kpi.py and pareto.py, record, release the lease."
+}

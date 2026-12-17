@@ -1324,6 +1324,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "the internal-disk secondary KPI had no per-file audit, so non-pick, non-production benchmark weights stayed on the internal disk after their experiments",
+      "attempts": [
+        {
+          "action": "Wrote flashrsi/local-mind-catalog/weights_audit.py (duty-4 audit: lists >100 MB files under the four kpi.py paths with size, lsof holder status and symlink resolution, and the total). Ran it: 13 files, 46.9 GB; only the Inkling-2-Mini production GGUF was open (llama-server :8022); no plist or config referenced Qwen3-4B-Q4_K_M or DeepSeek-V4-Flash-MTP-Q4K. Moved Qwen3-4B-Q4_K_M.gguf (2,497,280,256 B) to /Volumes/Data/models/qwen/ and DeepSeek-V4-Flash-MTP-Q4K-Q8_0-F32.gguf (3,807,602,400 B) to /Volumes/Data/models/deepseek4/ with cp, verified sha256 of source and copy (7485fe6f...fdf5 and afd481ee...4083) and GGUF size identity on both copies, then deleted the internal copies; repointed ~/models/fallback.gguf to /Volumes/Data/models/qwen/Qwen3-4B-Q4_K_M.gguf. Kept production, pick weights on m1u (Inkling MLX 4-bit, Qwen3-8B), mmproj, editor models and the ollama blob in place. kpi.py: C 61/61 = 1.000, internal-disk weights 46.9 GB -> 40.6 GB; pareto.py 0 pick changes.",
+          "rationale": "C is saturated at 1.000 and pareto reports no pick changes; the remaining actionable secondary KPI is GB of benchmark weights on the internal disk. Duty 4 requires checking plists, running processes and lsof before moving anything and using cp with verification; weights_audit.py makes that audit per-file instead of trusting an aggregate, and the two moved files were confirmed unheld, unreferenced, non-pick on m1u, copied with matching sha256 and GGUF identity before deletion. The fallback symlink remains functional via the new /Volumes/Data path. Editor models and the ollama blob are not benchmark weights and were deliberately left, so the KPI drop is 6.3 GB rather than the full 40.6 GB.",
+          "predicted": {
+            "direction": "flat",
+            "from": 1.0,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C stays 1.000 (61/61), pareto 0 pick changes; confidence 0.95. SECONDARY: internal-disk weights fall 46.9 GB -> about 40.6 GB (-6.3 GB) by moving Qwen3-4B-Q4_K_M.gguf (2.50 GB) and DeepSeek-V4-Flash-MTP-Q4K-Q8_0-F32.gguf (3.81 GB) to /Volumes/Data/models, update fallback.gguf symlink; confidence 0.85. SECONDARY: copies verified by sha256 and GGUF size identity before deleting sources; confidence 0.9. Prediction file prediction-round42.json."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C stays 61/61 = 1.000 and pareto.py reports 0 pick changes, as predicted. New harness edit weights_audit.py audited the 13 internal-disk files >100 MB (46.9 GB): only the production inkling-2 GGUF (8.67 GB, pid 61446 llama-server :8022) is held open by any process; the inkling MLX 4-bit and Qwen3-8B files are picks served here and kept; editors models and the ollama blob are not catalogue benchmark weights and were left. Moved Qwen3-4B-Q4_K_M.gguf 2.50 GB (sha256 7485fe6f...fdf5) to /Volumes/Data/models/qwen/Qwen3-4B-Q4_K_M.gguf and DeepSeek-V4-Flash-MTP-Q4K-Q8_0-F32.gguf 3.81 GB (sha256 afd481ee...4083) to /Volumes/Data/models/deepseek4/; both copies match sha256 and pass the GGUF size identity, then sources deleted; ~/models/fallback.gguf repointed to the new Qwen path. kpi.py internal-disk secondary: 46.9 GB -> 40.6 GB (-6.3 GB), exactly as predicted. weights_audit.py now reports 11 files / 40.6 GB. No GPU measurement; device lease taken with a brief pause of the manually-restarted inkling server and released, inkling back at n_ctx 1048576 verified.",
+            "value": 1.0,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 42
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
