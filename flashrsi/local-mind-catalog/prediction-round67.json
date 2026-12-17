@@ -1,0 +1,34 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 67,
+ "written": "2026-12-17T09:0x UTC, BEFORE copying Muse Glimmer 30B to m2max and probing it and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "Close the remaining m2max pick probe gaps: Muse Glimmer 30B has local weights on the studio at /Volumes/Data/offload/muse-glimmer-30B-kquant-17gb.gguf (16,756,681,056 bytes) and m2max has ~27 GB unused normally + llama.cpp build b1-76f46ad, so copy the file to m2max and run toolprobe (17x23=391 and streaming get_weather {\"city\":\"Paris\"}). Laguna-S-2.1 (~48 GB for the m2max pack, need 49.6 GB at 32K) exceeds m2max's current ~27 GB unused with user apps resident; record that memory obstacle without closing user apps.",
+ "established_before_this_round_begins": [
+  "C = 61/61 = 1.000; pareto 0; studio internal-disk 31.0 GB; coverage, internal-disk and pick-probe-qwen38-strata exhausted; open other-host-probes and new-candidate-discovery.",
+  "Round 65: m2max = ssh -p 2333 -o User=yijunyu localhost (Yijuns-MacBook-Pro.local, M2 Max 64GB, macOS 27.2.1), 27G unused in normal state; Qwen3-4B and MiniCPM-V 4.7 passed both checks on m2max.",
+  "Round 66: m4mini picks all probed (Inkling UD-IQ2_XXS tool_call pass), resident Inkling service restored (PID 50439 *:8030).",
+  "Muse Glimmer 30B row on m2max (llama.cpp 8.5 tok/s, 128k ctx) has no probes; its file lives on studio /Volumes/Data/offload/muse-glimmer-30B-kquant-17gb.gguf (16.76 GB), copied earlier to amd395 and probed there."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "Copying muse-glimmer-30B-kquant-17gb.gguf (16.76 GB) to m2max succeeds (disk has ample free space), llama-server (/Users/yijunyu/llama.cpp/build/bin/llama-server) serves it on 127.0.0.1:8193 with ctx 8192 --jinja within m2max's ~27G unused memory, and both toolprobe checks pass (17x23=391; streaming get_weather {\"city\":\"Paris\"}); the m2max Muse Glimmer 30B row gains probes/note. Laguna-S-2.1 on m2max remains unprobed and is recorded as a memory obstacle (needs ~48 GB weights / 49.6 GB at 32K vs ~27 GB unused with apps resident; would require closing user apps or a larger box).",
+   "why": "the Muse file is local and was probed on m1u/amd395 already; MiniCPM-V 4.7 21.17 GB fit on m2max leaving 4.5G unused, so 16.76 GB should fit; Laguna needs ~48 GB which does not fit in current free memory.",
+   "confidence": 0.65,
+   "falsifier": "copy/serve fails, OOM, or either check fails; then record exact outcome."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto 0 pick changes, studio internal-disk 31.0 GB unchanged (the Muse copy goes to m2max disk, not studio internal paths).",
+   "why": "remote probe/row update only; no candidate/rate/studio weights change.",
+   "confidence": 0.95
+  }
+ ],
+ "harness_edit": {
+  "what": "extend m2max_probe.py with --find-picks (locate muse/laguna GGUF and llama.cpp/rsync availability) and --free-disk (df -k / + top PhysMem); allows the transfer/readiness decision for the remaining m2max picks to be recorded.",
+  "why": "the remaining m2max probes need an executable remote asset/memory/disk check before copying a 16.76 GB file."
+ },
+ "measurement_plan": "Write prediction; extend m2max_probe.py; check m2max disk/memory/llama-server; rsync muse-glimmer file from studio /Volumes/Data/offload to m2max ~/models/muse/ via ssh -p 2333 user yijunyu; verify size; start llama-server on 127.0.0.1:8193 ctx 8192 -ngl 99 -fa on --jinja; tunnel and run toolprobe.py --out toolprobe-round67-m2max-muse-glimmer.json; attach probes/note to m2max row; stop test server; record Laguna memory obstacle in PLAN; kpi/pareto; sim record; commit."
+}

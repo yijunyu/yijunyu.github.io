@@ -29,8 +29,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--command")
     ap.add_argument("--port", default=PORT)
+    ap.add_argument("--find-picks", action="store_true")
+    ap.add_argument("--free-disk", action="store_true")
     ap.add_argument("--out")
     a = ap.parse_args()
+    if a.find_picks:
+        a.command = ("ls -l ~/models/muse ~/models/*/*muse* ~/models/laguna ~/models/*/*laguna* 2>/dev/null; "
+                     "ls -l ~/llama.cpp/build/bin/llama-server 2>/dev/null; "
+                     "df -h / | tail -1; top -l 1 -n 0 -s 1 | grep PhysMem")
+    if a.free_disk:
+        a.command = "df -k / | tail -1; top -l 1 -n 0 -s 1 | grep PhysMem; ls -l ~/models/Qwen3-4B-Q4_K_M.gguf ~/models/minicpm/MiniCPM-V-4_7-35B-A3B-Q4_K_M.gguf 2>/dev/null"
     cmd = ["ssh", "-p", str(a.port), "-o", "ConnectTimeout=4", "-o", "BatchMode=yes",
            "-o", "User=" + USER, HOST, a.command if a.command else REMOTE]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
