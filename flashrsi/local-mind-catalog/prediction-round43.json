@@ -1,0 +1,34 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 43,
+ "written": "2026-12-17T02:5x UTC, BEFORE the Qwen3-8B probe server was started and BEFORE kpi.py/pareto.py ran in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+ "question": "The role's duty 6 says a pick is a coding agent only if it makes tool calls, and the home-page table has an 'Our checks' column (17×23 greedy answer and a streaming OpenAI tool call). The m1u Qwen3-8B pick (t32k class, llama.cpp, Q4_K_M, weights on the internal disk) has no probes recorded. Run the catalogue's own checks against it through llama-server and fill the row.",
+ "established_before_this_round_begins": [
+  "machines.json m1u row Qwen3-8B: pick true, class t32k, 5 GB, gpu, llama.cpp, 87.6 tok/s, no probes field (Our checks renders 'not run'). Its weights are /Users/yijun/models/qwen/Qwen3-8B-Q4_K_M/Qwen3-8B-Q4_K_M.gguf 5,027,783,488 B (internal disk, kept as a pick's weights).",
+  "Qwen/Qwen3-8B is not a candidate in candidates-2026-12-17.json (the Qwen3 slot is held by Qwen3.5-9B and Qwen3.8-27B); the probe updates the m1u row only, not C.",
+  "A llama-server build is available from the pinned PHOTON llama.cpp tree (527b67126) or ~/llama-inkling-wt/build/bin/llama-server; the OpenAI-compatible /v1/chat/completions route supports streaming tools.",
+  "Host order: m1u is the fitting host; the detached inkling-2-mini 1M service holds the chip, so it is paused for the crsi device-lease window with the owner's session approval and restarted afterwards."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "Qwen3-8B passes both catalogue checks on llama-server: greedy 17×23 answers 391, and a streaming /v1/chat/completions request with a get_weather tool returns a well-formed streamed tool_calls delta (name get_weather, JSON arguments with city Paris), not plain text",
+   "why": "Qwen3-8B has a Qwen3 thinking/chat template with tool-call support and llama-server b527b6712/7a7142b parses Qwen3 XML tool calls; it is already a published pick for coding-agent use.",
+   "confidence": 0.8,
+   "falsifier": "the 17×23 answer differs from 391 (wrong, empty or token-limited), or the stream contains no parsed tool_calls delta / no valid JSON arguments."
+  },
+  {
+   "id": "P2",
+   "claim": "C stays 1.000 (61/61), pareto.py 0 pick changes, internal-disk weights stay 40.6 GB, no row rate changes; only the Qwen3-8B m1u row gains its probes field (tool_call pass, check_17x23 391, date 2026-12-17)",
+   "why": "Qwen3-8B is not in the frozen candidate list and no rate/pick axis is touched by adding two probe results to an existing pick row.",
+   "confidence": 0.95
+  }
+ ],
+ "harness_edit": {
+  "what": "new flashrsi/local-mind-catalog/toolprobe.py: the repo's generic streaming tool-call + 17×23 probe for an OpenAI-compatible server. It POSTs a greedy 17×23 question, reads the answer and checks 391; then POSTs a streaming chat completion with one get_weather tool declaration and a prompt asking for Paris weather, parses every SSE data line for delta.tool_calls (id/name/arguments cumulative or delta form), and records whether a well-formed tool call came back, with the raw pieces and host state; prints/writes JSON.",
+  "why": "the 'Our checks' column existed with probes only on some rows, entered by hand for individual engines; duty 6 calls for a streaming tool_use check on picks. The script makes the check repeatable for any llama.cpp/mlx-lm/ds4 OpenAI-compatible row."
+ },
+ "measurement_plan": "Build llama-server (~/llama.cpp-photon --target llama-server). Pause the detached inkling-2-mini 1M server, acquire the ultrahub device lease, start llama-server with Qwen3-8B-Q4_K_M on 127.0.0.1:8023 -ngl 99 -c 8192 --jinja, run toolprobe.py against it, stop the server, release the lease and restart inkling. Update the m1u Qwen3-8B row probes, run kpi.py/pareto.py, record the round."
+}

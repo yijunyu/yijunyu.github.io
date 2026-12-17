@@ -1355,6 +1355,37 @@
           "scope": "domain"
         }
       ]
+    },
+    {
+      "root_cause": "pick rows could carry a 'not run' Our-checks cell; probes were entered by hand per engine and the m1u Qwen3-8B pick had no 17x23 or streaming tool-call result recorded",
+      "attempts": [
+        {
+          "action": "Wrote flashrsi/local-mind-catalog/toolprobe.py implementing the duty-6 checks against an OpenAI-compatible server (greedy 17x23 expecting 391, and a streaming /v1/chat/completions with one get_weather tool parsed from SSE delta.tool_calls with JSON argument validation). Built llama-server from the pinned PHOTON llama.cpp tree 527b67126, paused inkling-2-mini 1M and acquired the ultrahub device lease, served Qwen3-8B-Q4_K_M (5,027,783,488 B, internal disk) on 127.0.0.1:8023 -ngl 99 -c 8192 --jinja, and ran toolprobe.py --out toolprobe-round43-qwen3-8b.json. Results: 17x23 pass (answer 391, 4 completion tokens, no reasoning) and tool_call pass (get_weather arguments {\"city\": \"Paris\"}, valid JSON, content empty). Stopped the server, released the lease, restarted inkling. Added probes {tool_call: pass, check_17x23: pass, date: 2026-12-17} plus note/detail to the m1u Qwen3-8B row. C 61/61 unchanged; pareto 0 pick changes; internal-disk 40.6 GB.",
+          "rationale": "Duty 6 requires a coding-agent pick to make tool calls and the role's own probe is the streaming tool_use check; the home page renders 'not run' for rows without probes, and the m1u Qwen3-8B pick had none. Putting the check into toolprobe.py makes it repeatable for any OpenAI-compatible row instead of hand-entered per engine, and the probe passed both checks on the existing pick. No coverage, rate or pick input changed.",
+          "predicted": {
+            "direction": "flat",
+            "from": 1.0,
+            "magnitude": "+0",
+            "metric": "C = covered/candidates",
+            "note": "PRIMARY: C stays 1.000 (61/61), pareto 0 pick changes, internal-disk weights 40.6 GB; confidence 0.95. SECONDARY: Qwen3-8B passes both catalogue checks on llama-server (17x23 = 391; streaming get_weather tool call with valid JSON city Paris) and the m1u row gains probes; confidence 0.8. Prediction file prediction-round43.json."
+          },
+          "observed": {
+            "delta": "0",
+            "metric": "C = covered/candidates",
+            "note": "C stays 61/61 = 1.000 and pareto.py reports 0 pick changes, as predicted. New harness edit toolprobe.py (generic streaming tool_use + 17x23 probe for OpenAI-compatible servers). Launched llama-server from pinned llama.cpp 527b67126 with Qwen3-8B-Q4_K_M on 127.0.0.1:8023 (-ngl 99 -c 8192 --jinja), greedy, enable_thinking off: 17x23 answered 391 with 4 completion tokens and no reasoning; the streaming /v1/chat/completions request with one get_weather tool returned a well-formed SSE tool_calls delta name=get_weather arguments={\"city\": \"Paris\"} (valid JSON, empty content, no plain-text leak). Both pass; m1u Qwen3-8B row probes set (tool_call pass, check_17x23 pass, date 2026-12-17) and note/detail updated. Qwen3-8B is not in candidates-2026-12-17 (Qwen3 slot held by Qwen3.5-9B / Qwen3.8-27B), so no candidate/coverage change. Internal-disk weights 40.6 GB unchanged. Device lease taken by pausing inkling-2-mini 1M and released, inkling restarted afterwards (n_ctx 1048576 verified).",
+            "value": 1.0,
+            "verdict": "partial"
+          },
+          "provenance": {
+            "domain": "local-mind-catalog",
+            "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs)",
+            "policy": "deepseek/deepseek-v4.1-flash",
+            "round": 43
+          },
+          "source": "prospective",
+          "scope": "domain"
+        }
+      ]
     }
   ]
 }
