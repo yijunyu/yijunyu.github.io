@@ -4727,6 +4727,27 @@
      "short": "Qwen3-4B"
     },
     {
+     "name": "Qwen3-4B",
+     "short": "Qwen3-4B MAX CPU",
+     "params": "Qwen3 4.0B dense text model; BF16 download; 40,960 context",
+     "size": "8.0 GB",
+     "modes": [
+      "cpu"
+     ],
+     "decode": "8.60 tok/s",
+     "prefill": "90.6 t/s",
+     "engine": "Mojo/MAX 26.8.0 (CPU)",
+     "ctx": "40k",
+     "ctx_tokens": 40960,
+     "ctx_src": "Qwen/Qwen3-4B config.json max_position_embeddings = 40960",
+     "note": "Measured 2026-12-17 on amd395 (Ryzen AI Max+ 395, 32 threads, 91 GB, ROCm 7.0) with Modular MAX 26.8.0 / Mojo 1.3.0 installed in /data/max-venv: max generate --devices cpu, max-batch-size 1, --num-warmups 1, prompt 13 tokens, output 32 tokens; MAX reported prefill 90.6 t/s, decode 8.60 tok/s, TTFT 144 ms, startup 0.20 s; output coherent. PROVISIONAL single short-prompt measurement, not quiet-host gated; not a pick. GPU path attempts on this host hung the machine (see inference-engines.html#max).",
+     "source_url": "https://huggingface.co/Qwen/Qwen3-4B",
+     "source_date": "2026-12-17",
+     "reported_by": "this site",
+     "source_class": "primary",
+     "detail": "<b>Model:</b> Qwen/Qwen3-4B (4.0B, BF16) on amd395<br><br><b>Engine:</b> Modular MAX 26.8.0 / Mojo 1.3.0, CPU path (--devices cpu)<br><br><b>amd395 result (2026-12-17, --num-warmups 1):</b> prompt 13 tokens, output 32 tokens, prefill 90.6 t/s, decode 8.60 tok/s, TTFT 144 ms, startup 0.20 s; coherent answer. MAX GPU attempts on this host (Qwen3.8-27B 55.6 GB and Qwen3.5-0.8B 1.7 GB) hung the host during compile/init after weight prefetch; no GPU rate. Single short-prompt run; not gated/quiet-host; no tool-call probe."
+    },
+    {
      "name": "Qwen3-8B",
      "params": "8B dense",
      "size": "4.7 GB",
