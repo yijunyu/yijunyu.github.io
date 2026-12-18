@@ -339,6 +339,48 @@
      "short": "Qwen3-4B"
     },
     {
+     "name": "Qwen3.8-27B",
+     "short": "Qwen3.8-27B MAX",
+     "params": "Qwen3.5-family 27.8B dense multimodal checkpoint (text tower); 64 layers, hidden 5120; BF16 download",
+     "size": "55.6 GB",
+     "modes": [
+      "gpu"
+     ],
+     "decode": "8.39 tok/s",
+     "prefill": "101.6 t/s",
+     "engine": "Mojo/MAX 26.8.0",
+     "ctx": "256k",
+     "ctx_tokens": 262144,
+     "ctx_src": "Qwen/Qwen3.8-27B config.json text_config.max_position_embeddings = 262144; measured at --max-length 8192, not at 256k",
+     "note": "Measured 2026-12-17 on m1u (M1 Ultra 128 GB, macOS 26.6.2) with Modular MAX 26.8.0 / Mojo 1.3.0 (PyPI max[all], Python 3.12), max generate --devices gpu (Apple Metal), max-batch-size 1, --max-length 8192, --device-memory-utilization 0.7, --num-warmups 1, greedy temperature 0, prompt 57 tokens, generated 22 tokens. MAX reported prefill 101.6 t/s, decode 8.39 tok/s, TTFT 0.561 s, startup 5.85 s; output was coherent ('Paris'). A cold run without warmup reported prefill 2.43 t/s, decode 8.10 tok/s, TTFT 23.47 s. PROVISIONAL single short-prompt measurement, not quiet-host gated and not the 512/128 benchmark; tool-call probe not run; not a pick. See inference-engines.html#max.",
+     "source_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+     "source_date": "2026-12-17",
+     "reported_by": "this site",
+     "source_class": "primary",
+     "detail": "<b>Model:</b> Qwen/Qwen3.8-27B (27.8B parameters, BF16, text tower) on m1u<br><br><b>Engine:</b> Modular MAX 26.8.0 / Mojo 1.3.0, Apple Metal GPU (--devices gpu), Jenga KV cache, ModuleV3 pipeline<br><br><b>m1u result (2026-12-17, MAX 26.8.0 via max generate, --num-warmups 1):</b> prompt 57 tokens, output 22 tokens, prefill 101.6 t/s, decode 8.39 tok/s, TTFT 561 ms, startup 5.85 s; coherent answer ('Paris'). Without warmup the same process reported prefill 2.43 t/s, decode 8.10 tok/s, TTFT 23.47 s. Single short-prompt run; not gated/quiet-host; no tool-call probe."
+    },
+    {
+     "name": "Qwen3-4B",
+     "short": "Qwen3-4B MAX CPU",
+     "params": "Qwen3 4.0B dense text model; BF16 download; 40,960 context",
+     "size": "8.0 GB",
+     "modes": [
+      "cpu"
+     ],
+     "decode": "7.11 tok/s",
+     "prefill": "44.4 t/s",
+     "engine": "Mojo/MAX 26.8.0 (CPU)",
+     "ctx": "40k",
+     "ctx_tokens": 40960,
+     "ctx_src": "Qwen/Qwen3-4B config.json max_position_embeddings = 40960",
+     "note": "Measured 2026-12-17 on m1u with Modular MAX 26.8.0 / Mojo 1.3.0 (max generate --devices cpu, max-batch-size 1, --num-warmups 1, prompt 13 tokens, output 16 tokens): MAX reported prefill 44.4 t/s, decode 7.11 tok/s, TTFT 292 ms, startup 0.35 s; output coherent (<think>...). The Apple Metal GPU path for Qwen3ForCausalLM returned repeated garbage in two runs ('the the', 'aaaaaaaa') while reporting 115.6 t/s prefill / 37.0 tok/s decode, so no GPU rate is published; CPU is the working Qwen3-4B MAX path here. PROVISIONAL single short-prompt measurement, not quiet-host gated; tool-call probe not run; not a pick. See inference-engines.html#max.",
+     "source_url": "https://huggingface.co/Qwen/Qwen3-4B",
+     "source_date": "2026-12-17",
+     "reported_by": "this site",
+     "source_class": "primary",
+     "detail": "<b>Model:</b> Qwen/Qwen3-4B (4.0B, BF16) on m1u<br><br><b>Engine:</b> Modular MAX 26.8.0 / Mojo 1.3.0, CPU path (--devices cpu)<br><br><b>m1u result (2026-12-17, MAX 26.8.0, --num-warmups 1):</b> prompt 13 tokens, output 16 tokens, prefill 44.4 t/s, decode 7.11 tok/s, TTFT 292 ms, startup 0.35 s; output coherent. Apple Metal GPU path: repeated garbage ('the the', 'aaaaaaaa...') on two prompts/runs while claiming 115.6 t/s prefill / 37.0 tok/s decode (second run), 34.5 / 29.0 first run; GPU output is invalid, so only the CPU rate is published. Single short-prompt run; not gated/quiet-host; no tool-call probe."
+    },
+    {
      "name": "Qwen3-8B",
      "params": "8B dense",
      "size": "5 GB",
