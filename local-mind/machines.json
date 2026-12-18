@@ -463,6 +463,94 @@
      "derivative_of": "Muse Spark (distilled)"
     },
     {
+     "name": "Muse Glimmer 1.5 30B",
+     "short": "MuseGlimmer1.5",
+     "params": "29.6B dense causal transformer + ~1.8B ViT-G/14 perception encoder; 52 layers, hidden 6656, 32/2 GQA, local/global SWA-2048 pattern, DFlash-2 drafter; text+image+video input; 1M+ context",
+     "size": "14.61 GiB (INT4 Q4_K model; 17.9 GiB with 1.66 GB mmproj + 1.88 GB DFlash drafter)",
+     "modes": [
+      "gpu"
+     ],
+     "decode": "25.19 tok/s",
+     "prefill": "256.71 t/s",
+     "engine": "llama.cpp b1-e922afc (Metal)",
+     "ctx": "1M",
+     "ctx_tokens": 1048576,
+     "ctx_src": "GGUF muse-glimmer.context_length = 1048576 in Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf; model card says 1M+ tokens",
+     "family": "Muse",
+     "coding": [
+      {
+       "bench": "tb4_1",
+       "benchmark": "Terminal-Bench 4.1",
+       "value": 34.9,
+       "setting": "Artificial Analysis Intelligence Index v5.0.2 (xhigh reasoning effort)",
+       "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+       "source_date": "2026-12-18",
+       "reported_by": "third party (Artificial Analysis)",
+       "source_class": "primary"
+      }
+     ],
+     "note": "Added 2026-12-18. Source: meta-models/Muse-Glimmer-1.5-30B-GGUF (Apache-2.0): Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf (15,686,273,440 bytes; 14.60 GiB), dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf (1.88 GB), mmproj-Muse-Glimmer-1.5-30B-INT4.gguf (1.66 GB). Measured on m1u (M1 Ultra 128 GB) with llama.cpp main b1-e922afc (Metal): llama-bench -m model -p 512 -n 128 -ngl 99 -fa on -r 1 -> pp512 256.71 t/s, tg128 25.19 tok/s. A llama-cli greedy run was coherent (Paris; prompt 183.1 t/s, generation 22.2 t/s). Vendor card claims better quality than Qwen4-35B-A3B and Inkling-2-Mini (AA Intelligence Index 34 vs 25 / 20; DeepSWE 74.1 vs 63.0 / 48.2; Terminal-Bench 4.1 34.9 vs 21.2 / 5.6), not our measurements; quality not re-tested here. DFlash drafter/vision not benchmarked; tool-call probe not run. PROVISIONAL single short-prompt measurement; not a pick.",
+     "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+     "source_date": "2026-12-18",
+     "reported_by": "this site",
+     "source_class": "primary",
+     "detail": "<b>Model:</b> Muse Glimmer 1.5 30B (29.6B dense + ~1.8B vision encoder, 1M+ context, Apache-2.0) — Meta Superintelligence Labs, released Dec 2026.<br><br><b>Engine:</b> llama.cpp main b1-e922afc (e922afc), Metal on m1u.<br><br><b>m1u result (2026-12-18):</b> llama-bench -p 512 -n 128 -ngl 99 -fa on -r 1: pp512 <b>256.71 t/s</b>, tg128 <b>25.19 tok/s</b>; Q4_K INT4 model 14.60 GiB; coherent greedy output (Paris). Vision mmproj and DFlash drafter downloaded but not benchmarked; no tool probe."
+    },
+    {
+     "name": "Mistral 5 Nano",
+     "short": "Mistral5-Nano",
+     "params": "95.2B total / 6.7B active MoE (NemoChonk family; 72 sublayers, 512 routed experts top-10 + shared, shortcut MoE, MTP, GDP linear-attention hybrid); text+image input, text output; 1M context",
+     "size": "54.49 GiB (58.51 GB with vision)",
+     "modes": [
+      "gpu"
+     ],
+     "decode": "53.03 tok/s",
+     "prefill": "450.8 t/s",
+     "engine": "ds4 3ac9b79 (DwarfStar, Metal)",
+     "ctx": "1M",
+     "ctx_tokens": 1048576,
+     "ctx_src": "GGUF mistral5.context_length = 1048576 in NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4.gguf; model card says 1M tokens",
+     "coding": [
+      {
+       "bench": "tb4_1",
+       "benchmark": "Terminal-Bench 4.1",
+       "value": 32.8,
+       "setting": "Artificial Analysis Intelligence Index v5.0.2 (Max reasoning effort)",
+       "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+       "source_date": "2026-12-17",
+       "reported_by": "third party (Artificial Analysis)",
+       "source_class": "primary"
+      }
+     ],
+     "note": "Added 2026-12-18. Source: antirez/mistral-5-nano-gguf, NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4.gguf (58,510,837,120 B, SHA-256 e48b54426894d4eb86e13927a19609d6bfef94aacf197681c86a90a049e66d6b; Q8_0 dense projections + MXFP4 routed experts + built-in BF16 vision encoder; single-file DwarfStar layout). Measured on m1u (M1 Ultra 128 GB) with DwarfStar ds4 updated to git main 3ac9b79 (2026-12-18), Metal, ds4-bench --metal --prompt-file promessi_sposi.txt --ctx-start 512 --ctx-max 512 --gen-tokens 128 --ctx-alloc 1024; built-in Mistral 5 vision encoder loaded. Two runs: prefill 450.81 and 557.81 t/s (published lower 450.8), decode 53.03 and 54.77 tok/s (published lower 53.03; steady 54.94/55.05), first token 18.9-91.0 ms. Model card claims (vendor/AA, not our measurements): AA Intelligence Index 35.7, Terminal-Bench 4.1 32.8, FrontierCode 2.0 28.2, AA-Briefcase 54.6. License: Mistral 5 Ecosystem Open-Weight License (modified MIT; MaaS or >$1B revenue requires separate agreement). PROVISIONAL single short-prompt benchmark; tool-call probe not run. See the antirez/mistral-5-nano-gguf card and DwarfStar docs.",
+     "source_url": "https://huggingface.co/antirez/mistral-5-nano-gguf",
+     "source_date": "2026-12-18",
+     "reported_by": "this site",
+     "source_class": "primary",
+     "detail": "<b>Model:</b> Mistral 5 Nano (NemoChonk-Nano-95B-A7B-Preview), 95.2B total / 6.7B active MoE, text+image input, 1M context, Apache-like Mistral 5 Ecosystem Open-Weight License.<br><br><b>Engine:</b> DwarfStar ds4 git 3ac9b79 (2026-12-18), Metal on m1u, single-file GGUF with built-in vision encoder.<br><br><b>m1u result (2026-12-18):</b> two <code>ds4-bench --metal</code> runs at 512-token prompt / 128 generated, ctx 1024: prefill 450.81 and 557.81 t/s (lower 450.8), decode 53.03 and 54.77 tok/s (lower 53.03), first token 18.9-91.0 ms. Llama.cpp main b1-e922afc fails this file with <code>unknown model architecture: 'mistral5'</code> (separate row; no rate)."
+    },
+    {
+     "name": "Mistral 5 Nano",
+     "short": "Mistral5-Nano llama.cpp",
+     "params": "95.2B total / 6.7B active MoE (NemoChonk family; 72 sublayers, 512 routed experts top-10 + shared, shortcut MoE, MTP, GDP linear-attention hybrid); text+image input, text output; 1M context",
+     "size": "54.49 GiB (58.51 GB with vision)",
+     "modes": [
+      "gpu"
+     ],
+     "decode": null,
+     "prefill": null,
+     "engine": "llama.cpp b1-e922afc",
+     "ctx": "1M",
+     "ctx_tokens": 1048576,
+     "ctx_src": "GGUF mistral5.context_length = 1048576 in NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4.gguf; model card says 1M tokens",
+     "note": "Attempted 2026-12-18 on m1u with llama.cpp main b1-e922afc (e922afc, Metal): model load fails immediately with `unknown model architecture: 'mistral5'`. The antirez file is DwarfStar's single-file Mistral 5 vision layout and its README says support in other GGUF readers is untested. llama.cpp has a separate `nemochonk` architecture implementation, not this `mistral5` layout. No rate produced; ds4 row has the rate. Not a pick.",
+     "source_url": "https://huggingface.co/antirez/mistral-5-nano-gguf",
+     "source_date": "2026-12-18",
+     "reported_by": "this site",
+     "source_class": "primary",
+     "detail": "<b>Attempt:</b> llama.cpp main e922afc on m1u failed to load <code>NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4.gguf</code> with <code>llama_model_load: error loading model: unknown model architecture: 'mistral5'</code>. No rate. DwarfStar ds4 reads the file; see the ds4 row."
+    },
+    {
      "name": "Ternary Bonsai 2 27B",
      "params": "27B hybrid",
      "size": "5.95 GB",
@@ -4885,6 +4973,40 @@
      "note": "Our checks run 2026-12-17 on amd395: Vulkan llama-server (fingerprint b1-3173a56) serving /data/gguf/muse-glimmer-30B-kquant-17gb.gguf (16,756,681,056 B, copied from studio /Volumes/Data/offload; the row's 15.6 GB ROCm llama-bench file was not on amd and no ROCm server binary is installed) on 127.0.0.1:8033 -ngl 99 -c 8192 --jinja, greedy seed 42. 17x23 answered 391 (reasoning present, finish stop); streaming /v1/chat/completions with one get_weather tool returned get_weather {\"city\":\"Paris\"} (valid JSON, empty content, finish tool_calls). Record: flashrsi/local-mind-catalog/toolprobe-round54-muse-amd.json.",
      "family": "Muse",
      "derivative_of": "Muse Spark (distilled)"
+    },
+    {
+     "name": "Muse Glimmer 1.5 30B",
+     "short": "MuseGlimmer1.5",
+     "params": "29.6B dense causal transformer + ~1.8B ViT-G/14 perception encoder; 52 layers, hidden 6656, 32/2 GQA, local/global SWA-2048 pattern, DFlash-2 drafter; text+image+video input; 1M+ context",
+     "size": "14.61 GiB (INT4 Q4_K model; 17.9 GiB with 1.66 GB mmproj + 1.88 GB DFlash drafter)",
+     "modes": [
+      "gpu"
+     ],
+     "decode": "13.75 tok/s",
+     "prefill": "415.01 t/s",
+     "engine": "llama.cpp b1-e922afc (Vulkan)",
+     "ctx": "1M",
+     "ctx_tokens": 1048576,
+     "ctx_src": "GGUF muse-glimmer.context_length = 1048576 in Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf; model card says 1M+ tokens",
+     "family": "Muse",
+     "coding": [
+      {
+       "bench": "tb4_1",
+       "benchmark": "Terminal-Bench 4.1",
+       "value": 34.9,
+       "setting": "Artificial Analysis Intelligence Index v5.0.2 (xhigh reasoning effort)",
+       "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+       "source_date": "2026-12-18",
+       "reported_by": "third party (Artificial Analysis)",
+       "source_class": "primary"
+      }
+     ],
+     "note": "Measured 2026-12-18 on amd395 (Ryzen AI Max+ 395, Radeon 8060S gfx1151, 128 GB shared, Vulkan RADV) with llama.cpp main b1-e922afc Vulkan: llama-bench -m Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf -p 512 -n 128 -ngl 99 -fa on -r 1 -> pp512 415.01 t/s, tg128 13.75 tok/s. llama-cli greedy output coherent (Paris). AMD host build: /data/llama-muse/build-vk/bin, Vulkan 8060S. Vendor claim comparisons vs Qwen4-35B-A3B and Inkling-2-Mini are quality claims, not tested here. PROVISIONAL single short-prompt measurement; DFlash/vision/tool probe not run; not a pick.",
+     "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+     "source_date": "2026-12-18",
+     "reported_by": "this site",
+     "source_class": "primary",
+     "detail": "<b>Model:</b> Muse Glimmer 1.5 30B INT4 Q4_K (Apache-2.0).<br><br><b>Engine:</b> llama.cpp main b1-e922afc (Vulkan, RADV STRIX_HALO) on amd395 Radeon 8060S gfx1151.<br><br><b>amd395 result (2026-12-18):</b> llama-bench -p 512 -n 128 -ngl 99 -fa on -r 1: pp512 <b>415.01 t/s</b>, tg128 <b>13.75 tok/s</b>; coherent greedy output (Paris). DFlash drafter/vision not benchmarked; no tool probe."
     },
     {
      "name": "Qwen3-14B",
