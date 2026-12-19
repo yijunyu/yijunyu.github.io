@@ -6863,7 +6863,7 @@
     "m1u: Mistral 5 Nano (official ggml-org MXFP4 GGUF 53,382,640,032 B, llama.cpp b1-e922afc Metal architecture nemochonk, 552.02 t/s prefill / 49.74 tok/s decode, lower of two 3-rep llama-bench processes; greedy answer Paris; probe not run)"
    ],
    "engine_coverage": {
-    "llama.cpp": "measured on m1u with official ggml-org MXFP4 GGUF (53.38 GB) through llama.cpp main e922afc Metal architecture nemochonk: 552.02 t/s prefill / 49.74 tok/s decode (lower of two 3-rep llama-bench processes); greedy answer Paris. The antirez single-file quantisation fails on llama.cpp with unknown architecture mistral5.",
+    "llama.cpp": "measured on m1u with official ggml-org MXFP4 GGUF (53.38 GB) through llama.cpp main e922afc Metal architecture nemochonk: 552.02 t/s prefill / 49.74 tok/s decode (lower of two 3-rep llama-bench processes); greedy answer Paris. The antirez single-file quantisation fails on llama.cpp with unknown architecture mistral5. Official mtp sidecar (3.53 GB) activated via --spec-type draft-mtp on the same m1u llama.cpp build: draft acceptance 0.622 at n_max=1 (mean len 1.62), decode slower than baseline (baseline 50.9/50.5 tok/s; nmax=1 48.7/46.9, nmax=2 47.5, nmax=3 41.3/40.0).",
     "ds4": "measured on m1u: 450.8 t/s prefill / 53.03 tok/s decode (Metal, antirez Q8_0+MXFP4 58.51 GB, two runs; built-in vision loaded)",
     "Strata": "not tried",
     "mlx-serve": "not tried",
