@@ -3129,6 +3129,42 @@
      "reported_by": "this site",
      "source_class": "primary",
      "detail": "<b>Model:</b> Mistral 5 Flash Preview / NemoChonk-Flash-422B-A24B-Preview — 422B total / 24B active MoE, 92 layers, 1M context, multimodal, Mistral 5 Ecosystem Open-Weight License.<br><br><b>Fit verdict (2026-12-19):</b> DO NOT FIT any reachable/fitting Local Mind box. Smallest published quantisation 114.23 GB (MLX-oQh2) plus 3.09 GB f16 KV at 32k gives 129.05 GB needed with 10% headroom, above 128 GB; m2max/m4mini smaller; a2 format-gated (only w8a8/q4_0 accepted, neither published). Official release 258.31 GB. No weights downloaded; no rate; not a pick."
+    },
+    {
+     "name": "Pack of Pups",
+     "short": "Pack-of-Pups",
+     "params": "35B ternary MoE (40 layers, 256 experts/layer top-8 + 1 shared expert, ~3B active) + 20.5B-entry ternary Engram lookup table; text-only; architecture Qwen4ExpForConditionalGeneration (Qwen4Exp; base Qwen4-35B-A3B)",
+     "size": "16.05 GB pack (11.6 GB ternary weights + 4.42 GB Engram lookup); 111.04 GB unpacked BF16",
+     "modes": [
+      "gpu"
+     ],
+     "decode": null,
+     "prefill": null,
+     "engine": "not run",
+     "ctx": "1M",
+     "ctx_tokens": 1048576,
+     "ctx_src": "config.json text_config.max_position_embeddings = 1048576; README vLLM serve example uses --max-model-len 131072",
+     "license": "apache-2.0",
+     "family": "Qwen",
+     "derivative_of": "Qwen4-35B-A3B",
+     "coding": [
+      {
+       "bench": "mbpp_plus",
+       "benchmark": "MBPP+",
+       "value": 65.3,
+       "setting": "vendor first-checkpoint benchmark (same tests as Qwen4-35B-A3B BF16 at 70.9; 92% kept); not rerun after factuality update",
+       "source_url": "https://huggingface.co/LoyalAI/Pack-of-Pups",
+       "source_date": "2026-12-17",
+       "reported_by": "vendor",
+       "source_class": "primary"
+      }
+     ],
+     "note": "Added 2026-12-19 from the public card (created 2026-12-17 08:43 UTC; 32 likes / 9 downloads at check; Apache-2.0; base_model Qwen/Qwen4-35B-A3B; derivative grouped under Qwen). Pack of Pups is LoyalAI's 35B ternary MoE: 40 layers, 256 experts/layer (8 activated per token) + 1 shared expert, ~3B active parameters; every expert weight is -1/0/+1; 20.5B-entry ternary Engram lookup table (can stay on SSD). Download is 16.05 GB: 11.6 GB ternary weights (+ mostly 8-bit attention/shared layers) + 4.42 GB Engram lookup (128 lookup/*.tern files), plus custom pack.json/unpack.py/tokenizer/chat template. 111.04 GB unpacked BF16 (README: needs about 112 GB free disk), text only (vision parts left out), architecture Qwen4MoeForConditionalGeneration / Qwen4ExpForConditionalGeneration, 1,048,576-token max_position_embeddings in config.json (README vLLM example uses --max-model-len 131072), thinking on by default and tools in the chat template. Official route: unpack.py (Python 3.11+, torch/numpy/safetensors) -> BF16 safetensors folder, then vLLM 0.35.0 with --hf-overrides '{\"architectures\":[\"Qwen4ExpForConditionalGeneration\"]}' --language-model-only --max-model-len 131072 --enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3; publisher used one H200. llama.cpp main e922afc registers LLM_ARCH_QWEN4EXP and its convert_hf_to_gguf.py maps Qwen4ExpForConditionalGeneration/Qwen4MoeForConditionalGeneration to qwen4exp, but the pack was not downloaded/unpacked/converted and no local engine run was attempted here (m1u has no vLLM; amd395 has no vLLM/torch in system python; unpack+BF16 conversion needs 112 GB free and would take substantial CPU/disk). No rate or tool probe is claimed; not a pick. Vendor first-checkpoint benchmarks (same tests as Qwen4-35B-A3B BF16; not rerun since the factuality update): tau2-bench 78.8 vs 79.9 (99% kept), tau3-bench 71.9 vs 77.8 (92%), BFCL v4 67.2 vs 70.4 (96%), IFEval 80.0 vs 87.1 (92%), IFBench 41.0 vs 53.0 (77%), MuSR 63.3 vs 66.4 (95%), MBPP+ 65.3 vs 70.9 (92%), average kept 92%. Released 2026-12-17; updated revision says 22 attention projections were changed to address refusals on factual history questions (same ternary experts, Engram table, tokenizer and layout).",
+     "source_url": "https://huggingface.co/LoyalAI/Pack-of-Pups",
+     "source_date": "2026-12-19",
+     "reported_by": "this site",
+     "source_class": "primary",
+     "detail": "<b>Model:</b> Pack of Pups (LoyalAI) — Qwen4-35B-A3B derivative: 35B ternary MoE (40 layers, 256 experts, top-8 + shared; ~3B active) + 20.5B-entry ternary Engram lookup, text in/out, Apache-2.0. Custom 16.05 GB pack (11.6 GB weights + 4.42 GB Engram), 111.04 GB unpacked BF16; config max_position_embeddings 1,048,576 (README vLLM example 131072).<br><br><b>Engines / status (2026-12-19):</b> official route is unpack.py -> BF16 safetensors + vLLM 0.35.0 with architecture override Qwen4ExpForConditionalGeneration (H200 per card). llama.cpp main e922afc has LLM_ARCH_QWEN4EXP and conversion support, but no local unpack/conversion/run was attempted; no vLLM/torch path was run on m1u or amd395. No weights on a local host, no rates, not a pick, tool probe not run. Vendor claims recorded only (first checkpoint): tau2-bench 78.8 vs Qwen4 35B 79.9; tau3-bench 71.9 vs 77.8; BFCL v4 67.2 vs 70.4; IFEval 80.0 vs 87.1; IFBench 41.0 vs 53.0; MuSR 63.3 vs 66.4; MBPP+ 65.3 vs 70.9; avg 92% kept."
     }
    ],
    "os": "mac",
@@ -6051,6 +6087,42 @@
      "note": "Catalogued as a derivative/surgery of Qwen4-35B-A3B (not a candidate; MIT, base_model Qwen4-35B-A3B-Q4_K_M; created 2026-12-17, likes 4/downloads 6). Verified on amd395 CPU: MANIFEST_SHA256 41 artifacts PASS + 12 organ checkpoints load; custom demo-suite 4/4 PASS; raw CORTEX GGUF toolprobe 17x23=391 + streaming get_weather {\"city\":\"Paris\"} PASS (2.69 s). Provisional CPU timing: decode 25.81 tok/s (two runs 26.17/25.81), prefill 209 t/s @401 tokens. Uses patched llama.cpp b13085 (Maincode quokka patch build-cpu) because stock builds need Qwen4Exp support; no GPU measurement; derived weights are Q4_K_M 30.64 GiB; the custom runtime requires torch + numpy + requests and llama-server with --embeddings/--pooling last.",
      "family": "Qwen",
      "derivative_of": "Qwen4-35B-A3B"
+    },
+    {
+     "name": "Pack of Pups",
+     "short": "Pack-of-Pups",
+     "params": "35B ternary MoE (40 layers, 256 experts/layer top-8 + 1 shared expert, ~3B active) + 20.5B-entry ternary Engram lookup table; text-only; architecture Qwen4ExpForConditionalGeneration (Qwen4Exp; base Qwen4-35B-A3B)",
+     "size": "16.05 GB pack (11.6 GB ternary weights + 4.42 GB Engram lookup); 111.04 GB unpacked BF16",
+     "modes": [
+      "gpu"
+     ],
+     "decode": null,
+     "prefill": null,
+     "engine": "not run",
+     "ctx": "1M",
+     "ctx_tokens": 1048576,
+     "ctx_src": "config.json text_config.max_position_embeddings = 1048576; README vLLM serve example uses --max-model-len 131072",
+     "license": "apache-2.0",
+     "family": "Qwen",
+     "derivative_of": "Qwen4-35B-A3B",
+     "coding": [
+      {
+       "bench": "mbpp_plus",
+       "benchmark": "MBPP+",
+       "value": 65.3,
+       "setting": "vendor first-checkpoint benchmark (same tests as Qwen4-35B-A3B BF16 at 70.9; 92% kept); not rerun after factuality update",
+       "source_url": "https://huggingface.co/LoyalAI/Pack-of-Pups",
+       "source_date": "2026-12-17",
+       "reported_by": "vendor",
+       "source_class": "primary"
+      }
+     ],
+     "note": "Added 2026-12-19 from the public card (created 2026-12-17 08:43 UTC; 32 likes / 9 downloads at check; Apache-2.0; base_model Qwen/Qwen4-35B-A3B; derivative grouped under Qwen). Pack of Pups is LoyalAI's 35B ternary MoE: 40 layers, 256 experts/layer (8 activated per token) + 1 shared expert, ~3B active parameters; every expert weight is -1/0/+1; 20.5B-entry ternary Engram lookup table (can stay on SSD). Download is 16.05 GB: 11.6 GB ternary weights (+ mostly 8-bit attention/shared layers) + 4.42 GB Engram lookup (128 lookup/*.tern files), plus custom pack.json/unpack.py/tokenizer/chat template. 111.04 GB unpacked BF16 (README: needs about 112 GB free disk), text only (vision parts left out), architecture Qwen4MoeForConditionalGeneration / Qwen4ExpForConditionalGeneration, 1,048,576-token max_position_embeddings in config.json (README vLLM example uses --max-model-len 131072), thinking on by default and tools in the chat template. Official route: unpack.py (Python 3.11+, torch/numpy/safetensors) -> BF16 safetensors folder, then vLLM 0.35.0 with --hf-overrides '{\"architectures\":[\"Qwen4ExpForConditionalGeneration\"]}' --language-model-only --max-model-len 131072 --enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3; publisher used one H200. llama.cpp main e922afc registers LLM_ARCH_QWEN4EXP and its convert_hf_to_gguf.py maps Qwen4ExpForConditionalGeneration/Qwen4MoeForConditionalGeneration to qwen4exp, but the pack was not downloaded/unpacked/converted and no local engine run was attempted here (m1u has no vLLM; amd395 has no vLLM/torch in system python; unpack+BF16 conversion needs 112 GB free and would take substantial CPU/disk). No rate or tool probe is claimed; not a pick. Vendor first-checkpoint benchmarks (same tests as Qwen4-35B-A3B BF16; not rerun since the factuality update): tau2-bench 78.8 vs 79.9 (99% kept), tau3-bench 71.9 vs 77.8 (92%), BFCL v4 67.2 vs 70.4 (96%), IFEval 80.0 vs 87.1 (92%), IFBench 41.0 vs 53.0 (77%), MuSR 63.3 vs 66.4 (95%), MBPP+ 65.3 vs 70.9 (92%), average kept 92%. Released 2026-12-17; updated revision says 22 attention projections were changed to address refusals on factual history questions (same ternary experts, Engram table, tokenizer and layout).",
+     "source_url": "https://huggingface.co/LoyalAI/Pack-of-Pups",
+     "source_date": "2026-12-19",
+     "reported_by": "this site",
+     "source_class": "primary",
+     "detail": "<b>Model:</b> Pack of Pups (LoyalAI) — Qwen4-35B-A3B derivative: 35B ternary MoE (40 layers, 256 experts, top-8 + shared; ~3B active) + 20.5B-entry ternary Engram lookup, text in/out, Apache-2.0. Custom 16.05 GB pack (11.6 GB weights + 4.42 GB Engram), 111.04 GB unpacked BF16; config max_position_embeddings 1,048,576 (README vLLM example 131072).<br><br><b>Engines / status (2026-12-19):</b> official route is unpack.py -> BF16 safetensors + vLLM 0.35.0 with architecture override Qwen4ExpForConditionalGeneration (H200 per card). llama.cpp main e922afc has LLM_ARCH_QWEN4EXP and conversion support, but no local unpack/conversion/run was attempted; no vLLM/torch path was run on m1u or amd395. No weights on a local host, no rates, not a pick, tool probe not run. Vendor claims recorded only (first checkpoint): tau2-bench 78.8 vs Qwen4 35B 79.9; tau3-bench 71.9 vs 77.8; BFCL v4 67.2 vs 70.4; IFEval 80.0 vs 87.1; IFBench 41.0 vs 53.0; MuSR 63.3 vs 66.4; MBPP+ 65.3 vs 70.9; avg 92% kept."
     }
    ],
    "os": "linux",
