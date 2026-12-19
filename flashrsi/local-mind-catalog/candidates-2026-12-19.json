@@ -6842,7 +6842,7 @@
    "ctx_tokens_declared": 1048576,
    "ctx_src": "params.json max_position_embeddings = 1048576",
    "coding_agent": {
-    "tool_calling_card": "card placeholder; Mistral 5 Nano antirez GGUF and ds4 model card; tool probe not run on this row",
+    "tool_calling_card": "card documents multimodal NemoChonk Preview and tunable reasoning; measured through antirez quantisation on ds4 and official ggml-org MXFP4 GGUF on llama.cpp; tool probe not run on this row",
     "tool_call_probe": "not run",
     "published_scores": [
      {
@@ -6859,11 +6859,12 @@
    },
    "coverage_baseline": "covered",
    "rows": [
-    "m1u: Mistral 5 Nano (antirez/mistral-5-nano-gguf Q8_0+MXFP4 quantisation of official weights, 58,510,837,120 B, ds4 main 3ac9b79 Metal, 450.8 t/s prefill / 53.03 tok/s decode; probe not run; llama.cpp e922afc fails unknown architecture mistral5)"
+    "m1u: Mistral 5 Nano (antirez/mistral-5-nano-gguf Q8_0+MXFP4 quantisation of official weights, 58,510,837,120 B, ds4 main 3ac9b79 Metal, 450.8 t/s prefill / 53.03 tok/s decode; probe not run)",
+    "m1u: Mistral 5 Nano (official ggml-org MXFP4 GGUF 53,382,640,032 B, llama.cpp b1-e922afc Metal architecture nemochonk, 552.02 t/s prefill / 49.74 tok/s decode, lower of two 3-rep llama-bench processes; greedy answer Paris; probe not run)"
    ],
    "engine_coverage": {
-    "llama.cpp": "failed on m1u with antirez single-file quantisation: unknown model architecture mistral5 (b1-e922afc); ggml-org official GGUF exists but not tried",
-    "ds4": "measured on m1u: 450.8 t/s prefill / 53.03 tok/s decode (Metal, 512-token prompt, 128 generated, two runs; built-in vision loaded)",
+    "llama.cpp": "measured on m1u with official ggml-org MXFP4 GGUF (53.38 GB) through llama.cpp main e922afc Metal architecture nemochonk: 552.02 t/s prefill / 49.74 tok/s decode (lower of two 3-rep llama-bench processes); greedy answer Paris. The antirez single-file quantisation fails on llama.cpp with unknown architecture mistral5.",
+    "ds4": "measured on m1u: 450.8 t/s prefill / 53.03 tok/s decode (Metal, antirez Q8_0+MXFP4 58.51 GB, two runs; built-in vision loaded)",
     "Strata": "not tried",
     "mlx-serve": "not tried",
     "mlx-dspark": "not tried",
@@ -6879,7 +6880,8 @@
      "amd395",
      "a2"
     ],
-    "m4mini": "does not fit: 44.22 GB smallest quantisation against 11.4 GB working set"
+    "m4mini": "does not fit: 44.22 GB smallest quantisation against 11.4 GB working set",
+    "measured_export": "antirez 58.51 GB (ds4 m1u) and official ggml-org MXFP4 53,382,640,032 B (llama.cpp m1u, 49.70 GiB); fits m1u/m2max/gb10/amd395/a2; m4mini no"
    },
    "coverage_note": "covered by existing m1u Mistral 5 Nano row measured 2026-12-18 on the antirez quantisation of these official weights; also listed as gate qualifying hit",
    "coverage_after_round73": "covered"
@@ -6898,7 +6900,7 @@
    "ctx_tokens_declared": 1048576,
    "ctx_src": "params.json max_position_embeddings = 1048576",
    "coding_agent": {
-    "tool_calling_card": "card placeholder; Mistral 5 Flash Preview; tool probe not run",
+    "tool_calling_card": "card documents multimodal NemoChonk Flash Preview; tool probe not run",
     "tool_call_probe": "not run",
     "published_scores": [],
     "notes": "card announced alongside NemoChonk-Nano; no machine-readable score extracted here",

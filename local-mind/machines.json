@@ -527,7 +527,7 @@
        "source_class": "primary"
       }
      ],
-     "note": "Added 2026-12-18. Source: antirez/mistral-5-nano-gguf, NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4.gguf (58,510,837,120 B, SHA-256 e48b54426894d4eb86e13927a19609d6bfef94aacf197681c86a90a049e66d6b; Q8_0 dense projections + MXFP4 routed experts + built-in BF16 vision encoder; single-file DwarfStar layout). Measured on m1u (M1 Ultra 128 GB) with DwarfStar ds4 updated to git main 3ac9b79 (2026-12-18), Metal, ds4-bench --metal --prompt-file promessi_sposi.txt --ctx-start 512 --ctx-max 512 --gen-tokens 128 --ctx-alloc 1024; built-in Mistral 5 vision encoder loaded. Two runs: prefill 450.81 and 557.81 t/s (published lower 450.8), decode 53.03 and 54.77 tok/s (published lower 53.03; steady 54.94/55.05), first token 18.9-91.0 ms. Model card claims (vendor/AA, not our measurements): AA Intelligence Index 35.7, Terminal-Bench 4.1 32.8, FrontierCode 2.0 28.2, AA-Briefcase 54.6. License: Mistral 5 Ecosystem Open-Weight License (modified MIT; MaaS or >$1B revenue requires separate agreement). PROVISIONAL single short-prompt benchmark; tool-call probe not run. See the antirez/mistral-5-nano-gguf card and DwarfStar docs.",
+     "note": "Added 2026-12-18. Source: antirez/mistral-5-nano-gguf, NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4.gguf (58,510,837,120 B, SHA-256 e48b54426894d4eb86e13927a19609d6bfef94aacf197681c86a90a049e66d6b; Q8_0 dense projections + MXFP4 routed experts + built-in BF16 vision encoder; single-file DwarfStar layout). Measured on m1u (M1 Ultra 128 GB) with DwarfStar ds4 updated to git main 3ac9b79 (2026-12-18), Metal, ds4-bench --metal --prompt-file promessi_sposi.txt --ctx-start 512 --ctx-max 512 --gen-tokens 128 --ctx-alloc 1024; built-in Mistral 5 vision encoder loaded. Two runs: prefill 450.81 and 557.81 t/s (published lower 450.8), decode 53.03 and 54.77 tok/s (published lower 53.03; steady 54.94/55.05), first token 18.9-91.0 ms. Model card claims (vendor/AA, not our measurements): AA Intelligence Index 35.7, Terminal-Bench 4.1 32.8, FrontierCode 2.0 28.2, AA-Briefcase 54.6. License: Mistral 5 Ecosystem Open-Weight License (modified MIT; MaaS or >$1B revenue requires separate agreement). PROVISIONAL single short-prompt benchmark; tool-call probe not run. See the antirez/mistral-5-nano-gguf card and DwarfStar docs. Official ggml-org MXFP4 GGUF measured on llama.cpp e922afc (nemochonk) in a separate row: 552.02 t/s prefill / 49.74 tok/s decode.",
      "source_url": "https://huggingface.co/antirez/mistral-5-nano-gguf",
      "source_date": "2026-12-18",
      "reported_by": "this site",
@@ -538,22 +538,22 @@
      "name": "Mistral 5 Nano",
      "short": "Mistral5-Nano llama.cpp",
      "params": "95.2B total / 6.7B active MoE (NemoChonk family; 72 sublayers, 512 routed experts top-10 + shared, shortcut MoE, MTP, GDP linear-attention hybrid); text+image input, text output; 1M context",
-     "size": "54.49 GiB (58.51 GB with vision)",
+     "size": "49.70 GiB (53,382,640,032 B official ggml-org MXFP4 GGUF)",
      "modes": [
       "gpu"
      ],
-     "decode": null,
-     "prefill": null,
-     "engine": "llama.cpp b1-e922afc",
+     "decode": "49.74 tok/s",
+     "prefill": "552.02 t/s",
+     "engine": "llama.cpp b1-e922afc (Metal; architecture nemochonk)",
      "ctx": "1M",
      "ctx_tokens": 1048576,
      "ctx_src": "GGUF mistral5.context_length = 1048576 in NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4.gguf; model card says 1M tokens",
-     "note": "Attempted 2026-12-18 on m1u with llama.cpp main b1-e922afc (e922afc, Metal): model load fails immediately with `unknown model architecture: 'mistral5'`. The antirez file is DwarfStar's single-file Mistral 5 vision layout and its README says support in other GGUF readers is untested. llama.cpp has a separate `nemochonk` architecture implementation, not this `mistral5` layout. No rate produced; ds4 row has the rate. Not a pick.",
-     "source_url": "https://huggingface.co/antirez/mistral-5-nano-gguf",
-     "source_date": "2026-12-18",
+     "note": "Measured 2026-12-19 on m1u (M1 Ultra 128 GB) with the official ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf (53,382,640,032 B / 49.70 GiB; 95.19B params; architecture nemochonk), llama.cpp main b1-e922afc Metal: llama-bench -ngl 99 -fa on -p 512 -n 128 -r 3 was run twice -> pp512 554.31 and 552.02 t/s (published lower 552.02), tg128 51.15 and 49.74 tok/s (published lower 49.74); coherent greedy answer Paris. Host load 2.2-3.0; swap used 649.12 MB -> 641.12 MB (no growth). The earlier antirez/mistral-5-nano-gguf single-file Q8_0-MXFP4 quantisation still fails llama.cpp e922afc with `unknown model architecture: mistral5`; that file is measured on ds4 (separate row, 450.8 t/s prefill / 53.03 tok/s decode). PROVISIONAL single short-prompt measurement; tool-call probe not run; not a pick.",
+     "source_url": "https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+     "source_date": "2026-12-19",
      "reported_by": "this site",
      "source_class": "primary",
-     "detail": "<b>Attempt:</b> llama.cpp main e922afc on m1u failed to load <code>NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4.gguf</code> with <code>llama_model_load: error loading model: unknown model architecture: 'mistral5'</code>. No rate. DwarfStar ds4 reads the file; see the ds4 row."
+     "detail": "<b>Model:</b> Mistral 5 Nano (NemoChonk-Nano-95B-A7B-Preview), 95.2B total / 6.7B active MoE, text+image input, 1M context, Mistral 5 Ecosystem Open-Weight License.<br><br><b>Engine:</b> llama.cpp main b1-e922afc (Metal, architecture <code>nemochonk</code>) on m1u, official ggml-org MXFP4 GGUF 49.70 GiB.<br><br><b>m1u result (2026-12-19):</b> two llama-bench -p 512 -n 128 -r 3 processes: pp512 <b>554.31 / 552.02 t/s</b> (published lower 552.02), tg128 <b>51.15 / 49.74 tok/s</b> (published lower 49.74); greedy answer Paris. The antirez single-file layout still fails with unknown architecture mistral5; its ds4 rate is on the separate row (450.8 / 53.03). Tool probe not run; not a pick."
     },
     {
      "name": "Ternary Bonsai 2 27B",
