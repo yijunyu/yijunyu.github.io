@@ -1,0 +1,45 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 73,
+ "written": "2026-12-19T06:01:37Z, AFTER running discovery_gate.py and the read-only HF metadata/tree reads, BEFORE writing candidates-2026-12-19.json, BEFORE running kpi.py/pareto.py on the new freeze, and BEFORE any download or measurement in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-19 (new dated freeze written in this round; supersedes candidates-2026-12-17)",
+ "question": "The discovery gate now exits 0: qualifying_count 3 (mistralai/NemoChonk-Nano-95B-A7B-Preview, mistralai/NemoChonk-Flash-422B-A24B-Preview, GeneralReasoning/Relic-Y2K-20B-Chat). A rule recheck also finds two more qualifying upstream models the 2026-12-17 freeze missed or had below threshold: meta-models/Muse-Glimmer-1.5-30B (created 2026-12-10, 367 likes; absent from the prior image-text list) and Maincode/Matilda-Quokka-1-40B (created 2026-12-14, 92 likes at the previous freeze, now 328 likes). Write a new dated freeze and recompute coverage C.",
+ "established_before_this_round_begins": [
+  "KPI primary V = probe-verified picks / reachable-scope picks = 23/23 = 1.000; secondary C = 61/61 = 1.000 on candidates-2026-12-17; B = 31.0 GB internal-disk weights (floor 31.0); campaign was WAITING on discovery_gate.py.",
+  "discovery_gate.py now exits 0 with three new qualifying upstream models created 2026-12-16..2026-12-17 and absent from the 2026-12-17 candidates: mistralai/NemoChonk-Nano-95B-A7B-Preview (2026-12-16, 1518 likes, 6081 downloads), mistralai/NemoChonk-Flash-422B-A24B-Preview (2026-12-16, 570 likes, 1840 downloads), GeneralReasoning/Relic-Y2K-20B-Chat (2026-12-17, 184 likes, 437 downloads).",
+  "A full window recheck finds meta-models/Muse-Glimmer-1.5-30B (2026-12-10, 367 likes, 3 downloads, Apache-2.0, 29.8B, 1M ctx, official INT4 GGUF/mmproj/DFlash packs) and Maincode/Matilda-Quokka-1-40B (2026-12-14, 328 likes, 1068 downloads, Apache-2.0, 39.6B) qualify under the latest rule; Matilda was explicitly excluded at the 2026-12-17 freeze only because it was then below threshold at 92 likes.",
+  "Existing machines.json rows already measure: Mistral 5 Nano on m1u (antirez MXFP4 quantisation of NemoChonk-Nano official weights, ds4 Metal 450.8 t/s prefill / 53.03 tok/s decode; llama.cpp e922afc fails with unknown architecture mistral5); Muse Glimmer 1.5 30B on m1u and amd395 (llama.cpp e922afc Metal/Vulkan 256.71 t/s / 25.19 tok/s and 415.01 t/s / 13.75 tok/s, DFlash/vision/tool probes pass); Matilda-Quokka-1-40B on amd395 CPU (4.39 tok/s decode / 47.8 t/s prefill, probes pass).",
+  "NemoChonk-Flash-422B-A24B-Preview has no measured row; official repo is 258.31 GB (13 BF16/FP8 shards, safetensors unavailable); smallest published quantisation found is MrKingLollipop MLX-oQh2 114.23 GB (GGUF IQ2_XXS 124.73 GB; MXFP4 191.?? GB); 92 layers, n_kv_heads=1, head_dim=256 gives f16 KV 94,208 B/token (3.09 GB at 32k), so (114.23+3.09)*1.1 = 129.05 GB > 128 GB; a2 is format-gated to w8a8/q4_0 and neither is published.",
+  "Relic-Y2K-20B-Chat is 20.36B BF16 40.71 GB, Apache-2.0, 131k context, Y2kSwaForCausalLM (Qwen3-style 50 layers, every fifth global, others 1024 sliding); llama.cpp main e922afc supports architecture aion (PR #35159); ngxson/Relic-Y2K-20B-Chat-GGUF provides Q4_K_M 14.98 GB; no measured Relic row exists yet.",
+  "New quantisations/derivatives found on the Hub are excluded, not candidates: ggml-org / mrfakename / magnitudedev / lmstudio-community / Serveurperso / Nu0p / ox-ox / danil-van / DevQuasar / foobarbif NemoChonk-Nano GGUF packs; ggml-org / mrfakename / magnitudedev / lmstudio-community / MrKingLollipop / mlx-community / Xylolabs / Hygaard / RTorney / mvid NemoChonk-Flash GGUF/MLX/Strata packs; ngxson / gghfez Relic GGUF and mlx-community Relic bf16/mxfp4/nvfp4/q4/q5/q6/q8 packs (all base_model tags point to the official candidates)."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "On the new freeze candidates-2026-12-19.json (66 candidates = 61 prior + 5 qualifying upstream models), C falls from 61/61 = 1.000 to 64/66 = 0.970 (-0.030): NemoChonk-Nano, Muse-Glimmer-1.5-30B and Matilda-Quokka-1-40B are covered by existing measured rows, while NemoChonk-Flash-422B-A24B-Preview and Relic-Y2K-20B-Chat are uncovered.",
+   "why": "The frozen rule counts a measured row of the same upstream model on a box it fits (Mistral 5 Nano / Muse 1.5 / Matilda rows already exist), while NemoChonk-Flash has no measured row (smallest published MLX-oQh2 114.23 GB plus KV does not fit a 128 GB box) and Relic has no measured row yet (llama.cpp aion support exists, ngxson Q4_K_M 14.98 GB, not downloaded or run).",
+   "confidence": 0.85,
+   "direction": "down",
+   "from": 1.0,
+   "magnitude": "-0.030",
+   "metric": "C = covered/candidates",
+   "falsifier": "A candidate qualifies differently, a row counts differently, or the freeze has a different candidate count."
+  },
+  {
+   "id": "P2",
+   "claim": "Primary V stays 23/23 = 1.000 and internal-disk weights B stays 31.0 GB on the new freeze; pareto.py reports 0 pick changes.",
+   "why": "No pick/probe or internal-disk change in this freeze round; new rows already existed or are not picks; Mistral/Muse/Matilda weights live on /Volumes/Data or amd395, not internal disk.",
+   "confidence": 0.95,
+   "direction": "up",
+   "from": 1.0,
+   "magnitude": "+0",
+   "metric": "V = probe-verified picks / reachable-scope picks"
+  }
+ ],
+ "harness_edit": {
+  "what": "Write the new dated freeze flashrsi/local-mind-catalog/candidates-2026-12-19.json (66 candidates), add the round73 discovery notes/exclusions and candidate fit/coverage records; update spec.json and loops.json to point at the 2026-12-18 freeze; add rowmap entries for the new candidate rows.",
+  "why": "The discovery gate exited 0 and a rule recheck found five qualifying upstream models absent from the 2026-12-17 freeze; the campaign cannot take the next round on the frozen benchmark until the denominator includes them and the discovery rule's exclusions are explicit."
+ },
+ "measurement_plan": "No GPU download/measurement in round 73: write prediction file, write candidates-2026-12-19.json from the 2026-12-17 file with the five candidates and exclusions, update spec/loops/rowmap, run kpi.py and pareto.py, prediction_check.py, record sim round 73, commit. NEXT: cover Relic-Y2K-20B-Chat (m1u llama.cpp aion Q4_K_M) and assess/record NemoChonk-Flash fit in subsequent rounds."
+}

@@ -2,9 +2,9 @@
   "campaign": "local-mind-catalog",
   "source_policy": "claude-opus-5",
   "created": "2026-12-17T18:38:07Z",
-  "benchmark": "candidates-2026-12-17 (frozen, 61 upstream LLMs: the 58 of 2026-12-15 plus Qwen/Qwen4-35B-A3B, openbmb/MiniCPM5-15B-A2.5B and XingChen-AGI/Xing4.1-Preview)",
+  "benchmark": "candidates-2026-12-19 (frozen, 66 upstream LLMs: the 61 of 2026-12-17 plus mistralai/NemoChonk-Nano-95B-A7B-Preview, mistralai/NemoChonk-Flash-422B-A24B-Preview, GeneralReasoning/Relic-Y2K-20B-Chat, meta-models/Muse-Glimmer-1.5-30B and Maincode/Matilda-Quokka-1-40B)",
   "harness": [
-    "flashrsi/local-mind-catalog/candidates-2026-12-17.json",
+    "flashrsi/local-mind-catalog/candidates-2026-12-19.json",
     "flashrsi/local-mind-catalog/kpi.py",
     "flashrsi/local-mind-catalog/nanobench.py",
     "flashrsi/local-mind-catalog/toolprobe.py",
