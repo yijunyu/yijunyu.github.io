@@ -1,0 +1,41 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 74,
+ "written": "2026-12-19T06:02:30Z, BEFORE downloading ngxson/Relic-Y2K-20B-Chat-GGUF Q4_K_M, BEFORE running llama-bench or llama-cli, and BEFORE running kpi.py/pareto.py in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-19 (frozen, 66 upstream LLMs)",
+ "question": "C = 64/66 = 0.970; Relic-Y2K-20B-Chat is uncovered though it fits m1u and llama.cpp raises support for its architecture aion. Cover it by downloading ngxson Q4_K_M 14.98 GB to m1u and measuring with llama.cpp main e922afc Metal.",
+ "established_before_this_round_begins": [
+  "C = 64/66 = 0.970 on candidates-2026-12-19; V = 23/23 = 1.000; B = 31.0 GB; uncovered candidates are GeneralReasoning/Relic-Y2K-20B-Chat and mistralai/NemoChonk-Flash-422B-A24B-Preview.",
+  "Relic-Y2K-20B-Chat: 20.36B BF16 dense, 50 layers, Y2kSwaForCausalLM (Qwen3-style, every fifth layer global, others 1024-window), 131,072 context, Apache-2.0. ngxson/Relic-Y2K-20B-Chat-GGUF provides Q4_K_M 14.98 GB converted with llama.cpp PR #35159/support architecture aion; llama.cpp main e922afc registers LLM_ARCH_AION.",
+  "m1u has 17 TiB free on /Volumes/Data; llama-cli/llama-bench at /Volumes/Data/llama.cpp-latest/build/bin; Inkling 1M production :8022 is not running (stopped earlier); host load ~2.2."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "ngxson Relic-Y2K-20B-Chat Q4_K_M (14.98 GB) loads on m1u with llama.cpp main e922afc Metal (architecture aion) and produces a coherent greedy answer; llama-bench pp512/tg128 yields a measured row on m1u and C rises 64/66 = 0.970 -> 65/66 = 0.985 (+0.015).",
+   "why": "e922afc registers LLM_ARCH_AION and ngxson converted with PR #35159; the 14.98 GB Q4 file fits m1u comfortably.",
+   "confidence": 0.8,
+   "direction": "up",
+   "from": 0.97,
+   "magnitude": "+0.015",
+   "metric": "C = covered/candidates",
+   "falsifier": "download fails, architecture/loading fails on e922afc, output is incoherent, or benchmark cannot produce rates; record exact obstacle and C stays 64/66."
+  },
+  {
+   "id": "P2",
+   "claim": "Decode rate is in the 10-40 tok/s band and prefill in the 100-500 t/s band on m1u; V stays 23/23 = 1.000 and B stays 31.0 GB; pareto.py reports 0 pick changes.",
+   "why": "20B dense Q4 at 14.98 GB is similar in size to other 20-30B dense Q4 rows on m1u; no pick/probe/internal-disk change.",
+   "confidence": 0.5,
+   "direction": "up",
+   "from": 1.0,
+   "magnitude": "+0",
+   "metric": "V = probe-verified picks / reachable-scope picks"
+  }
+ ],
+ "harness_edit": {
+  "what": "Download the ngxson Q4_K_M GGUF to /Volumes/Data/models/relic-y2k/, measure via llama-bench (Metal, -ngl 99 -fa on, pp512/tg128), run llama-cli greedy sanity check, add m1u Relic-Y2K-20B-Chat row + rowmap entry, mark candidate coverage_after_round74 covered and record engine_coverage/llama.cpp.",
+  "why": "C cannot return to 1.000 with an uncovered candidate that fits a reachable host; using the aion-capable build covers it with a measured row rather than a do-not-fit claim."
+ },
+ "measurement_plan": "Write prediction; ensure m1u is free; download Q4_K_M to /Volumes/Data/models/relic-y2k/; verify size/GGUF metadata; run llama-bench -m ... -ngl 99 -fa on -p 512 -n 128 -r 3; run llama-cli -st greedy sanity check; update machines.json/candidate/rowmap; run kpi/pareto/prediction_check; sim record round 74; commit."
+}

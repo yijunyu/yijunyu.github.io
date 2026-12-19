@@ -6966,9 +6966,11 @@
     "collected": "2026-12-19 from HF card/config"
    },
    "coverage_baseline": "not covered",
-   "rows": [],
+   "rows": [
+    "m1u: Relic-Y2K-20B-Chat (ngxson Q4_K_M GGUF 14,976,230,976 B, llama.cpp b1-e922afc Metal architecture aion, 298.22 t/s prefill / 30.39 tok/s decode, lower of two 3-rep llama-bench processes; greedy answer 1999; probe not run)"
+   ],
    "engine_coverage": {
-    "llama.cpp": "not tried yet: llama.cpp main e922afc supports architecture aion (PR #35159); ngxson/Relic-Y2K-20B-Chat-GGUF Q4_K_M 14.98 GB available",
+    "llama.cpp": "measured on m1u with llama.cpp main e922afc Metal (architecture aion, ngxson Q4_K_M 14.98 GB): pp512 298.22 t/s, tg128 30.39 tok/s (lower of two 3-rep llama-bench processes); coherent greedy answer 1999",
     "Strata": "not tried",
     "mlx-serve": "not tried: mlx-community Relic-4bit/mxfp4/8bit packs exist",
     "mlx-dspark": "not tried",
@@ -6984,10 +6986,12 @@
      "amd395"
     ],
     "m4mini": "does not fit: 10.83-14.98 GB plus KV above 11.4 GB working set",
-    "note": "a2 format-gated; no q4_0/w8a8 export listed"
+    "note": "a2 format-gated; no q4_0/w8a8 export listed",
+    "measured_export": "ngxson/Relic-Y2K-20B-Chat-GGUF Q4_K_M 14,976,230,976 B (13.94 GiB), read 2026-12-19; fits m1u/m2max/gb10/amd395"
    },
    "coverage_note": "new gate qualifying hit; fits m1u/m2max/gb10/amd395; uncovered pending llama.cpp aion measurement",
-   "coverage_after_round73": "not covered"
+   "coverage_after_round73": "not covered",
+   "coverage_after_round74": "covered"
   },
   {
    "id": "meta-models/Muse-Glimmer-1.5-30B",

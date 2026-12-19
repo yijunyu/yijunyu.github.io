@@ -3087,6 +3087,28 @@
      "source_class": "primary",
      "family": "Inkling",
      "derivative_of": "Inkling-2-Mini"
+    },
+    {
+     "name": "Relic-Y2K-20B-Chat",
+     "short": "Relic-Y2K-20B",
+     "params": "20.36B dense decoder-only transformer (Qwen3-style 50 layers; every fifth layer global attention, other four 1024-token sliding window; 64 query / 8 KV heads, head_dim 128, vocab 131072); point-in-time knowledge cutoff 31 Dec 1999; text only",
+     "size": "13.94 GiB (14,976,230,976 B ngxson Q4_K_M GGUF)",
+     "modes": [
+      "gpu"
+     ],
+     "decode": "30.39 tok/s",
+     "prefill": "298.22 t/s",
+     "engine": "llama.cpp b1-e922afc (Metal; architecture aion)",
+     "ctx": "128k",
+     "ctx_tokens": 131072,
+     "ctx_src": "GeneralReasoning/Relic-Y2K-20B-Chat config.json max_position_embeddings = 131072",
+     "family": "Relic",
+     "note": "Added 2026-12-19 (round 74). Source: GeneralReasoning/Relic-Y2K-20B-Chat (Apache-2.0, 20.36B BF16, 40.71 GB safetensors, 131,072 context, knowledge cutoff 31 Dec 1999); measured export ngxson/Relic-Y2K-20B-Chat-GGUF Q4_K_M (14,976,230,976 B, llama.cpp PR #35159/support architecture aion). Measured on m1u (M1 Ultra 128 GB) with llama.cpp main b1-e922afc Metal (llama-bench -ngl 99 -fa on -p 512 -n 128 -r 3; two processes): prefill 298.22 and 298.54 t/s (lower 298.22), decode 30.39 and 30.50 tok/s (lower 30.39); swap used unchanged 649.12 MB, host load ~1.8-2.2. llama-cli greedy sanity check answered 1999 for 'What year is it?' (30.1 tok/s generation). Vendor/own-harness claims (not replicated): IFEval 57.5, MMLU 57.6, GSM8K 79.2, MATH 48.2, HumanEvalY2K 20.6, MBPPY2K 31.2; point-in-time model, stock Qwen3 attention gives wrong outputs, use bundled modeling_relic.py / SGLang / vLLM / llama.cpp aion. PROVISIONAL single short-prompt benchmark; tool-call probe not run; not a pick.",
+     "source_url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+     "source_date": "2026-12-19",
+     "reported_by": "this site",
+     "source_class": "primary",
+     "detail": "<b>Model:</b> Relic-Y2K-20B-Chat — 20.36B dense decoder-only, Qwen3-style alternating local/global attention (every fifth layer global, others 1024-token sliding window), 131,072 context, Apache-2.0; point-in-time knowledge cutoff 31 Dec 1999.<br><br><b>Engine:</b> llama.cpp main b1-e922afc (Metal, architecture <code>aion</code> via PR #35159), ngxson Q4_K_M GGUF 14.98 GB.<br><br><b>m1u result (2026-12-19):</b> llama-bench -p 512 -n 128 -r 3, two processes: pp512 <b>298.22 / 298.54 t/s</b> (published lower 298.22), tg128 <b>30.39 / 30.50 tok/s</b> (lower 30.39); 13.94 GiB, 20.36B, 16 threads. Greedy llama-cli answer to 'What year is it?' was <b>1999</b>. Tool probe not run; no pick."
     }
    ],
    "os": "mac",
