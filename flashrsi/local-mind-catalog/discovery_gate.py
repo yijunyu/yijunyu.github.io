@@ -33,7 +33,24 @@ def is_derivative(mid, meta):
         bases = base if isinstance(base, list) else [base]
         if any(str(b).lower() != low for b in bases):
             return True
+    for tag in meta.get("tags") or []:
+        if isinstance(tag, str) and tag.startswith("base_model:"):
+            # Forms: base_model:owner/model and base_model:quantized:owner/model
+            base_id = tag.rsplit(":", 1)[-1].lower()
+            if base_id and base_id != low:
+                return True
     return False
+
+
+def fetch_meta(mid):
+    """Fetch per-model metadata; list endpoints can omit cardData/base_model."""
+    url = ("https://huggingface.co/api/models/" + mid +
+           "?expand[]=cardData&expand[]=tags")
+    try:
+        return json.load(urllib.request.urlopen(url, timeout=20))
+    except Exception as exc:
+        print("discovery_gate: warning metadata %s: %s" % (mid, exc), file=sys.stderr)
+        return None
 
 
 def main():
@@ -59,7 +76,8 @@ def main():
         likes = m.get("likes") or 0
         dl = m.get("downloads") or 0
         if cr >= "2026-12-16" and (likes >= 150 or dl >= 100000):
-            if is_derivative(mid, m):
+            meta = fetch_meta(mid) or m
+            if is_derivative(mid, meta):
                 continue
             hits.append({"id": mid, "created": cr, "likes": likes,
                          "downloads": dl, "pipeline": m.get("pipeline_tag")})

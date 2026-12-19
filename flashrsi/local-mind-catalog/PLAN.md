@@ -55,3 +55,11 @@ Next action for `crsi go`: take a round for `reachable-evidence` starting with t
 - **Round 73:** discovery gate exited 0 (3 new releases) plus window recheck (Muse-Glimmer-1.5-30B, Matilda-Quokka-1-40B crossed threshold) -> new dated freeze `candidates-2026-12-19.json` with 66 candidates; C 61/61 = 1.000 -> 64/66 = 0.970; uncovered: NemoChonk-Flash-422B-A24B-Preview, Relic-Y2K-20B-Chat.
 - **Round 74:** downloaded ngxson Relic-Y2K-20B-Chat Q4_K_M (14,976,230,976 B) to `/Volumes/Data/models/relic-y2k/`; llama.cpp main b1-e922afc Metal (architecture `aion`) on m1u, two llama-bench `-p 512 -n 128 -r 3` processes: prefill 298.22/298.54 t/s (lower 298.22), decode 30.39/30.50 tok/s (lower 30.39); greedy answer 1999; C 65/66 = 0.985.
 - **Round 75:** explicit does-not-fit m1u row for NemoChonk-Flash-422B-A24B-Preview (smallest published 114.23 GB MLX-oQh2 + 3.09 GB KV at 32k = 129.05 GB needed > 128 GB; a2 format-gated); C 66/66 = 1.000. Fixed point restored; m1u Inkling 1M production restarted and verified n_ctx 1048576; `crsi wait` restored on discovery_gate.py.
+
+## Round 76 — discovery-gate derivative false positive (2026-12-19)
+
+- `crsi go` returned READY with `qualifying_count=1`: `unsloth/Muse-Glimmer-1.5-30B-GGUF` (created 2026-12-18, 159 likes).
+- HF metadata check: `cardData.base_model = [meta-models/Muse-Glimmer-1.5-30B]`, tags include `base_model:quantized:meta-models/Muse-Glimmer-1.5-30B`; `meta-models/Muse-Glimmer-1.5-30B` is already a candidate in `candidates-2026-12-19.json`.
+- Harness fix: `discovery_gate.py` now fetches per-hit `?expand[]=cardData&expand[]=tags`, checks `base_model` and `base_model:*` tags, and excludes quantisations/derivatives. Rerun: `qualifying_count=0`, exit 1; `crsi wait` restored on the gate.
+- KPI unchanged: V 23/23 = 1.000, C 66/66 = 1.000, B 31.0 GB; no GPU measurement in this round.
+

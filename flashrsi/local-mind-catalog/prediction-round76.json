@@ -1,0 +1,32 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 76,
+ "written": "2026-12-19T08:35:15Z, AFTER crsi go printed READY with qualifying_count=1 and AFTER read-only HF metadata check, BEFORE editing discovery_gate.py and BEFORE rerunning it",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-19 (frozen, 66 upstream LLMs)",
+ "question": "crsi go reports READY because discovery_gate.py returns unsloth/Muse-Glimmer-1.5-30B-GGUF (2026-12-18, 159 likes) as a qualifying new upstream model. Its HF metadata shows cardData.base_model = [meta-models/Muse-Glimmer-1.5-30B], and meta-models/Muse-Glimmer-1.5-30B is already a candidate in candidates-2026-12-19.json. Fix the gate so threshold hits fetch and check cardData/tags for base_model before treating a repo as upstream.",
+ "established_before_this_round_begins": [
+  "KPI primary V = probe-verified picks / reachable-scope picks = 23/23 = 1.000; secondary C = 66/66 = 1.000 on candidates-2026-12-19; B = 31.0 GB; campaign was WAITING on discovery_gate.py, and the gate now exits 0 with one hit: unsloth/Muse-Glimmer-1.5-30B-GGUF.",
+  "HF API read for unsloth/Muse-Glimmer-1.5-30B-GGUF: created 2026-12-18T22:10:22Z, likes 159, downloads 0, pipeline image-text-to-text, cardData.base_model ['meta-models/Muse-Glimmer-1.5-30B'], tags include base_model:meta-models/Muse-Glimmer-1.5-30B and base_model:quantized:meta-models/Muse-Glimmer-1.5-30B.",
+  "meta-models/Muse-Glimmer-1.5-30B is in candidates-2026-12-19.json (added round 73, created 2026-12-10, likes 440 at this check, already covered by measured m1u and amd395 rows). A quantisation of an existing candidate is a derivative/quantisation, not a new upstream release; the discovery rule says a quantisation of a candidate does not create a new candidate.",
+  "discovery_gate.py currently calls is_derivative(mid, m) on the list-entry metadata; the list endpoint carries no cardData/base_model for this hit, so the base_model check sees nothing and the quantisation slips through. It needs to fetch per-hit `?expand[]=cardData&expand[]=tags` before deciding, and should also parse base_model fields in tags."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "After discovery_gate.py fetches per-hit model metadata and checks cardData.base_model plus base_model:* tags, unsloth/Muse-Glimmer-1.5-30B-GGUF is excluded as a quantisation of candidate meta-models/Muse-Glimmer-1.5-30B; the gate prints qualifying_count 0 and exits 1, and the campaign returns to WAITING. KPI C stays 66/66 = 1.000, V 23/23 = 1.000, B 31.0 GB.",
+   "why": "The hit's cardData/tags explicitly name meta-models/Muse-Glimmer-1.5-30B as base_model and quantized base, and that upstream model is already in the frozen candidates; no other model in the scan meets the created>=2026-12-16, likes>=150/downloads>=100k threshold.",
+   "confidence": 0.95,
+   "direction": "flat",
+   "from": 1.0,
+   "magnitude": "+0",
+   "metric": "C = covered/candidates",
+   "falsifier": "The gate still lists a qualifying upstream model after metadata fetch, or ABI/network failure prevents checking the hit; then record exact output and do not set wait."
+  }
+ ],
+ "harness_edit": {
+  "what": "Edit flashrsi/local-mind-catalog/discovery_gate.py to fetch per-hit HF metadata (`?expand[]=cardData&expand[]=tags`), parse base_model from cardData and base_model:* tags, and exclude quantisations/derivatives even when the list endpoint omits cardData. Re-run the gate and set crsi wait again.",
+  "why": "A false-positive quantisation hit made the campaign claim READY for a candidate that is already covered; the gate must classify hits using the same base_model evidence as the freeze rules so the WAITING state is truthful."
+ },
+ "measurement_plan": "Write prediction file; edit discovery_gate.py; run the gate (expect qualifying_count=0, exit 1); run kpi.py/pareto.py; set crsi wait on discovery_gate.py; record sim round 76; update PLAN.md and commit."
+}
