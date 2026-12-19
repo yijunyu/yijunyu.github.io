@@ -1,7 +1,7 @@
 # local-mind-catalog obstacle plan — 2026-12-17
 
 KPI contract: `flashrsi/local-mind-catalog/spec.json` (source-only, benchmark candidates-2026-12-17).
-KPI definition (2026-12-17 revised): primary **V = probe-verified picks / picks** on reachable-scope boxes (m1u, m2max, m4mini, amd395; gb10/a2 excluded per owner), where a pick is a row with `pick=true` and verified means `probes.check_17x23 == pass` and `probes.tool_call == pass`. Secondary: **C** = covered/candidates (61/61 = 1.000); **B** = internal-disk weights (31.0 GB, floor 31.0). Current V = 23/23 = 1.000 after round 72 (m2max Laguna-S-2.1 probed with UD-Q2_K_XL on llama.cpp photon 527b671 after owner-approved closing of m2max user apps); out-of-scope picks gb10 Inkling-2-Mini, gb10 DeepSeek-V4-Flash, a2 DeepSeek-V4-Flash remain excluded.
+KPI definition (2026-12-17 revised): primary **V = probe-verified picks / picks** on reachable-scope boxes (m1u, m2max, m4mini, amd395; gb10/a2 excluded per owner), where a pick is a row with `pick=true` and verified means `probes.check_17x23 == pass` and `probes.tool_call == pass`. Secondary: **C** = covered/candidates (61/61 = 1.000); **B** = internal-disk weights (31.0 GB, floor 31.0). Current V = 23/23 = 1.000 after round 72 (m2max Laguna-S-2.1 probed with UD-Q2_K_XL on llama.cpp photon 527b671 after owner-approved closing of m2max user apps); out-of-scope picks gb10 Inkling-2-Mini, gb10 DeepSeek-V4-Flash, a2 DeepSeek-V4-Flash remain excluded. Round 73 new freeze candidates-2026-12-19.json adds five qualifying upstream models (NemoChonk-Nano, NemoChonk-Flash, Relic-Y2K-20B-Chat, Muse-Glimmer-1.5-30B, Matilda-Quokka-1-40B) -> C 64/66; round 74 covers Relic on m1u (llama.cpp aion Q4_K_M 298.22 t/s prefill / 30.39 tok/s decode) -> C 65/66; round 75 records explicit does-not-fit row for NemoChonk-Flash -> C 66/66 = 1.000.
 
 ## Obstacle classification (check against artifacts, never re-label to unblock)
 
@@ -49,3 +49,9 @@ Next action for `crsi go`: take a round for `reachable-evidence` starting with t
 - Probed m4mini resident `Inkling-2-Mini-Uncensored IQ2_M` (launchd `com.local.inkling2-mini`, PID 50439, `*:8030`) via ssh tunnel + API key without pausing: 17x23 = 391 (3.41 s, reasoning present); streaming get_weather {"city":"Paris"} (4.57 s, finish tool_calls); total 7.98 s; service unchanged. Row updated.
 - `reachable-evidence` exhausted: remaining reachable-host rows lack local weights; m2max Laguna-S-2.1 stays owner-memory-blocked (closing user apps not authorized); gb10 off/a2 out of scope.
 - Restored `crsi wait` on `discovery_gate.py`; only open cell is `new-candidate-discovery`; primary KPI fixed at C 61/61 = 1.000, P=0, B=31.0 GB.
+
+## Rounds 73-75 completion (2026-12-19)
+
+- **Round 73:** discovery gate exited 0 (3 new releases) plus window recheck (Muse-Glimmer-1.5-30B, Matilda-Quokka-1-40B crossed threshold) -> new dated freeze `candidates-2026-12-19.json` with 66 candidates; C 61/61 = 1.000 -> 64/66 = 0.970; uncovered: NemoChonk-Flash-422B-A24B-Preview, Relic-Y2K-20B-Chat.
+- **Round 74:** downloaded ngxson Relic-Y2K-20B-Chat Q4_K_M (14,976,230,976 B) to `/Volumes/Data/models/relic-y2k/`; llama.cpp main b1-e922afc Metal (architecture `aion`) on m1u, two llama-bench `-p 512 -n 128 -r 3` processes: prefill 298.22/298.54 t/s (lower 298.22), decode 30.39/30.50 tok/s (lower 30.39); greedy answer 1999; C 65/66 = 0.985.
+- **Round 75:** explicit does-not-fit m1u row for NemoChonk-Flash-422B-A24B-Preview (smallest published 114.23 GB MLX-oQh2 + 3.09 GB KV at 32k = 129.05 GB needed > 128 GB; a2 format-gated); C 66/66 = 1.000. Fixed point restored; m1u Inkling 1M production restarted and verified n_ctx 1048576; `crsi wait` restored on discovery_gate.py.

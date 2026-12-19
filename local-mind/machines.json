@@ -3109,6 +3109,26 @@
      "reported_by": "this site",
      "source_class": "primary",
      "detail": "<b>Model:</b> Relic-Y2K-20B-Chat — 20.36B dense decoder-only, Qwen3-style alternating local/global attention (every fifth layer global, others 1024-token sliding window), 131,072 context, Apache-2.0; point-in-time knowledge cutoff 31 Dec 1999.<br><br><b>Engine:</b> llama.cpp main b1-e922afc (Metal, architecture <code>aion</code> via PR #35159), ngxson Q4_K_M GGUF 14.98 GB.<br><br><b>m1u result (2026-12-19):</b> llama-bench -p 512 -n 128 -r 3, two processes: pp512 <b>298.22 / 298.54 t/s</b> (published lower 298.22), tg128 <b>30.39 / 30.50 tok/s</b> (lower 30.39); 13.94 GiB, 20.36B, 16 threads. Greedy llama-cli answer to 'What year is it?' was <b>1999</b>. Tool probe not run; no pick."
+    },
+    {
+     "name": "NemoChonk-Flash-422B-A24B-Preview",
+     "short": "NemoChonk-Flash",
+     "params": "422B total / 24B active MoE (NemoChonk family; 92 layers, 512 routed experts top-10 + shared, MTP, GDP linear-attention hybrid; multimodal text+image input; 1M context)",
+     "size": "114.23 GB smallest published (MrKingLollipop MLX-oQh2); official consolidated safetensors 258.31 GB (13 shards)",
+     "modes": [],
+     "decode": null,
+     "prefill": null,
+     "engine": "not run",
+     "ctx": "1M",
+     "ctx_tokens": 1048576,
+     "ctx_src": "params.json max_position_embeddings = 1048576",
+     "family": "Mistral",
+     "note": "DOES NOT FIT (2026-12-19, round 75). Upstream candidate mistralai/NemoChonk-Flash-422B-A24B-Preview (Mistral 5 Flash Preview), 422B total / 24B active MoE, 1M context, Mistral 5 Ecosystem Open-Weight License. Fit check: smallest published quantisation found is MrKingLollipop/NemoChonk-Flash-422B-A24B-MLX-oQh2 at 114.23 GB (magnitudedev GGUF IQ2_XXS 124.73 GB; official 258.31 GB; ggml-org Q2_K 192.13 GB / MXFP4 233.35 GB; mlx-community oQ4e 242.92 GB). With 92 layers, 1 KV head, head_dim 256, f16 KV is 94,208 B/token = 3.09 GB at 32k; (114.23 + 3.09) x 1.1 = 129.05 GB needed > 128 GB (m1u/amd395/gb10); m2max 64 GB and m4mini 11.4 GB also fail. a2 512 GB is format-gated: only w8a8 via vLLM-Ascend or q4_0 via llama.cpp CANN, and neither export is published. No weights were downloaded and no rate is claimed. Row exists so 'nobody measured it' and 'no engine here can load it' stay different claims. Not a pick.",
+     "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+     "source_date": "2026-12-19",
+     "reported_by": "this site",
+     "source_class": "primary",
+     "detail": "<b>Model:</b> Mistral 5 Flash Preview / NemoChonk-Flash-422B-A24B-Preview — 422B total / 24B active MoE, 92 layers, 1M context, multimodal, Mistral 5 Ecosystem Open-Weight License.<br><br><b>Fit verdict (2026-12-19):</b> DO NOT FIT any reachable/fitting Local Mind box. Smallest published quantisation 114.23 GB (MLX-oQh2) plus 3.09 GB f16 KV at 32k gives 129.05 GB needed with 10% headroom, above 128 GB; m2max/m4mini smaller; a2 format-gated (only w8a8/q4_0 accepted, neither published). Official release 258.31 GB. No weights downloaded; no rate; not a pick."
     }
    ],
    "os": "mac",

@@ -1,0 +1,41 @@
+{
+ "campaign": "local-mind-catalog",
+ "round": 75,
+ "written": "2026-12-19T06:06:59Z, BEFORE writing the NemoChonk-Flash does-not-fit row, BEFORE running kpi.py/pareto.py in this round",
+ "policy": "deepseek/deepseek-v4.1-flash",
+ "benchmark": "candidates-2026-12-19 (frozen, 66 upstream LLMs)",
+ "question": "C = 65/66 = 0.985; the last uncovered candidate is mistralai/NemoChonk-Flash-422B-A24B-Preview. Its smallest published quantisation is 114.23 GB plus 3.09 GB f16 KV at 32k, giving 129.05 GB needed with 10% headroom, above 128 GB boxes; a2 is format-gated. Record an explicit does-not-fit row so the candidate is covered by the frozen rule.",
+ "established_before_this_round_begins": [
+  "C = 65/66 = 0.985 on candidates-2026-12-19; Relic-Y2K-20B-Chat covered on m1u llama.cpp aion in round 74; V = 23/23 = 1.000; B = 31.0 GB.",
+  "NemoChonk-Flash-422B-A24B-Preview: 422B total / 24B active MoE, 92 layers, n_kv_heads=1, head_dim=256, 1,048,576 context, Mistral 5 Ecosystem Open-Weight License; official consolidated safetensors 258.31 GB (13 shards). Published quantisations read from the Hub: MrKingLollipop MLX-oQh2 114.23 GB (base_model mistralai/NemoChonk-Flash), magnitudedev GGUF IQ2_XXS 124.73 GB, ggml-org Q2_K 192.13 GB / MXFP4 233.35 GB, mlx-community oQ4e 242.92 GB. Smallest 114.23 GB; KV f16 = 2*92*1*256*2 = 94,208 B/token = 3.09 GB at 32k; need = (114.23+3.09)*1.1 = 129.05 GB > 128 GB (m1u/amd395/gb10), 64 GB m2max and 11.4 GB m4mini also no. a2 512 GB is format-gated: only w8a8 via vLLM-Ascend or q4_0 via llama.cpp CANN; neither export published.",
+  "Existing analogous huge-model rows use an explicit does-not-fit row in machines.json with modes [] and the official size in size; no weights were downloaded for NemoChonk-Flash and none will be."
+ ],
+ "my_predictions": [
+  {
+   "id": "P1",
+   "claim": "Adding the explicit does-not-fit m1u row for mistralai/NemoChonk-Flash-422B-A24B-Preview makes C rise 65/66 = 0.985 -> 66/66 = 1.000 (+0.015); no heap/measurement occurs.",
+   "why": "The coverage rule explicitly counts a measured row of the same upstream model on a box it fits OR an explicit does-not-fit row; the fit arithmetic shows the smallest published 114.23 GB quant needs 129.05 GB with 32k KV and headroom, over 128 GB, and a2 is format-gated.",
+   "confidence": 0.9,
+   "direction": "up",
+   "from": 0.985,
+   "magnitude": "+0.015",
+   "metric": "C = covered/candidates",
+   "falsifier": "A smaller published export fitting 128 GB exists, or the does-not-fit row is not counted by kpi.py; then record exact obstacle and C stays 65/66."
+  },
+  {
+   "id": "P2",
+   "claim": "Primary V stays 23/23 = 1.000 and B stays 31.0 GB; pareto.py reports 0 pick changes; no internal-disk weights are added.",
+   "why": "No pick/probe or model download in this round; the row has modes [] and no rates.",
+   "confidence": 0.95,
+   "direction": "up",
+   "from": 1.0,
+   "magnitude": "+0",
+   "metric": "V = probe-verified picks / reachable-scope picks"
+  }
+ ],
+ "harness_edit": {
+  "what": "Add m1u does-not-fit row NemoChonk-Flash-422B-A24B-Preview (modes [], size 114.23 GB smallest published, official 258.31 GB, fit arithmetic 129.05 GB > 128 GB, a2 format-gated); update candidate rows/engine_coverage/coverage_after_round75='covered'; add rowmap key.",
+  "why": "The last uncovered candidate is proven no-fit by the published-export size and the frozen fit rule; an explicit does-not-fit row keeps 'nobody measured it' distinct from 'no engine here can load it' and restores C to 1.000."
+ },
+ "measurement_plan": "Write prediction file; add the m1u does-not-fit row and candidate/rowmap updates; run kpi.py/pareto.py/prediction_check; record sim round 75; commit. No download or GPU measurement. Restore m1u Inkling production service at the end if still stopped."
+}

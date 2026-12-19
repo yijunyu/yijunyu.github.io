@@ -6905,11 +6905,13 @@
     "collected": "2026-12-19 from the HF card and params.json"
    },
    "coverage_baseline": "not covered",
-   "rows": [],
+   "rows": [
+    "m1u: NemoChonk-Flash-422B-A24B-Preview explicit does-not-fit row (2026-12-19): smallest published quantisation MLX-oQh2 114.23 GB + 3.09 GB KV at 32k = 129.05 GB needed > 128 GB; m2max/m4mini smaller; a2 format-gated (no w8a8/q4_0 published)"
+   ],
    "engine_coverage": {
-    "llama.cpp": "not tried: smallest published GGUF is magnitudedev IQ2_XXS 124.73 GB (does not fit 128 GB boxes with KV); official GGUF ggml-org packs start at Q2_K 192.13 GB / MXFP4 233.35 GB",
+    "llama.cpp": "not tried: smallest published GGUF is magnitudedev IQ2_XXS 124.73 GB; official ggml-org Q2_K 192.13 GB / MXFP4 233.35 GB; none fits 128 GB boxes with KV",
     "Strata": "not tried",
-    "mlx-serve": "not tried: smallest published MLX is MrKingLollipop MLX-oQh2 114.23 GB, needs 129.05 GB with KV > 128 GB",
+    "mlx-serve": "not tried: smallest published MLX is MrKingLollipop MLX-oQh2 114.23 GB; needs 129.05 GB with KV > 128 GB",
     "mlx-dspark": "not tried",
     "ggml-rs": "not tried",
     "other": []
@@ -6923,10 +6925,12 @@
     "fits": [],
     "m4mini": "does not fit: 114.23 GB against 11.4 GB working set",
     "a2": "format-gated: only w8a8 (vLLM-Ascend) or q4_0 (llama.cpp CANN); no w8a8/q4_0 export published",
-    "note": "no reachable/fitting Local Mind box holds 114.23 GB + 3.09 GB KV with 10% headroom under 128 GB; a2 format-gated; explicit does-not-fit row not yet written in this freeze round"
+    "note": "no reachable/fitting Local Mind box holds 114.23 GB + 3.09 GB KV with 10% headroom under 128 GB; a2 format-gated; explicit does-not-fit row not yet written in this freeze round",
+    "verdict": "fits-no-Local-Mind-machine (reachable scope; a2 format-gated)"
    },
    "coverage_note": "new gate qualifying hit; smallest published MLX-oQh2 114.23 GB plus KV does not fit 128 GB boxes; uncovered pending explicit does-not-fit row/fit review",
-   "coverage_after_round73": "not covered"
+   "coverage_after_round73": "not covered",
+   "coverage_after_round75": "covered"
   },
   {
    "id": "GeneralReasoning/Relic-Y2K-20B-Chat",
