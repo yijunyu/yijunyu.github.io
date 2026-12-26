@@ -1,0 +1,17 @@
+{"ts":"2026-12-02T15:57:37Z","campaign":"local-mind-catalog","kind":"no_uncertainty","detail":"verdict improved recorded with no se/t/n: the size of the noise is unknown (a KPI with no sampling noise declares \"kpi_deterministic\": true in its charter)"}
+{"ts":"2026-12-02T19:12:51Z","campaign":"local-mind-catalog","kind":"prediction_unrealised","detail":"predicted up, observed delta \"0\""}
+{"ts":"2026-12-02T19:14:24Z","campaign":"local-mind-catalog","kind":"unparseable_magnitude","detail":"magnitude \"0 (C stays 45/50); no row or coverage change\" is not a signed number; write it as one (\"-1\", \"+0.8\") to have it checked"}
+{"ts":"2026-12-02T21:17:10Z","campaign":"local-mind-catalog","kind":"prediction_unrealised","detail":"predicted up, observed delta \"0\""}
+{"ts":"2026-12-03T00:34:20Z","campaign":"local-mind-catalog","kind":"idle_ready","detail":"go reported READY 3 times with no round recorded: READY by contract is not READY in fact"}
+{"ts":"2026-12-03T01:03:19Z","campaign":"local-mind-catalog","kind":"magnitude_miss","detail":"predicted +1, observed +0.018 (0.0x)"}
+{"ts":"2026-12-03T01:40:19Z","campaign":"local-mind-catalog","kind":"magnitude_miss","detail":"predicted +1, observed +0.019 (0.0x)"}
+{"ts":"2026-12-03T01:53:53Z","campaign":"local-mind-catalog","kind":"unparseable_magnitude","detail":"magnitude \"0 candidates (53/55)\" is not a signed number; write it as one (\"-1\", \"+0.8\") to have it checked"}
+{"ts":"2026-12-03T07:25:19Z","campaign":"local-mind-catalog","kind":"idle_ready","detail":"go reported READY 3 times with no round recorded: READY by contract is not READY in fact"}
+{"ts":"2026-12-03T11:45:57Z","campaign":"local-mind-catalog","kind":"idle_ready","detail":"go reported READY 3 times with no round recorded: READY by contract is not READY in fact"}
+{"ts":"2026-12-07T10:47:48Z","campaign":"local-mind-catalog","kind":"unparseable_magnitude","detail":"magnitude \"2 pick changes\" is not a signed number; write it as one (\"-1\", \"+0.8\") to have it checked"}
+{"ts":"2026-12-09T06:39:26Z","campaign":"local-mind-catalog","kind":"unparseable_magnitude","detail":"magnitude \"no change; nanoattention is an engine candidate on an already-covered model\" is not a signed number; write it as one (\"-1\", \"+0.8\") to have it checked"}
+{"ts":"2026-12-17T10:22:12Z","campaign":"local-mind-catalog","kind":"contract_replaced","detail":"spec --force replaced the contract: rounds before and after are measured against different rules"}
+{"ts":"2026-12-17T12:03:27Z","campaign":"local-mind-catalog","kind":"exhausted_cell_attempt","detail":"an attempt landed in exhausted cell \"pick-probe-qwen38-strata\": it needs new evidence, or `crsi cell local-mind-catalog reopen pick-probe-qwen38-strata --evidence ...`"}
+{"ts":"2026-12-17T12:50:24Z","campaign":"local-mind-catalog","kind":"exhausted_cell_attempt","detail":"an attempt landed in exhausted cell \"other-host-probes\": it needs new evidence, or `crsi cell local-mind-catalog reopen other-host-probes --evidence ...`"}
+{"ts":"2026-12-17T18:37:54Z","campaign":"local-mind-catalog","kind":"contract_replaced","detail":"spec --force replaced the contract: rounds before and after are measured against different rules"}
+{"ts":"2026-12-17T18:38:07Z","campaign":"local-mind-catalog","kind":"contract_replaced","detail":"spec --force replaced the contract: rounds before and after are measured against different rules"}

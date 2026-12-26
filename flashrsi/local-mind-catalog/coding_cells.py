@@ -59,6 +59,28 @@ def pick(scores):
         k = bench_key(s)
         if k: by.setdefault(k, []).append(s)
     return [norm(sorted(by[b["key"]], key=lambda s: (vend(s), -float(s["value"])))[0], "primary", b["key"]) for b in BENCHES if b["key"] in by]
+# A box can hold SEVERAL rows with the SAME name on different engines (two
+# "Inkling-2-Mini NVFP4" rows on the amd395, three on the m1u), and probes.json is keyed by
+# name alone. Keying by name alone attached the llama.cpp row's 2026-11-26 verdict to the
+# Magnitude row, which was never probed - an unmeasured claim. So: where a name is unique in
+# the box, the bare name resolves; where it is not, ONLY an engine-qualified key
+# "<name>|<engine family>" resolves, and an ambiguous qualified key resolves to nothing with a
+# warning. Written 2026-12-26, after `coding_cells.py --write` was found to also STRIP the
+# probes field from every row whose name had drifted from probes.json (46 of 50 rows,
+# dropping KPI V from 23/23 to 4/23 in one run); probes.json was rebuilt from the published
+# rows in the same change.
+def _fam(r):
+    return re.split(r"\s*[(,:+]", str(r.get("engine") or "?"))[0].strip()
+def probe_for(b, r):
+    P = probes.get(b["id"], {})
+    same = [o for o in b["rows"] if o["name"] == r["name"]]
+    if len(same) < 2:
+        return P.get(r["name"])
+    key = f"{r['name']}|{_fam(r)}"
+    if len([o for o in same if _fam(o) == _fam(r)]) > 1:
+        if key in P: print(f"  !! {b['id']}: {key} matches several rows, no probes attached")
+        return None
+    return P.get(key)
 counts = {"rows": 0, "per_bench": {}, "with_score": 0, "primary": 0, "verified-from-session": 0, "unverified-session": 0, "no_score": 0, "with_probe": 0}
 for b in M["boxes"]:
     for r in b["rows"]:
@@ -73,7 +95,7 @@ for b in M["boxes"]:
                 counts[c["source_class"]] += 1; counts["per_bench"][c["bench"]] = counts["per_bench"].get(c["bench"], 0) + 1
         else:
             r.pop("coding", None); counts["no_score"] += 1
-        p = probes.get(b["id"], {}).get(r["name"])
+        p = probe_for(b, r)
         if p: r["probes"] = p; counts["with_probe"] += 1
         else: r.pop("probes", None)
 used = {k for k in counts["per_bench"]}
