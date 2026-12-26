@@ -1,5 +1,194 @@
 {
+ "m1u": {
+  "MiniCPM-V 4.7": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "Qwen3-8B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "Muse Glimmer 30B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "Muse Glimmer 1.5 30B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-18"
+  },
+  "Qwen3.8-Flash-Next|llama.cpp": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "Qwen3.8-Flash-Next|Strata": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "GLM-5.3-Flash": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "Inkling-2-Mini UD-IQ2_XXS": {
+   "check_17x23": "pass",
+   "date": "2026-11-22"
+  },
+  "gpt-oss-120b": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-02"
+  },
+  "NVIDIA-Nemotron-3-Super-120B-A12B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-02"
+  },
+  "Olala-v1.0-mini-7A1B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-02"
+  },
+  "Inkling-2-Mini 4-bit": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-11-22"
+  },
+  "Ornith-1.5-35B-A3B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-11-23"
+  },
+  "Ornith-1.5-9B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-11-23"
+  },
+  "Mellum2.1-12B-A2.5B-Thinking": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-11-23"
+  },
+  "Qwen3.5-9B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-11-23"
+  },
+  "Inkling-2-Mini NVFP4|mlx.fast": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "Inkling-2-Mini NVFP4|mlx.fast stock": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "Inkling-2-Mini NVFP4|mlx-serve 26.11.4": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "Neutrino-2": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-26"
+  }
+ },
+ "m2max": {
+  "MiniCPM-V 4.7": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "Muse Glimmer 30B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "Qwen3-4B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "Laguna-S-2.1": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "Inkling-2-Mini UD-IQ2_XXS": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-11-22"
+  },
+  "Inkling-2-Mini 4-bit": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-11-22"
+  },
+  "Ornith-1.5-122B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-11-23"
+  },
+  "Inkling-2-Mini release": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-11-23"
+  }
+ },
+ "m4mini": {
+  "Qwen3-4B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "Inkling-2-Mini-Uncensored IQ2_M": {
+   "check_17x23": "pass",
+   "tool_call": "pass",
+   "date": "2026-12-17"
+  },
+  "Inkling-2-Mini UD-IQ2_XXS": {
+   "check_17x23": "pass",
+   "tool_call": "pass",
+   "date": "2026-12-17"
+  },
+  "Inkling-2-Mini SQ-10": {
+   "check_17x23": "fail (every reply token id 0)",
+   "date": "2026-11-22"
+  }
+ },
  "amd395": {
+  "Qwen3-8B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "Muse Glimmer 30B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "Muse Glimmer 1.5 30B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-18"
+  },
+  "MiniCPM-V 4.7": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
+  "Nanbeige4.3-33B": {
+   "tool_call": "pass",
+   "check_17x23": "pass",
+   "date": "2026-12-17"
+  },
   "flint": {
    "tool_call": "pass",
    "check_17x23": "pass",
@@ -55,88 +244,20 @@
    "check_17x23": "pass",
    "date": "2026-11-22"
   },
-  "Inkling-2-Mini NVFP4 (ggml-org GGUF)": {
+  "Inkling-2-Mini NVFP4|llama.cpp": {
    "tool_call": "pass",
    "check_17x23": "pass",
    "date": "2026-11-26"
-  }
- },
- "m1u": {
-  "Ornith-1.5-35B-A3B": {
+  },
+  "Matilda-Quokka-1-40B": {
    "tool_call": "pass",
    "check_17x23": "pass",
-   "date": "2026-11-23"
+   "date": "2026-12-17"
   },
-  "Ornith-1.5-9B": {
+  "CORTEX (Qwen4-35B-A3B surgery)": {
    "tool_call": "pass",
    "check_17x23": "pass",
-   "date": "2026-11-23"
-  },
-  "Mellum2.1-12B-A2.5B-Thinking": {
-   "tool_call": "pass",
-   "check_17x23": "pass",
-   "date": "2026-11-23"
-  },
-  "Qwen3.5-9B": {
-   "tool_call": "pass",
-   "check_17x23": "pass",
-   "date": "2026-11-23"
-  },
-  "Inkling-2-Mini 4-bit (mlx-serve)": {
-   "tool_call": "pass",
-   "check_17x23": "pass",
-   "date": "2026-11-22"
-  },
-  "Inkling-2-Mini UD-IQ2_XXS": {
-   "check_17x23": "pass",
-   "date": "2026-11-22"
-  },
-  "gpt-oss-120b": {
-   "tool_call": "pass",
-   "check_17x23": "pass",
-   "date": "2026-12-02"
-  },
-  "NVIDIA-Nemotron-3-Super-120B-A12B": {
-   "tool_call": "pass",
-   "check_17x23": "pass",
-   "date": "2026-12-02"
-  },
-  "Olala-v1.0-mini-7A1B": {
-   "tool_call": "pass",
-   "check_17x23": "pass",
-   "date": "2026-12-02"
-  }
- },
- "m2max": {
-  "Inkling-2-Mini UD-IQ2_XXS": {
-   "tool_call": "pass",
-   "check_17x23": "pass",
-   "date": "2026-11-22"
-  },
-  "Inkling-2-Mini 4-bit (mlx-serve)": {
-   "tool_call": "pass",
-   "check_17x23": "pass",
-   "date": "2026-11-22"
-  },
-  "Inkling-2-Mini release (mlx-dspark, plain)": {
-   "tool_call": "pass",
-   "check_17x23": "pass",
-   "date": "2026-11-23"
-  },
-  "Ornith-1.5-122B": {
-   "tool_call": "pass",
-   "check_17x23": "pass",
-   "date": "2026-11-23"
-  }
- },
- "m4mini": {
-  "Inkling-2-Mini UD-IQ2_XXS": {
-   "check_17x23": "pass",
-   "date": "2026-11-22"
-  },
-  "Inkling-2-Mini SQ-10 (Strata)": {
-   "check_17x23": "fail (every reply token id 0)",
-   "date": "2026-11-22"
+   "date": "2026-12-17"
   }
  }
 }
